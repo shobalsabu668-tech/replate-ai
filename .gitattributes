@@ -1,0 +1,9 @@
+# Store and check out text files with LF line endings on every platform
+# (shell scripts, the Dockerfile and CI run on Linux).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

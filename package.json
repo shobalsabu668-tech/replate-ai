@@ -1,0 +1,38 @@
+{
+  "name": "replate-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REPLATE AI — AI food waste prevention and redistribution platform (Arbiter Hacks V1, Rethinking Waste track)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "db:start": "node scripts/local-db.mjs start",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:seed": "cd apps/web && node --conditions=react-server --env-file-if-exists=.env.local --import tsx scripts/seed.ts",
+    "db:reset": "node scripts/local-db.mjs reset",
+    "admin:grant": "cd apps/web && node --conditions=react-server --env-file-if-exists=.env.local --import tsx scripts/grant-admin.ts",
+    "ml:setup": "cd services/ml-api && uv venv --python 3.13 .venv && uv pip install --python .venv -r requirements-dev.txt",
+    "ml:dev": "cd services/ml-api && uv run --python .venv --no-project uvicorn app.main:app --reload --port 8000",
+    "ml:test": "cd services/ml-api && uv run --python .venv --no-project pytest -q",
+    "ml:train-demo": "cd services/ml-api && uv run --python .venv --no-project python scripts/generate_synthetic_data.py",
+    "dev:web": "npm run dev --workspace apps/web",
+    "dev": "concurrently -k -n db,ml,web -c green,magenta,cyan \"npm:db:start\" \"npm:ml:dev\" \"npm:dev:web\"",
+    "build": "npm run build --workspace apps/web",
+    "lint": "npm run lint --workspace apps/web",
+    "typecheck": "npm run typecheck --workspace apps/web",
+    "test": "npm run test --workspace apps/web",
+    "test:unit": "npm run test:unit --workspace apps/web",
+    "test:integration": "npm run test:integration --workspace apps/web",
+    "test:e2e": "npm run test:e2e --workspace apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "embedded-postgres": "17.12.0-beta.19",
+    "postgres": "^4.1.1"
+  }
+}

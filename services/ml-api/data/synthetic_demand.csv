@@ -1,0 +1,631 @@
+date,menu_item,quantity_prepared,quantity_served,unit,weekday,food_category,quantity_discarded,expected_customers,actual_customers,special_event,is_holiday
+2026-07-22,Vegetable biryani,142.0,121.0,portions,wednesday,prepared_meals,17.8,600,600,,false
+2026-07-22,Chicken curry,106.0,93.0,portions,wednesday,prepared_meals,11.0,600,600,,false
+2026-07-22,Lentil soup,21.2,17.0,kg,wednesday,prepared_meals,3.6,600,600,,false
+2026-07-22,Sourdough bread,16.5,14.3,kg,wednesday,bakery,1.9,600,600,,false
+2026-07-22,Fruit salad cups,67.0,56.0,portions,wednesday,fruits,9.3,600,600,,false
+2026-07-23,Vegetable biryani,149.0,122.0,portions,thursday,prepared_meals,22.9,619,617,,false
+2026-07-23,Chicken curry,110.0,93.0,portions,thursday,prepared_meals,14.4,619,617,,false
+2026-07-23,Lentil soup,21.2,18.0,kg,thursday,prepared_meals,2.7,619,617,,false
+2026-07-23,Sourdough bread,17.3,15.4,kg,thursday,bakery,1.6,619,617,,false
+2026-07-23,Fruit salad cups,71.0,62.0,portions,thursday,fruits,7.6,619,617,,false
+2026-07-24,Vegetable biryani,177.0,164.0,portions,friday,prepared_meals,11.0,710,730,,false
+2026-07-24,Chicken curry,127.0,121.0,portions,friday,prepared_meals,5.1,710,730,,false
+2026-07-24,Lentil soup,19.1,15.3,kg,friday,prepared_meals,3.2,710,730,,false
+2026-07-24,Sourdough bread,19.0,14.9,kg,friday,bakery,3.5,710,730,,false
+2026-07-24,Fruit salad cups,78.0,69.0,portions,friday,fruits,7.6,710,730,,false
+2026-07-25,Vegetable biryani,153.0,139.0,portions,saturday,prepared_meals,11.9,662,672,,false
+2026-07-25,Chicken curry,117.0,107.0,portions,saturday,prepared_meals,8.5,662,672,,false
+2026-07-25,Lentil soup,17.0,14.0,kg,saturday,prepared_meals,2.5,662,672,,false
+2026-07-25,Sourdough bread,21.5,17.0,kg,saturday,bakery,3.8,662,672,,false
+2026-07-25,Fruit salad cups,96.0,78.0,portions,saturday,fruits,15.3,662,672,,false
+2026-07-26,Vegetable biryani,99.0,84.0,portions,sunday,prepared_meals,12.8,470,494,,false
+2026-07-26,Chicken curry,80.0,71.0,portions,sunday,prepared_meals,7.6,470,494,,false
+2026-07-26,Lentil soup,18.1,17.0,kg,sunday,prepared_meals,0.9,470,494,,false
+2026-07-26,Sourdough bread,14.9,11.8,kg,sunday,bakery,2.6,470,494,,false
+2026-07-26,Fruit salad cups,85.0,79.0,portions,sunday,fruits,5.1,470,494,,false
+2026-07-27,Vegetable biryani,130.0,130.0,portions,monday,prepared_meals,0.0,573,606,,false
+2026-07-27,Chicken curry,101.0,86.0,portions,monday,prepared_meals,12.8,573,606,,false
+2026-07-27,Lentil soup,23.4,21.8,kg,monday,prepared_meals,1.4,573,606,,false
+2026-07-27,Sourdough bread,16.5,16.5,kg,monday,bakery,0.0,573,606,,false
+2026-07-27,Fruit salad cups,60.0,60.0,portions,monday,fruits,0.0,573,606,,false
+2026-07-28,Vegetable biryani,135.0,135.0,portions,tuesday,prepared_meals,0.0,586,640,,false
+2026-07-28,Chicken curry,104.0,94.0,portions,tuesday,prepared_meals,8.5,586,640,,false
+2026-07-28,Lentil soup,22.3,20.5,kg,tuesday,prepared_meals,1.5,586,640,,false
+2026-07-28,Sourdough bread,16.5,16.5,kg,tuesday,bakery,0.0,586,640,,false
+2026-07-28,Fruit salad cups,64.0,64.0,portions,tuesday,fruits,0.0,586,640,,false
+2026-07-29,Vegetable biryani,143.0,115.0,portions,wednesday,prepared_meals,23.8,605,602,,false
+2026-07-29,Chicken curry,110.0,100.0,portions,wednesday,prepared_meals,8.5,605,602,,false
+2026-07-29,Lentil soup,20.1,16.8,kg,wednesday,prepared_meals,2.8,605,602,,false
+2026-07-29,Sourdough bread,16.9,13.9,kg,wednesday,bakery,2.5,605,602,,false
+2026-07-29,Fruit salad cups,66.0,60.0,portions,wednesday,fruits,5.1,605,602,,false
+2026-07-30,Vegetable biryani,144.0,122.0,portions,thursday,prepared_meals,18.7,624,608,,false
+2026-07-30,Chicken curry,110.0,89.0,portions,thursday,prepared_meals,17.8,624,608,,false
+2026-07-30,Lentil soup,21.2,18.2,kg,thursday,prepared_meals,2.5,624,608,,false
+2026-07-30,Sourdough bread,18.2,15.8,kg,thursday,bakery,2.0,624,608,,false
+2026-07-30,Fruit salad cups,73.0,61.0,portions,thursday,fruits,10.2,624,608,,false
+2026-07-31,Vegetable biryani,194.0,141.0,portions,friday,prepared_meals,45.0,716,609,,false
+2026-07-31,Chicken curry,143.0,107.0,portions,friday,prepared_meals,30.6,716,609,,false
+2026-07-31,Lentil soup,18.1,14.8,kg,friday,prepared_meals,2.8,716,609,,false
+2026-07-31,Sourdough bread,17.6,13.9,kg,friday,bakery,3.1,716,609,,false
+2026-07-31,Fruit salad cups,81.0,51.0,portions,friday,fruits,25.5,716,609,,false
+2026-08-01,Vegetable biryani,164.0,148.0,portions,saturday,prepared_meals,13.6,668,647,,false
+2026-08-01,Chicken curry,126.0,93.0,portions,saturday,prepared_meals,28.1,668,647,,false
+2026-08-01,Lentil soup,16.5,15.4,kg,saturday,prepared_meals,0.9,668,647,,false
+2026-08-01,Sourdough bread,20.1,18.2,kg,saturday,bakery,1.6,668,647,,false
+2026-08-01,Fruit salad cups,92.0,85.0,portions,saturday,fruits,6.0,668,647,,false
+2026-08-02,Vegetable biryani,99.0,84.0,portions,sunday,prepared_meals,12.8,474,457,,false
+2026-08-02,Chicken curry,84.0,61.0,portions,sunday,prepared_meals,19.6,474,457,,false
+2026-08-02,Lentil soup,20.1,13.4,kg,sunday,prepared_meals,5.7,474,457,,false
+2026-08-02,Sourdough bread,13.9,11.7,kg,sunday,bakery,1.9,474,457,,false
+2026-08-02,Fruit salad cups,93.0,68.0,portions,sunday,fruits,21.2,474,457,,false
+2026-08-03,Vegetable biryani,153.0,83.0,portions,monday,prepared_meals,59.5,578,520,,false
+2026-08-03,Chicken curry,101.0,87.0,portions,monday,prepared_meals,11.9,578,520,,false
+2026-08-03,Lentil soup,25.7,18.8,kg,monday,prepared_meals,5.9,578,520,,false
+2026-08-03,Sourdough bread,19.5,11.8,kg,monday,bakery,6.5,578,520,,false
+2026-08-03,Fruit salad cups,71.0,48.0,portions,monday,fruits,19.6,578,520,,false
+2026-08-04,Vegetable biryani,159.0,117.0,portions,tuesday,prepared_meals,35.7,591,589,,false
+2026-08-04,Chicken curry,111.0,93.0,portions,tuesday,prepared_meals,15.3,591,589,,false
+2026-08-04,Lentil soup,24.2,18.9,kg,tuesday,prepared_meals,4.5,591,589,,false
+2026-08-04,Sourdough bread,19.5,14.3,kg,tuesday,bakery,4.4,591,589,,false
+2026-08-04,Fruit salad cups,76.0,53.0,portions,tuesday,fruits,19.6,591,589,,false
+2026-08-05,Vegetable biryani,149.0,149.0,portions,wednesday,prepared_meals,0.0,824,793,Campus open day,false
+2026-08-05,Chicken curry,130.0,128.0,portions,wednesday,prepared_meals,1.7,824,793,Campus open day,false
+2026-08-05,Lentil soup,21.8,21.8,kg,wednesday,prepared_meals,0.0,824,793,Campus open day,false
+2026-08-05,Sourdough bread,18.0,17.7,kg,wednesday,bakery,0.3,824,793,Campus open day,false
+2026-08-05,Fruit salad cups,78.0,78.0,portions,wednesday,fruits,0.0,824,793,Campus open day,false
+2026-08-06,Vegetable biryani,144.0,113.0,portions,thursday,prepared_meals,26.3,629,582,,false
+2026-08-06,Chicken curry,105.0,92.0,portions,thursday,prepared_meals,11.0,629,582,,false
+2026-08-06,Lentil soup,21.5,15.0,kg,thursday,prepared_meals,5.5,629,582,,false
+2026-08-06,Sourdough bread,18.6,15.5,kg,thursday,bakery,2.6,629,582,,false
+2026-08-06,Fruit salad cups,72.0,58.0,portions,thursday,fruits,11.9,629,582,,false
+2026-08-07,Vegetable biryani,166.0,127.0,portions,friday,prepared_meals,33.1,722,688,,false
+2026-08-07,Chicken curry,126.0,106.0,portions,friday,prepared_meals,17.0,722,688,,false
+2026-08-07,Lentil soup,17.5,17.5,kg,friday,prepared_meals,0.0,722,688,,false
+2026-08-07,Sourdough bread,16.4,16.3,kg,friday,bakery,0.1,722,688,,false
+2026-08-07,Fruit salad cups,60.0,56.0,portions,friday,fruits,3.4,722,688,,false
+2026-08-08,Vegetable biryani,175.0,71.0,portions,saturday,prepared_meals,88.4,370,354,,true
+2026-08-08,Chicken curry,110.0,56.0,portions,saturday,prepared_meals,45.9,370,354,,true
+2026-08-08,Lentil soup,18.2,8.1,kg,saturday,prepared_meals,8.6,370,354,,true
+2026-08-08,Sourdough bread,21.5,9.4,kg,saturday,bakery,10.3,370,354,,true
+2026-08-08,Fruit salad cups,100.0,45.0,portions,saturday,fruits,46.8,370,354,,true
+2026-08-09,Vegetable biryani,99.0,90.0,portions,sunday,prepared_meals,7.6,478,508,,false
+2026-08-09,Chicken curry,72.0,72.0,portions,sunday,prepared_meals,0.0,478,508,,false
+2026-08-09,Lentil soup,15.8,15.8,kg,sunday,prepared_meals,0.0,478,508,,false
+2026-08-09,Sourdough bread,13.8,12.4,kg,sunday,bakery,1.2,478,508,,false
+2026-08-09,Fruit salad cups,80.0,80.0,portions,sunday,fruits,0.0,478,508,,false
+2026-08-10,Vegetable biryani,98.0,98.0,portions,monday,prepared_meals,0.0,583,572,,false
+2026-08-10,Chicken curry,103.0,89.0,portions,monday,prepared_meals,11.9,583,572,,false
+2026-08-10,Lentil soup,22.2,19.2,kg,monday,prepared_meals,2.5,583,572,,false
+2026-08-10,Sourdough bread,13.9,13.3,kg,monday,bakery,0.5,583,572,,false
+2026-08-10,Fruit salad cups,57.0,56.0,portions,monday,fruits,0.8,583,572,,false
+2026-08-11,Vegetable biryani,138.0,138.0,portions,tuesday,prepared_meals,0.0,596,588,,false
+2026-08-11,Chicken curry,110.0,87.0,portions,tuesday,prepared_meals,19.6,596,588,,false
+2026-08-11,Lentil soup,22.3,19.4,kg,tuesday,prepared_meals,2.5,596,588,,false
+2026-08-11,Sourdough bread,16.9,15.6,kg,tuesday,bakery,1.1,596,588,,false
+2026-08-11,Fruit salad cups,63.0,58.0,portions,tuesday,fruits,4.2,596,588,,false
+2026-08-12,Vegetable biryani,176.0,119.0,portions,wednesday,prepared_meals,48.4,615,563,,false
+2026-08-12,Chicken curry,151.0,80.0,portions,wednesday,prepared_meals,60.4,615,563,,false
+2026-08-12,Lentil soup,25.7,16.9,kg,wednesday,prepared_meals,7.5,615,563,,false
+2026-08-12,Sourdough bread,20.9,11.4,kg,wednesday,bakery,8.1,615,563,,false
+2026-08-12,Fruit salad cups,92.0,54.0,portions,wednesday,fruits,32.3,615,563,,false
+2026-08-13,Vegetable biryani,133.0,133.0,portions,thursday,prepared_meals,0.0,634,691,,false
+2026-08-13,Chicken curry,109.0,107.0,portions,thursday,prepared_meals,1.7,634,691,,false
+2026-08-13,Lentil soup,17.7,17.7,kg,thursday,prepared_meals,0.0,634,691,,false
+2026-08-13,Sourdough bread,18.3,16.4,kg,thursday,bakery,1.6,634,691,,false
+2026-08-13,Fruit salad cups,68.0,66.0,portions,thursday,fruits,1.7,634,691,,false
+2026-08-14,Vegetable biryani,150.0,150.0,portions,friday,prepared_meals,0.0,728,770,,false
+2026-08-14,Chicken curry,125.0,120.0,portions,friday,prepared_meals,4.2,728,770,,false
+2026-08-14,Lentil soup,20.6,14.0,kg,friday,prepared_meals,5.6,728,770,,false
+2026-08-14,Sourdough bread,19.2,18.4,kg,friday,bakery,0.7,728,770,,false
+2026-08-14,Fruit salad cups,66.0,66.0,portions,friday,fruits,0.0,728,770,,false
+2026-08-15,Vegetable biryani,92.0,92.0,portions,saturday,prepared_meals,0.0,917,911,Campus open day,false
+2026-08-15,Chicken curry,73.0,73.0,portions,saturday,prepared_meals,0.0,917,911,Campus open day,false
+2026-08-15,Lentil soup,10.5,10.5,kg,saturday,prepared_meals,0.0,917,911,Campus open day,false
+2026-08-15,Sourdough bread,12.2,12.2,kg,saturday,bakery,0.0,917,911,Campus open day,false
+2026-08-15,Fruit salad cups,58.0,58.0,portions,saturday,fruits,0.0,917,911,Campus open day,false
+2026-08-16,Vegetable biryani,106.0,73.0,portions,sunday,prepared_meals,28.1,482,437,,false
+2026-08-16,Chicken curry,85.0,58.0,portions,sunday,prepared_meals,22.9,482,437,,false
+2026-08-16,Lentil soup,18.6,14.7,kg,sunday,prepared_meals,3.3,482,437,,false
+2026-08-16,Sourdough bread,14.6,13.2,kg,sunday,bakery,1.2,482,437,,false
+2026-08-16,Fruit salad cups,94.0,64.0,portions,sunday,fruits,25.5,482,437,,false
+2026-08-17,Vegetable biryani,116.0,116.0,portions,monday,prepared_meals,0.0,588,626,,false
+2026-08-17,Chicken curry,105.0,83.0,portions,monday,prepared_meals,18.7,588,626,,false
+2026-08-17,Lentil soup,22.7,19.2,kg,monday,prepared_meals,3.0,588,626,,false
+2026-08-17,Sourdough bread,15.7,15.7,kg,monday,bakery,0.0,588,626,,false
+2026-08-17,Fruit salad cups,66.0,60.0,portions,monday,fruits,5.1,588,626,,false
+2026-08-18,Vegetable biryani,163.0,119.0,portions,tuesday,prepared_meals,37.4,601,621,,false
+2026-08-18,Chicken curry,103.0,93.0,portions,tuesday,prepared_meals,8.5,601,621,,false
+2026-08-18,Lentil soup,22.9,21.0,kg,tuesday,prepared_meals,1.6,601,621,,false
+2026-08-18,Sourdough bread,18.4,16.2,kg,tuesday,bakery,1.9,601,621,,false
+2026-08-18,Fruit salad cups,68.0,54.0,portions,tuesday,fruits,11.9,601,621,,false
+2026-08-19,Vegetable biryani,140.0,127.0,portions,wednesday,prepared_meals,11.0,620,557,,false
+2026-08-19,Chicken curry,94.0,88.0,portions,wednesday,prepared_meals,5.1,620,557,,false
+2026-08-19,Lentil soup,19.9,15.8,kg,wednesday,prepared_meals,3.5,620,557,,false
+2026-08-19,Sourdough bread,13.5,13.4,kg,wednesday,bakery,0.1,620,557,,false
+2026-08-19,Fruit salad cups,64.0,54.0,portions,wednesday,fruits,8.5,620,557,,false
+2026-08-20,Vegetable biryani,157.0,144.0,portions,thursday,prepared_meals,11.0,640,678,,false
+2026-08-20,Chicken curry,126.0,99.0,portions,thursday,prepared_meals,22.9,640,678,,false
+2026-08-20,Lentil soup,20.9,20.9,kg,thursday,prepared_meals,0.0,640,678,,false
+2026-08-20,Sourdough bread,19.4,14.3,kg,thursday,bakery,4.3,640,678,,false
+2026-08-20,Fruit salad cups,78.0,73.0,portions,thursday,fruits,4.2,640,678,,false
+2026-08-21,Vegetable biryani,177.0,163.0,portions,friday,prepared_meals,11.9,733,724,,false
+2026-08-21,Chicken curry,142.0,129.0,portions,friday,prepared_meals,11.0,733,724,,false
+2026-08-21,Lentil soup,16.5,16.3,kg,friday,prepared_meals,0.2,733,724,,false
+2026-08-21,Sourdough bread,21.7,14.0,kg,friday,bakery,6.5,733,724,,false
+2026-08-21,Fruit salad cups,78.0,66.0,portions,friday,fruits,10.2,733,724,,false
+2026-08-22,Vegetable biryani,109.0,109.0,portions,saturday,prepared_meals,0.0,685,642,,false
+2026-08-22,Chicken curry,86.0,86.0,portions,saturday,prepared_meals,0.0,685,642,,false
+2026-08-22,Lentil soup,12.4,12.4,kg,saturday,prepared_meals,0.0,685,642,,false
+2026-08-22,Sourdough bread,14.4,14.4,kg,saturday,bakery,0.0,685,642,,false
+2026-08-22,Fruit salad cups,68.0,68.0,portions,saturday,fruits,0.0,685,642,,false
+2026-08-23,Vegetable biryani,86.0,74.0,portions,sunday,prepared_meals,10.2,486,448,,false
+2026-08-23,Chicken curry,68.0,68.0,portions,sunday,prepared_meals,0.0,486,448,,false
+2026-08-23,Lentil soup,17.3,15.4,kg,sunday,prepared_meals,1.6,486,448,,false
+2026-08-23,Sourdough bread,15.6,11.9,kg,sunday,bakery,3.1,486,448,,false
+2026-08-23,Fruit salad cups,76.0,73.0,portions,sunday,fruits,2.5,486,448,,false
+2026-08-24,Vegetable biryani,137.0,105.0,portions,monday,prepared_meals,27.2,593,621,,false
+2026-08-24,Chicken curry,98.0,92.0,portions,monday,prepared_meals,5.1,593,621,,false
+2026-08-24,Lentil soup,22.7,22.7,kg,monday,prepared_meals,0.0,593,621,,false
+2026-08-24,Sourdough bread,18.5,16.0,kg,monday,bakery,2.1,593,621,,false
+2026-08-24,Fruit salad cups,71.0,51.0,portions,monday,fruits,17.0,593,621,,false
+2026-08-25,Vegetable biryani,140.0,123.0,portions,tuesday,prepared_meals,14.4,606,601,,false
+2026-08-25,Chicken curry,110.0,83.0,portions,tuesday,prepared_meals,22.9,606,601,,false
+2026-08-25,Lentil soup,24.8,19.1,kg,tuesday,prepared_meals,4.8,606,601,,false
+2026-08-25,Sourdough bread,19.1,13.0,kg,tuesday,bakery,5.2,606,601,,false
+2026-08-25,Fruit salad cups,64.0,54.0,portions,tuesday,fruits,8.5,606,601,,false
+2026-08-26,Vegetable biryani,150.0,131.0,portions,wednesday,prepared_meals,16.1,625,579,,false
+2026-08-26,Chicken curry,104.0,79.0,portions,wednesday,prepared_meals,21.2,625,579,,false
+2026-08-26,Lentil soup,18.6,16.1,kg,wednesday,prepared_meals,2.1,625,579,,false
+2026-08-26,Sourdough bread,15.8,12.6,kg,wednesday,bakery,2.7,625,579,,false
+2026-08-26,Fruit salad cups,64.0,53.0,portions,wednesday,fruits,9.3,625,579,,false
+2026-08-27,Vegetable biryani,170.0,154.0,portions,thursday,prepared_meals,13.6,645,602,,false
+2026-08-27,Chicken curry,117.0,78.0,portions,thursday,prepared_meals,33.1,645,602,,false
+2026-08-27,Lentil soup,24.7,18.6,kg,thursday,prepared_meals,5.2,645,602,,false
+2026-08-27,Sourdough bread,16.9,15.1,kg,thursday,bakery,1.5,645,602,,false
+2026-08-27,Fruit salad cups,86.0,60.0,portions,thursday,fruits,22.1,645,602,,false
+2026-08-28,Vegetable biryani,192.0,137.0,portions,friday,prepared_meals,46.8,739,698,,false
+2026-08-28,Chicken curry,152.0,104.0,portions,friday,prepared_meals,40.8,739,698,,false
+2026-08-28,Lentil soup,19.2,17.6,kg,friday,prepared_meals,1.4,739,698,,false
+2026-08-28,Sourdough bread,16.5,15.1,kg,friday,bakery,1.2,739,698,,false
+2026-08-28,Fruit salad cups,78.0,69.0,portions,friday,fruits,7.6,739,698,,false
+2026-08-29,Vegetable biryani,129.0,129.0,portions,saturday,prepared_meals,0.0,690,662,,false
+2026-08-29,Chicken curry,101.0,101.0,portions,saturday,prepared_meals,0.0,690,662,,false
+2026-08-29,Lentil soup,14.6,14.6,kg,saturday,prepared_meals,0.0,690,662,,false
+2026-08-29,Sourdough bread,17.0,17.0,kg,saturday,bakery,0.0,690,662,,false
+2026-08-29,Fruit salad cups,80.0,80.0,portions,saturday,fruits,0.0,690,662,,false
+2026-08-30,Vegetable biryani,87.0,80.0,portions,sunday,prepared_meals,6.0,490,483,,false
+2026-08-30,Chicken curry,80.0,75.0,portions,sunday,prepared_meals,4.2,490,483,,false
+2026-08-30,Lentil soup,18.2,15.0,kg,sunday,prepared_meals,2.7,490,483,,false
+2026-08-30,Sourdough bread,14.0,13.0,kg,sunday,bakery,0.8,490,483,,false
+2026-08-30,Fruit salad cups,86.0,76.0,portions,sunday,fruits,8.5,490,483,,false
+2026-08-31,Vegetable biryani,124.0,109.0,portions,monday,prepared_meals,12.8,597,614,,false
+2026-08-31,Chicken curry,109.0,88.0,portions,monday,prepared_meals,17.8,597,614,,false
+2026-08-31,Lentil soup,26.8,22.0,kg,monday,prepared_meals,4.1,597,614,,false
+2026-08-31,Sourdough bread,18.9,14.6,kg,monday,bakery,3.7,597,614,,false
+2026-08-31,Fruit salad cups,60.0,51.0,portions,monday,fruits,7.6,597,614,,false
+2026-09-01,Vegetable biryani,145.0,110.0,portions,tuesday,prepared_meals,29.8,611,663,,false
+2026-09-01,Chicken curry,98.0,89.0,portions,tuesday,prepared_meals,7.6,611,663,,false
+2026-09-01,Lentil soup,22.5,21.5,kg,tuesday,prepared_meals,0.8,611,663,,false
+2026-09-01,Sourdough bread,15.3,15.3,kg,tuesday,bakery,0.0,611,663,,false
+2026-09-01,Fruit salad cups,64.0,64.0,portions,tuesday,fruits,0.0,611,663,,false
+2026-09-02,Vegetable biryani,155.0,108.0,portions,wednesday,prepared_meals,39.9,630,617,,false
+2026-09-02,Chicken curry,93.0,93.0,portions,wednesday,prepared_meals,0.0,630,617,,false
+2026-09-02,Lentil soup,19.0,18.0,kg,wednesday,prepared_meals,0.8,630,617,,false
+2026-09-02,Sourdough bread,14.9,13.9,kg,wednesday,bakery,0.8,630,617,,false
+2026-09-02,Fruit salad cups,63.0,61.0,portions,wednesday,fruits,1.7,630,617,,false
+2026-09-03,Vegetable biryani,182.0,130.0,portions,thursday,prepared_meals,44.2,650,619,,false
+2026-09-03,Chicken curry,92.0,92.0,portions,thursday,prepared_meals,0.0,650,619,,false
+2026-09-03,Lentil soup,21.9,18.5,kg,thursday,prepared_meals,2.9,650,619,,false
+2026-09-03,Sourdough bread,17.8,15.4,kg,thursday,bakery,2.0,650,619,,false
+2026-09-03,Fruit salad cups,71.0,51.0,portions,thursday,fruits,17.0,650,619,,false
+2026-09-04,Vegetable biryani,162.0,132.0,portions,friday,prepared_meals,25.5,745,647,,false
+2026-09-04,Chicken curry,123.0,112.0,portions,friday,prepared_meals,9.3,745,647,,false
+2026-09-04,Lentil soup,20.8,14.7,kg,friday,prepared_meals,5.2,745,647,,false
+2026-09-04,Sourdough bread,17.8,16.8,kg,friday,bakery,0.8,745,647,,false
+2026-09-04,Fruit salad cups,81.0,60.0,portions,friday,fruits,17.8,745,647,,false
+2026-09-05,Vegetable biryani,167.0,167.0,portions,saturday,prepared_meals,0.0,939,897,Campus open day,false
+2026-09-05,Chicken curry,131.0,131.0,portions,saturday,prepared_meals,0.0,939,897,Campus open day,false
+2026-09-05,Lentil soup,19.0,19.0,kg,saturday,prepared_meals,0.0,939,897,Campus open day,false
+2026-09-05,Sourdough bread,22.1,22.1,kg,saturday,bakery,0.0,939,897,Campus open day,false
+2026-09-05,Fruit salad cups,104.0,101.0,portions,saturday,fruits,2.5,939,897,Campus open day,false
+2026-09-06,Vegetable biryani,94.0,76.0,portions,sunday,prepared_meals,15.3,494,467,,false
+2026-09-06,Chicken curry,88.0,68.0,portions,sunday,prepared_meals,17.0,494,467,,false
+2026-09-06,Lentil soup,17.7,15.7,kg,sunday,prepared_meals,1.7,494,467,,false
+2026-09-06,Sourdough bread,15.3,12.8,kg,sunday,bakery,2.1,494,467,,false
+2026-09-06,Fruit salad cups,90.0,59.0,portions,sunday,fruits,26.3,494,467,,false
+2026-09-07,Vegetable biryani,129.0,110.0,portions,monday,prepared_meals,16.1,602,592,,false
+2026-09-07,Chicken curry,104.0,93.0,portions,monday,prepared_meals,9.3,602,592,,false
+2026-09-07,Lentil soup,26.0,18.4,kg,monday,prepared_meals,6.5,602,592,,false
+2026-09-07,Sourdough bread,17.2,14.1,kg,monday,bakery,2.6,602,592,,false
+2026-09-07,Fruit salad cups,60.0,51.0,portions,monday,fruits,7.6,602,592,,false
+2026-09-08,Vegetable biryani,130.0,123.0,portions,tuesday,prepared_meals,6.0,616,626,,false
+2026-09-08,Chicken curry,105.0,104.0,portions,tuesday,prepared_meals,0.8,616,626,,false
+2026-09-08,Lentil soup,25.4,21.1,kg,tuesday,prepared_meals,3.7,616,626,,false
+2026-09-08,Sourdough bread,18.1,15.3,kg,tuesday,bakery,2.4,616,626,,false
+2026-09-08,Fruit salad cups,76.0,62.0,portions,tuesday,fruits,11.9,616,626,,false
+2026-09-09,Vegetable biryani,140.0,140.0,portions,wednesday,prepared_meals,0.0,858,802,Campus open day,false
+2026-09-09,Chicken curry,121.0,121.0,portions,wednesday,prepared_meals,0.0,858,802,Campus open day,false
+2026-09-09,Lentil soup,23.4,22.8,kg,wednesday,prepared_meals,0.5,858,802,Campus open day,false
+2026-09-09,Sourdough bread,18.0,17.1,kg,wednesday,bakery,0.8,858,802,Campus open day,false
+2026-09-09,Fruit salad cups,79.0,79.0,portions,wednesday,fruits,0.0,858,802,Campus open day,false
+2026-09-10,Vegetable biryani,153.0,148.0,portions,thursday,prepared_meals,4.2,655,706,,false
+2026-09-10,Chicken curry,109.0,109.0,portions,thursday,prepared_meals,0.0,655,706,,false
+2026-09-10,Lentil soup,21.8,19.7,kg,thursday,prepared_meals,1.8,655,706,,false
+2026-09-10,Sourdough bread,18.2,18.2,kg,thursday,bakery,0.0,655,706,,false
+2026-09-10,Fruit salad cups,60.0,60.0,portions,thursday,fruits,0.0,655,706,,false
+2026-09-11,Vegetable biryani,156.0,156.0,portions,friday,prepared_meals,0.0,751,839,,false
+2026-09-11,Chicken curry,132.0,130.0,portions,friday,prepared_meals,1.7,751,839,,false
+2026-09-11,Lentil soup,17.3,17.3,kg,friday,prepared_meals,0.0,751,839,,false
+2026-09-11,Sourdough bread,19.8,19.6,kg,friday,bakery,0.2,751,839,,false
+2026-09-11,Fruit salad cups,71.0,70.0,portions,friday,fruits,0.8,751,839,,false
+2026-09-12,Vegetable biryani,197.0,69.0,portions,saturday,prepared_meals,108.8,386,348,,true
+2026-09-12,Chicken curry,155.0,46.0,portions,saturday,prepared_meals,92.6,386,348,,true
+2026-09-12,Lentil soup,22.4,6.6,kg,saturday,prepared_meals,13.4,386,348,,true
+2026-09-12,Sourdough bread,26.1,9.9,kg,saturday,bakery,13.8,386,348,,true
+2026-09-12,Fruit salad cups,119.0,48.0,portions,saturday,fruits,60.4,386,348,,true
+2026-09-13,Vegetable biryani,90.0,89.0,portions,sunday,prepared_meals,0.8,498,480,,false
+2026-09-13,Chicken curry,80.0,75.0,portions,sunday,prepared_meals,4.2,498,480,,false
+2026-09-13,Lentil soup,18.5,16.0,kg,sunday,prepared_meals,2.1,498,480,,false
+2026-09-13,Sourdough bread,15.1,12.3,kg,sunday,bakery,2.4,498,480,,false
+2026-09-13,Fruit salad cups,70.0,66.0,portions,sunday,fruits,3.4,498,480,,false
+2026-09-14,Vegetable biryani,130.0,123.0,portions,monday,prepared_meals,6.0,607,652,,false
+2026-09-14,Chicken curry,110.0,99.0,portions,monday,prepared_meals,9.3,607,652,,false
+2026-09-14,Lentil soup,21.7,21.5,kg,monday,prepared_meals,0.2,607,652,,false
+2026-09-14,Sourdough bread,16.6,15.2,kg,monday,bakery,1.2,607,652,,false
+2026-09-14,Fruit salad cups,60.0,60.0,portions,monday,fruits,0.0,607,652,,false
+2026-09-15,Vegetable biryani,145.0,141.0,portions,tuesday,prepared_meals,3.4,620,644,,false
+2026-09-15,Chicken curry,123.0,111.0,portions,tuesday,prepared_meals,10.2,620,644,,false
+2026-09-15,Lentil soup,24.9,21.1,kg,tuesday,prepared_meals,3.2,620,644,,false
+2026-09-15,Sourdough bread,18.1,13.8,kg,tuesday,bakery,3.7,620,644,,false
+2026-09-15,Fruit salad cups,73.0,63.0,portions,tuesday,fruits,8.5,620,644,,false
+2026-09-16,Vegetable biryani,165.0,127.0,portions,wednesday,prepared_meals,32.3,640,625,,false
+2026-09-16,Chicken curry,143.0,88.0,portions,wednesday,prepared_meals,46.8,640,625,,false
+2026-09-16,Lentil soup,26.9,17.5,kg,wednesday,prepared_meals,8.0,640,625,,false
+2026-09-16,Sourdough bread,20.2,14.7,kg,wednesday,bakery,4.7,640,625,,false
+2026-09-16,Fruit salad cups,93.0,55.0,portions,wednesday,fruits,32.3,640,625,,false
+2026-09-17,Vegetable biryani,192.0,189.0,portions,thursday,prepared_meals,2.5,891,852,Campus open day,false
+2026-09-17,Chicken curry,141.0,130.0,portions,thursday,prepared_meals,9.3,891,852,Campus open day,false
+2026-09-17,Lentil soup,25.6,25.6,kg,thursday,prepared_meals,0.0,891,852,Campus open day,false
+2026-09-17,Sourdough bread,23.6,21.4,kg,thursday,bakery,1.9,891,852,Campus open day,false
+2026-09-17,Fruit salad cups,78.0,73.0,portions,thursday,fruits,4.2,891,852,Campus open day,false
+2026-09-18,Vegetable biryani,184.0,146.0,portions,friday,prepared_meals,32.3,757,700,,false
+2026-09-18,Chicken curry,153.0,101.0,portions,friday,prepared_meals,44.2,757,700,,false
+2026-09-18,Lentil soup,20.4,15.7,kg,friday,prepared_meals,4.0,757,700,,false
+2026-09-18,Sourdough bread,23.1,15.8,kg,friday,bakery,6.2,757,700,,false
+2026-09-18,Fruit salad cups,83.0,69.0,portions,friday,fruits,11.9,757,700,,false
+2026-09-19,Vegetable biryani,81.0,81.0,portions,saturday,prepared_meals,0.0,707,735,,false
+2026-09-19,Chicken curry,54.0,54.0,portions,saturday,prepared_meals,0.0,707,735,,false
+2026-09-19,Lentil soup,7.8,7.8,kg,saturday,prepared_meals,0.0,707,735,,false
+2026-09-19,Sourdough bread,11.7,11.7,kg,saturday,bakery,0.0,707,735,,false
+2026-09-19,Fruit salad cups,57.0,57.0,portions,saturday,fruits,0.0,707,735,,false
+2026-09-20,Vegetable biryani,105.0,93.0,portions,sunday,prepared_meals,10.2,502,495,,false
+2026-09-20,Chicken curry,88.0,75.0,portions,sunday,prepared_meals,11.0,502,495,,false
+2026-09-20,Lentil soup,18.9,18.3,kg,sunday,prepared_meals,0.5,502,495,,false
+2026-09-20,Sourdough bread,14.5,12.9,kg,sunday,bakery,1.4,502,495,,false
+2026-09-20,Fruit salad cups,78.0,76.0,portions,sunday,fruits,1.7,502,495,,false
+2026-09-21,Vegetable biryani,145.0,137.0,portions,monday,prepared_meals,6.8,612,712,,false
+2026-09-21,Chicken curry,117.0,107.0,portions,monday,prepared_meals,8.5,612,712,,false
+2026-09-21,Lentil soup,25.4,25.4,kg,monday,prepared_meals,0.0,612,712,,false
+2026-09-21,Sourdough bread,17.9,17.9,kg,monday,bakery,0.0,612,712,,false
+2026-09-21,Fruit salad cups,71.0,64.0,portions,monday,fruits,6.0,612,712,,false
+2026-09-22,Vegetable biryani,166.0,126.0,portions,tuesday,prepared_meals,34.0,625,621,,false
+2026-09-22,Chicken curry,131.0,103.0,portions,tuesday,prepared_meals,23.8,625,621,,false
+2026-09-22,Lentil soup,24.9,20.3,kg,tuesday,prepared_meals,3.9,625,621,,false
+2026-09-22,Sourdough bread,16.3,16.3,kg,tuesday,bakery,0.0,625,621,,false
+2026-09-22,Fruit salad cups,74.0,55.0,portions,tuesday,fruits,16.1,625,621,,false
+2026-09-23,Vegetable biryani,150.0,110.0,portions,wednesday,prepared_meals,34.0,645,577,,false
+2026-09-23,Chicken curry,104.0,96.0,portions,wednesday,prepared_meals,6.8,645,577,,false
+2026-09-23,Lentil soup,20.6,15.9,kg,wednesday,prepared_meals,4.0,645,577,,false
+2026-09-23,Sourdough bread,17.3,13.6,kg,wednesday,bakery,3.1,645,577,,false
+2026-09-23,Fruit salad cups,65.0,58.0,portions,wednesday,fruits,6.0,645,577,,false
+2026-09-24,Vegetable biryani,223.0,137.0,portions,thursday,prepared_meals,73.1,665,654,,false
+2026-09-24,Chicken curry,153.0,95.0,portions,thursday,prepared_meals,49.3,665,654,,false
+2026-09-24,Lentil soup,30.2,17.8,kg,thursday,prepared_meals,10.5,665,654,,false
+2026-09-24,Sourdough bread,25.3,15.6,kg,thursday,bakery,8.2,665,654,,false
+2026-09-24,Fruit salad cups,86.0,80.0,portions,thursday,fruits,5.1,665,654,,false
+2026-09-25,Vegetable biryani,172.0,145.0,portions,friday,prepared_meals,22.9,763,708,,false
+2026-09-25,Chicken curry,119.0,114.0,portions,friday,prepared_meals,4.2,763,708,,false
+2026-09-25,Lentil soup,18.5,14.4,kg,friday,prepared_meals,3.5,763,708,,false
+2026-09-25,Sourdough bread,18.6,17.1,kg,friday,bakery,1.3,763,708,,false
+2026-09-25,Fruit salad cups,81.0,69.0,portions,friday,fruits,10.2,763,708,,false
+2026-09-26,Vegetable biryani,96.0,96.0,portions,saturday,prepared_meals,0.0,712,729,,false
+2026-09-26,Chicken curry,64.0,64.0,portions,saturday,prepared_meals,0.0,712,729,,false
+2026-09-26,Lentil soup,9.2,9.2,kg,saturday,prepared_meals,0.0,712,729,,false
+2026-09-26,Sourdough bread,13.8,13.8,kg,saturday,bakery,0.0,712,729,,false
+2026-09-26,Fruit salad cups,67.0,67.0,portions,saturday,fruits,0.0,712,729,,false
+2026-09-27,Vegetable biryani,110.0,84.0,portions,sunday,prepared_meals,22.1,506,451,,false
+2026-09-27,Chicken curry,88.0,68.0,portions,sunday,prepared_meals,17.0,506,451,,false
+2026-09-27,Lentil soup,21.6,14.6,kg,sunday,prepared_meals,6.0,506,451,,false
+2026-09-27,Sourdough bread,15.2,11.6,kg,sunday,bakery,3.1,506,451,,false
+2026-09-27,Fruit salad cups,90.0,69.0,portions,sunday,fruits,17.8,506,451,,false
+2026-09-28,Vegetable biryani,162.0,121.0,portions,monday,prepared_meals,34.9,617,687,,false
+2026-09-28,Chicken curry,126.0,94.0,portions,monday,prepared_meals,27.2,617,687,,false
+2026-09-28,Lentil soup,30.0,24.6,kg,monday,prepared_meals,4.6,617,687,,false
+2026-09-28,Sourdough bread,21.1,15.2,kg,monday,bakery,5.0,617,687,,false
+2026-09-28,Fruit salad cups,76.0,60.0,portions,monday,fruits,13.6,617,687,,false
+2026-09-29,Vegetable biryani,149.0,115.0,portions,tuesday,prepared_meals,28.9,630,664,,false
+2026-09-29,Chicken curry,122.0,106.0,portions,tuesday,prepared_meals,13.6,630,664,,false
+2026-09-29,Lentil soup,24.0,18.5,kg,tuesday,prepared_meals,4.7,630,664,,false
+2026-09-29,Sourdough bread,19.2,15.7,kg,tuesday,bakery,3.0,630,664,,false
+2026-09-29,Fruit salad cups,65.0,55.0,portions,tuesday,fruits,8.5,630,664,,false
+2026-09-30,Vegetable biryani,130.0,124.0,portions,wednesday,prepared_meals,5.1,650,610,,false
+2026-09-30,Chicken curry,113.0,107.0,portions,wednesday,prepared_meals,5.1,650,610,,false
+2026-09-30,Lentil soup,18.8,18.1,kg,wednesday,prepared_meals,0.6,650,610,,false
+2026-09-30,Sourdough bread,16.0,15.3,kg,wednesday,bakery,0.6,650,610,,false
+2026-09-30,Fruit salad cups,68.0,54.0,portions,wednesday,fruits,11.9,650,610,,false
+2026-10-01,Vegetable biryani,162.0,115.0,portions,thursday,prepared_meals,39.9,671,633,,false
+2026-10-01,Chicken curry,112.0,82.0,portions,thursday,prepared_meals,25.5,671,633,,false
+2026-10-01,Lentil soup,21.0,18.1,kg,thursday,prepared_meals,2.5,671,633,,false
+2026-10-01,Sourdough bread,18.4,15.5,kg,thursday,bakery,2.5,671,633,,false
+2026-10-01,Fruit salad cups,94.0,76.0,portions,thursday,fruits,15.3,671,633,,false
+2026-10-02,Vegetable biryani,171.0,171.0,portions,friday,prepared_meals,0.0,769,832,,false
+2026-10-02,Chicken curry,135.0,122.0,portions,friday,prepared_meals,11.0,769,832,,false
+2026-10-02,Lentil soup,17.0,17.0,kg,friday,prepared_meals,0.0,769,832,,false
+2026-10-02,Sourdough bread,20.2,19.8,kg,friday,bakery,0.3,769,832,,false
+2026-10-02,Fruit salad cups,81.0,71.0,portions,friday,fruits,8.5,769,832,,false
+2026-10-03,Vegetable biryani,113.0,113.0,portions,saturday,prepared_meals,0.0,718,751,,false
+2026-10-03,Chicken curry,76.0,76.0,portions,saturday,prepared_meals,0.0,718,751,,false
+2026-10-03,Lentil soup,10.9,10.9,kg,saturday,prepared_meals,0.0,718,751,,false
+2026-10-03,Sourdough bread,16.3,16.3,kg,saturday,bakery,0.0,718,751,,false
+2026-10-03,Fruit salad cups,79.0,79.0,portions,saturday,fruits,0.0,718,751,,false
+2026-10-04,Vegetable biryani,99.0,82.0,portions,sunday,prepared_meals,14.4,510,502,,false
+2026-10-04,Chicken curry,80.0,74.0,portions,sunday,prepared_meals,5.1,510,502,,false
+2026-10-04,Lentil soup,17.2,16.5,kg,sunday,prepared_meals,0.6,510,502,,false
+2026-10-04,Sourdough bread,13.7,13.5,kg,sunday,bakery,0.2,510,502,,false
+2026-10-04,Fruit salad cups,81.0,81.0,portions,sunday,fruits,0.0,510,502,,false
+2026-10-05,Vegetable biryani,143.0,126.0,portions,monday,prepared_meals,14.4,621,635,,false
+2026-10-05,Chicken curry,111.0,103.0,portions,monday,prepared_meals,6.8,621,635,,false
+2026-10-05,Lentil soup,29.0,19.9,kg,monday,prepared_meals,7.7,621,635,,false
+2026-10-05,Sourdough bread,17.9,17.1,kg,monday,bakery,0.7,621,635,,false
+2026-10-05,Fruit salad cups,71.0,60.0,portions,monday,fruits,9.3,621,635,,false
+2026-10-06,Vegetable biryani,136.0,136.0,portions,tuesday,prepared_meals,0.0,635,645,,false
+2026-10-06,Chicken curry,125.0,100.0,portions,tuesday,prepared_meals,21.2,635,645,,false
+2026-10-06,Lentil soup,21.8,21.8,kg,tuesday,prepared_meals,0.0,635,645,,false
+2026-10-06,Sourdough bread,18.5,14.9,kg,tuesday,bakery,3.1,635,645,,false
+2026-10-06,Fruit salad cups,65.0,60.0,portions,tuesday,fruits,4.2,635,645,,false
+2026-10-07,Vegetable biryani,146.0,105.0,portions,wednesday,prepared_meals,34.9,655,616,,false
+2026-10-07,Chicken curry,126.0,114.0,portions,wednesday,prepared_meals,10.2,655,616,,false
+2026-10-07,Lentil soup,21.4,18.1,kg,wednesday,prepared_meals,2.8,655,616,,false
+2026-10-07,Sourdough bread,18.1,13.7,kg,wednesday,bakery,3.7,655,616,,false
+2026-10-07,Fruit salad cups,64.0,60.0,portions,wednesday,fruits,3.4,655,616,,false
+2026-10-08,Vegetable biryani,136.0,136.0,portions,thursday,prepared_meals,0.0,676,706,,false
+2026-10-08,Chicken curry,97.0,97.0,portions,thursday,prepared_meals,0.0,676,706,,false
+2026-10-08,Lentil soup,21.4,19.4,kg,thursday,prepared_meals,1.7,676,706,,false
+2026-10-08,Sourdough bread,18.3,14.1,kg,thursday,bakery,3.6,676,706,,false
+2026-10-08,Fruit salad cups,90.0,68.0,portions,thursday,fruits,18.7,676,706,,false
+2026-10-09,Vegetable biryani,202.0,139.0,portions,friday,prepared_meals,53.5,775,762,,false
+2026-10-09,Chicken curry,144.0,114.0,portions,friday,prepared_meals,25.5,775,762,,false
+2026-10-09,Lentil soup,20.1,17.2,kg,friday,prepared_meals,2.5,775,762,,false
+2026-10-09,Sourdough bread,23.4,19.2,kg,friday,bakery,3.6,775,762,,false
+2026-10-09,Fruit salad cups,84.0,70.0,portions,friday,fruits,11.9,775,762,,false
+2026-10-10,Vegetable biryani,133.0,133.0,portions,saturday,prepared_meals,0.0,723,797,,false
+2026-10-10,Chicken curry,90.0,90.0,portions,saturday,prepared_meals,0.0,723,797,,false
+2026-10-10,Lentil soup,12.9,12.9,kg,saturday,prepared_meals,0.0,723,797,,false
+2026-10-10,Sourdough bread,19.2,19.2,kg,saturday,bakery,0.0,723,797,,false
+2026-10-10,Fruit salad cups,93.0,93.0,portions,saturday,fruits,0.0,723,797,,false
+2026-10-11,Vegetable biryani,97.0,86.0,portions,sunday,prepared_meals,9.3,513,544,,false
+2026-10-11,Chicken curry,87.0,72.0,portions,sunday,prepared_meals,12.8,513,544,,false
+2026-10-11,Lentil soup,19.5,15.3,kg,sunday,prepared_meals,3.6,513,544,,false
+2026-10-11,Sourdough bread,15.9,13.2,kg,sunday,bakery,2.3,513,544,,false
+2026-10-11,Fruit salad cups,96.0,75.0,portions,sunday,fruits,17.8,513,544,,false
+2026-10-12,Vegetable biryani,149.0,111.0,portions,monday,prepared_meals,32.3,626,589,,false
+2026-10-12,Chicken curry,122.0,82.0,portions,monday,prepared_meals,34.0,626,589,,false
+2026-10-12,Lentil soup,23.5,18.5,kg,monday,prepared_meals,4.2,626,589,,false
+2026-10-12,Sourdough bread,20.2,14.6,kg,monday,bakery,4.8,626,589,,false
+2026-10-12,Fruit salad cups,71.0,62.0,portions,monday,fruits,7.6,626,589,,false
+2026-10-13,Vegetable biryani,160.0,115.0,portions,tuesday,prepared_meals,38.2,640,654,,false
+2026-10-13,Chicken curry,118.0,104.0,portions,tuesday,prepared_meals,11.9,640,654,,false
+2026-10-13,Lentil soup,25.7,20.5,kg,tuesday,prepared_meals,4.4,640,654,,false
+2026-10-13,Sourdough bread,17.6,13.4,kg,tuesday,bakery,3.6,640,654,,false
+2026-10-13,Fruit salad cups,71.0,55.0,portions,tuesday,fruits,13.6,640,654,,false
+2026-10-14,Vegetable biryani,124.0,124.0,portions,wednesday,prepared_meals,0.0,660,710,,false
+2026-10-14,Chicken curry,135.0,104.0,portions,wednesday,prepared_meals,26.3,660,710,,false
+2026-10-14,Lentil soup,21.4,21.4,kg,wednesday,prepared_meals,0.0,660,710,,false
+2026-10-14,Sourdough bread,16.2,15.2,kg,wednesday,bakery,0.8,660,710,,false
+2026-10-14,Fruit salad cups,71.0,71.0,portions,wednesday,fruits,0.0,660,710,,false
+2026-10-15,Vegetable biryani,160.0,144.0,portions,thursday,prepared_meals,13.6,681,748,,false
+2026-10-15,Chicken curry,114.0,105.0,portions,thursday,prepared_meals,7.6,681,748,,false
+2026-10-15,Lentil soup,22.9,22.9,kg,thursday,prepared_meals,0.0,681,748,,false
+2026-10-15,Sourdough bread,16.6,16.6,kg,thursday,bakery,0.0,681,748,,false
+2026-10-15,Fruit salad cups,80.0,68.0,portions,thursday,fruits,10.2,681,748,,false
+2026-10-16,Vegetable biryani,164.0,161.0,portions,friday,prepared_meals,2.5,781,816,,false
+2026-10-16,Chicken curry,135.0,124.0,portions,friday,prepared_meals,9.3,781,816,,false
+2026-10-16,Lentil soup,20.3,20.1,kg,friday,prepared_meals,0.2,781,816,,false
+2026-10-16,Sourdough bread,22.7,18.4,kg,friday,bakery,3.7,781,816,,false
+2026-10-16,Fruit salad cups,83.0,70.0,portions,friday,fruits,11.0,781,816,,false
+2026-10-17,Vegetable biryani,157.0,151.0,portions,saturday,prepared_meals,5.1,729,665,,false
+2026-10-17,Chicken curry,106.0,98.0,portions,saturday,prepared_meals,6.8,729,665,,false
+2026-10-17,Lentil soup,15.2,15.2,kg,saturday,prepared_meals,0.0,729,665,,false
+2026-10-17,Sourdough bread,22.7,19.0,kg,saturday,bakery,3.1,729,665,,false
+2026-10-17,Fruit salad cups,110.0,88.0,portions,saturday,fruits,18.7,729,665,,false
+2026-10-18,Vegetable biryani,101.0,47.0,portions,sunday,prepared_meals,45.9,285,293,,true
+2026-10-18,Chicken curry,85.0,51.0,portions,sunday,prepared_meals,28.9,285,293,,true
+2026-10-18,Lentil soup,18.1,8.7,kg,sunday,prepared_meals,8.0,285,293,,true
+2026-10-18,Sourdough bread,15.6,8.8,kg,sunday,bakery,5.8,285,293,,true
+2026-10-18,Fruit salad cups,88.0,42.0,portions,sunday,fruits,39.1,285,293,,true
+2026-10-19,Vegetable biryani,131.0,131.0,portions,monday,prepared_meals,0.0,631,646,,false
+2026-10-19,Chicken curry,97.0,97.0,portions,monday,prepared_meals,0.0,631,646,,false
+2026-10-19,Lentil soup,21.8,21.8,kg,monday,prepared_meals,0.0,631,646,,false
+2026-10-19,Sourdough bread,17.2,16.2,kg,monday,bakery,0.8,631,646,,false
+2026-10-19,Fruit salad cups,73.0,59.0,portions,monday,fruits,11.9,631,646,,false
+2026-10-20,Vegetable biryani,136.0,104.0,portions,tuesday,prepared_meals,27.2,645,638,,false
+2026-10-20,Chicken curry,123.0,104.0,portions,tuesday,prepared_meals,16.1,645,638,,false
+2026-10-20,Lentil soup,24.2,18.4,kg,tuesday,prepared_meals,4.9,645,638,,false
+2026-10-20,Sourdough bread,15.8,14.2,kg,tuesday,bakery,1.4,645,638,,false
+2026-10-20,Fruit salad cups,65.0,65.0,portions,tuesday,fruits,0.0,645,638,,false
+2026-10-21,Vegetable biryani,146.0,127.0,portions,wednesday,prepared_meals,16.1,666,709,,false
+2026-10-21,Chicken curry,123.0,120.0,portions,wednesday,prepared_meals,2.5,666,709,,false
+2026-10-21,Lentil soup,25.3,22.6,kg,wednesday,prepared_meals,2.3,666,709,,false
+2026-10-21,Sourdough bread,17.9,16.3,kg,wednesday,bakery,1.4,666,709,,false
+2026-10-21,Fruit salad cups,84.0,74.0,portions,wednesday,fruits,8.5,666,709,,false
+2026-10-22,Vegetable biryani,170.0,127.0,portions,thursday,prepared_meals,36.5,686,662,,false
+2026-10-22,Chicken curry,124.0,108.0,portions,thursday,prepared_meals,13.6,686,662,,false
+2026-10-22,Lentil soup,27.0,20.0,kg,thursday,prepared_meals,6.0,686,662,,false
+2026-10-22,Sourdough bread,19.6,17.8,kg,thursday,bakery,1.5,686,662,,false
+2026-10-22,Fruit salad cups,80.0,66.0,portions,thursday,fruits,11.9,686,662,,false
+2026-10-23,Vegetable biryani,190.0,167.0,portions,friday,prepared_meals,19.6,787,759,,false
+2026-10-23,Chicken curry,146.0,132.0,portions,friday,prepared_meals,11.9,787,759,,false
+2026-10-23,Lentil soup,23.7,17.5,kg,friday,prepared_meals,5.3,787,759,,false
+2026-10-23,Sourdough bread,21.7,15.8,kg,friday,bakery,5.0,787,759,,false
+2026-10-23,Fruit salad cups,83.0,67.0,portions,friday,fruits,13.6,787,759,,false
+2026-10-24,Vegetable biryani,178.0,155.0,portions,saturday,prepared_meals,19.6,734,773,,false
+2026-10-24,Chicken curry,116.0,116.0,portions,saturday,prepared_meals,0.0,734,773,,false
+2026-10-24,Lentil soup,17.9,17.9,kg,saturday,prepared_meals,0.0,734,773,,false
+2026-10-24,Sourdough bread,22.4,19.6,kg,saturday,bakery,2.4,734,773,,false
+2026-10-24,Fruit salad cups,104.0,88.0,portions,saturday,fruits,13.6,734,773,,false
+2026-10-25,Vegetable biryani,55.0,55.0,portions,sunday,prepared_meals,0.0,521,510,,false
+2026-10-25,Chicken curry,60.0,60.0,portions,sunday,prepared_meals,0.0,521,510,,false
+2026-10-25,Lentil soup,10.3,10.3,kg,sunday,prepared_meals,0.0,521,510,,false
+2026-10-25,Sourdough bread,10.4,10.4,kg,sunday,bakery,0.0,521,510,,false
+2026-10-25,Fruit salad cups,50.0,50.0,portions,sunday,fruits,0.0,521,510,,false
+2026-10-26,Vegetable biryani,155.0,135.0,portions,monday,prepared_meals,17.0,636,682,,false
+2026-10-26,Chicken curry,114.0,110.0,portions,monday,prepared_meals,3.4,636,682,,false
+2026-10-26,Lentil soup,25.7,25.7,kg,monday,prepared_meals,0.0,636,682,,false
+2026-10-26,Sourdough bread,19.1,18.4,kg,monday,bakery,0.6,636,682,,false
+2026-10-26,Fruit salad cups,70.0,60.0,portions,monday,fruits,8.5,636,682,,false
+2026-10-27,Vegetable biryani,123.0,123.0,portions,tuesday,prepared_meals,0.0,650,651,,false
+2026-10-27,Chicken curry,123.0,108.0,portions,tuesday,prepared_meals,12.8,650,651,,false
+2026-10-27,Lentil soup,21.7,21.7,kg,tuesday,prepared_meals,0.0,650,651,,false
+2026-10-27,Sourdough bread,16.8,16.3,kg,tuesday,bakery,0.4,650,651,,false
+2026-10-27,Fruit salad cups,77.0,68.0,portions,tuesday,fruits,7.6,650,651,,false
+2026-10-28,Vegetable biryani,150.0,137.0,portions,wednesday,prepared_meals,11.0,671,719,,false
+2026-10-28,Chicken curry,142.0,114.0,portions,wednesday,prepared_meals,23.8,671,719,,false
+2026-10-28,Lentil soup,26.7,22.5,kg,wednesday,prepared_meals,3.6,671,719,,false
+2026-10-28,Sourdough bread,19.2,15.5,kg,wednesday,bakery,3.1,671,719,,false
+2026-10-28,Fruit salad cups,87.0,62.0,portions,wednesday,fruits,21.2,671,719,,false
+2026-10-29,Vegetable biryani,150.0,127.0,portions,thursday,prepared_meals,19.6,691,673,,false
+2026-10-29,Chicken curry,127.0,100.0,portions,thursday,prepared_meals,22.9,691,673,,false
+2026-10-29,Lentil soup,23.6,20.0,kg,thursday,prepared_meals,3.1,691,673,,false
+2026-10-29,Sourdough bread,21.0,16.1,kg,thursday,bakery,4.2,691,673,,false
+2026-10-29,Fruit salad cups,78.0,68.0,portions,thursday,fruits,8.5,691,673,,false
+2026-10-30,Vegetable biryani,197.0,172.0,portions,friday,prepared_meals,21.2,793,835,,false
+2026-10-30,Chicken curry,156.0,110.0,portions,friday,prepared_meals,39.1,793,835,,false
+2026-10-30,Lentil soup,20.6,19.5,kg,friday,prepared_meals,0.9,793,835,,false
+2026-10-30,Sourdough bread,18.6,17.0,kg,friday,bakery,1.4,793,835,,false
+2026-10-30,Fruit salad cups,79.0,79.0,portions,friday,fruits,0.0,793,835,,false
+2026-10-31,Vegetable biryani,183.0,183.0,portions,saturday,prepared_meals,0.0,740,820,,false
+2026-10-31,Chicken curry,137.0,136.0,portions,saturday,prepared_meals,0.8,740,820,,false
+2026-10-31,Lentil soup,21.1,20.4,kg,saturday,prepared_meals,0.6,740,820,,false
+2026-10-31,Sourdough bread,23.1,23.1,kg,saturday,bakery,0.0,740,820,,false
+2026-10-31,Fruit salad cups,104.0,101.0,portions,saturday,fruits,2.5,740,820,,false
+2026-11-01,Vegetable biryani,65.0,65.0,portions,sunday,prepared_meals,0.0,525,531,,false
+2026-11-01,Chicken curry,71.0,71.0,portions,sunday,prepared_meals,0.0,525,531,,false
+2026-11-01,Lentil soup,12.2,12.2,kg,sunday,prepared_meals,0.0,525,531,,false
+2026-11-01,Sourdough bread,12.3,12.3,kg,sunday,bakery,0.0,525,531,,false
+2026-11-01,Fruit salad cups,59.0,59.0,portions,sunday,fruits,0.0,525,531,,false
+2026-11-02,Vegetable biryani,159.0,106.0,portions,monday,prepared_meals,45.0,640,556,,false
+2026-11-02,Chicken curry,130.0,91.0,portions,monday,prepared_meals,33.1,640,556,,false
+2026-11-02,Lentil soup,30.3,21.8,kg,monday,prepared_meals,7.2,640,556,,false
+2026-11-02,Sourdough bread,21.7,14.2,kg,monday,bakery,6.4,640,556,,false
+2026-11-02,Fruit salad cups,71.0,54.0,portions,monday,fruits,14.4,640,556,,false
+2026-11-03,Vegetable biryani,145.0,138.0,portions,tuesday,prepared_meals,6.0,655,729,,false
+2026-11-03,Chicken curry,127.0,111.0,portions,tuesday,prepared_meals,13.6,655,729,,false
+2026-11-03,Lentil soup,25.6,22.7,kg,tuesday,prepared_meals,2.5,655,729,,false
+2026-11-03,Sourdough bread,19.2,16.6,kg,tuesday,bakery,2.2,655,729,,false
+2026-11-03,Fruit salad cups,80.0,64.0,portions,tuesday,fruits,13.6,655,729,,false
+2026-11-04,Vegetable biryani,162.0,144.0,portions,wednesday,prepared_meals,15.3,676,727,,false
+2026-11-04,Chicken curry,135.0,102.0,portions,wednesday,prepared_meals,28.1,676,727,,false
+2026-11-04,Lentil soup,26.5,24.0,kg,wednesday,prepared_meals,2.1,676,727,,false
+2026-11-04,Sourdough bread,18.3,15.0,kg,wednesday,bakery,2.8,676,727,,false
+2026-11-04,Fruit salad cups,73.0,71.0,portions,wednesday,fruits,1.7,676,727,,false
+2026-11-05,Vegetable biryani,150.0,135.0,portions,thursday,prepared_meals,12.8,697,742,,false
+2026-11-05,Chicken curry,118.0,113.0,portions,thursday,prepared_meals,4.2,697,742,,false
+2026-11-05,Lentil soup,23.6,19.7,kg,thursday,prepared_meals,3.3,697,742,,false
+2026-11-05,Sourdough bread,19.0,16.4,kg,thursday,bakery,2.2,697,742,,false
+2026-11-05,Fruit salad cups,80.0,78.0,portions,thursday,fruits,1.7,697,742,,false
+2026-11-06,Vegetable biryani,203.0,158.0,portions,friday,prepared_meals,38.2,799,762,,false
+2026-11-06,Chicken curry,130.0,130.0,portions,friday,prepared_meals,0.0,799,762,,false
+2026-11-06,Lentil soup,23.0,17.6,kg,friday,prepared_meals,4.6,799,762,,false
+2026-11-06,Sourdough bread,20.1,19.6,kg,friday,bakery,0.4,799,762,,false
+2026-11-06,Fruit salad cups,93.0,76.0,portions,friday,fruits,14.4,799,762,,false
+2026-11-07,Vegetable biryani,216.0,166.0,portions,saturday,prepared_meals,42.5,746,772,,false
+2026-11-07,Chicken curry,160.0,130.0,portions,saturday,prepared_meals,25.5,746,772,,false
+2026-11-07,Lentil soup,24.1,15.0,kg,saturday,prepared_meals,7.7,746,772,,false
+2026-11-07,Sourdough bread,27.3,19.4,kg,saturday,bakery,6.7,746,772,,false
+2026-11-07,Fruit salad cups,119.0,87.0,portions,saturday,fruits,27.2,746,772,,false
+2026-11-08,Vegetable biryani,84.0,84.0,portions,sunday,prepared_meals,0.0,714,765,Campus open day,false
+2026-11-08,Chicken curry,92.0,92.0,portions,sunday,prepared_meals,0.0,714,765,Campus open day,false
+2026-11-08,Lentil soup,15.8,15.8,kg,sunday,prepared_meals,0.0,714,765,Campus open day,false
+2026-11-08,Sourdough bread,16.0,16.0,kg,sunday,bakery,0.0,714,765,Campus open day,false
+2026-11-08,Fruit salad cups,77.0,77.0,portions,sunday,fruits,0.0,714,765,Campus open day,false
+2026-11-09,Vegetable biryani,125.0,125.0,portions,monday,prepared_meals,0.0,645,669,,false
+2026-11-09,Chicken curry,107.0,107.0,portions,monday,prepared_meals,0.0,645,669,,false
+2026-11-09,Lentil soup,25.7,22.4,kg,monday,prepared_meals,2.8,645,669,,false
+2026-11-09,Sourdough bread,16.8,16.1,kg,monday,bakery,0.6,645,669,,false
+2026-11-09,Fruit salad cups,64.0,54.0,portions,monday,fruits,8.5,645,669,,false
+2026-11-10,Vegetable biryani,163.0,137.0,portions,tuesday,prepared_meals,22.1,660,666,,false
+2026-11-10,Chicken curry,131.0,105.0,portions,tuesday,prepared_meals,22.1,660,666,,false
+2026-11-10,Lentil soup,26.8,21.4,kg,tuesday,prepared_meals,4.6,660,666,,false
+2026-11-10,Sourdough bread,19.6,16.9,kg,tuesday,bakery,2.3,660,666,,false
+2026-11-10,Fruit salad cups,76.0,64.0,portions,tuesday,fruits,10.2,660,666,,false
+2026-11-11,Vegetable biryani,170.0,136.0,portions,wednesday,prepared_meals,28.9,681,705,,false
+2026-11-11,Chicken curry,120.0,109.0,portions,wednesday,prepared_meals,9.3,681,705,,false
+2026-11-11,Lentil soup,28.3,17.9,kg,wednesday,prepared_meals,8.8,681,705,,false
+2026-11-11,Sourdough bread,17.7,16.7,kg,wednesday,bakery,0.8,681,705,,false
+2026-11-11,Fruit salad cups,84.0,84.0,portions,wednesday,fruits,0.0,681,705,,false
+2026-11-12,Vegetable biryani,159.0,70.0,portions,thursday,prepared_meals,75.6,386,385,,true
+2026-11-12,Chicken curry,133.0,66.0,portions,thursday,prepared_meals,56.9,386,385,,true
+2026-11-12,Lentil soup,23.2,10.7,kg,thursday,prepared_meals,10.6,386,385,,true
+2026-11-12,Sourdough bread,19.4,9.6,kg,thursday,bakery,8.3,386,385,,true
+2026-11-12,Fruit salad cups,92.0,38.0,portions,thursday,fruits,45.9,386,385,,true
+2026-11-13,Vegetable biryani,186.0,176.0,portions,friday,prepared_meals,8.5,805,846,,false
+2026-11-13,Chicken curry,153.0,121.0,portions,friday,prepared_meals,27.2,805,846,,false
+2026-11-13,Lentil soup,20.8,19.2,kg,friday,prepared_meals,1.4,805,846,,false
+2026-11-13,Sourdough bread,23.1,19.1,kg,friday,bakery,3.4,805,846,,false
+2026-11-13,Fruit salad cups,90.0,78.0,portions,friday,fruits,10.2,805,846,,false
+2026-11-14,Vegetable biryani,196.0,144.0,portions,saturday,prepared_meals,44.2,751,724,,false
+2026-11-14,Chicken curry,153.0,99.0,portions,saturday,prepared_meals,45.9,751,724,,false
+2026-11-14,Lentil soup,17.7,17.7,kg,saturday,prepared_meals,0.0,751,724,,false
+2026-11-14,Sourdough bread,22.9,22.2,kg,saturday,bakery,0.6,751,724,,false
+2026-11-14,Fruit salad cups,103.0,82.0,portions,saturday,fruits,17.8,751,724,,false
+2026-11-15,Vegetable biryani,99.0,90.0,portions,sunday,prepared_meals,7.6,533,506,,false
+2026-11-15,Chicken curry,109.0,73.0,portions,sunday,prepared_meals,30.6,533,506,,false
+2026-11-15,Lentil soup,18.6,16.2,kg,sunday,prepared_meals,2.0,533,506,,false
+2026-11-15,Sourdough bread,18.9,12.4,kg,sunday,bakery,5.5,533,506,,false
+2026-11-15,Fruit salad cups,91.0,81.0,portions,sunday,fruits,8.5,533,506,,false
+2026-11-16,Vegetable biryani,148.0,127.0,portions,monday,prepared_meals,17.8,650,593,,false
+2026-11-16,Chicken curry,126.0,86.0,portions,monday,prepared_meals,34.0,650,593,,false
+2026-11-16,Lentil soup,26.4,19.5,kg,monday,prepared_meals,5.9,650,593,,false
+2026-11-16,Sourdough bread,19.0,13.7,kg,monday,bakery,4.5,650,593,,false
+2026-11-16,Fruit salad cups,64.0,46.0,portions,monday,fruits,15.3,650,593,,false
+2026-11-17,Vegetable biryani,162.0,127.0,portions,tuesday,prepared_meals,29.8,664,628,,false
+2026-11-17,Chicken curry,124.0,93.0,portions,tuesday,prepared_meals,26.3,664,628,,false
+2026-11-17,Lentil soup,25.3,19.7,kg,tuesday,prepared_meals,4.8,664,628,,false
+2026-11-17,Sourdough bread,19.9,16.4,kg,tuesday,bakery,3.0,664,628,,false
+2026-11-17,Fruit salad cups,76.0,54.0,portions,tuesday,fruits,18.7,664,628,,false
+2026-11-18,Vegetable biryani,160.0,160.0,portions,wednesday,prepared_meals,0.0,686,757,,false
+2026-11-18,Chicken curry,129.0,125.0,portions,wednesday,prepared_meals,3.4,686,757,,false
+2026-11-18,Lentil soup,21.1,21.1,kg,wednesday,prepared_meals,0.0,686,757,,false
+2026-11-18,Sourdough bread,19.7,18.2,kg,wednesday,bakery,1.3,686,757,,false
+2026-11-18,Fruit salad cups,99.0,72.0,portions,wednesday,fruits,22.9,686,757,,false
+2026-11-19,Vegetable biryani,83.0,83.0,portions,thursday,prepared_meals,0.0,707,706,,false
+2026-11-19,Chicken curry,78.0,78.0,portions,thursday,prepared_meals,0.0,707,706,,false
+2026-11-19,Lentil soup,12.6,12.6,kg,thursday,prepared_meals,0.0,707,706,,false
+2026-11-19,Sourdough bread,11.3,11.3,kg,thursday,bakery,0.0,707,706,,false
+2026-11-19,Fruit salad cups,45.0,45.0,portions,thursday,fruits,0.0,707,706,,false
+2026-11-20,Vegetable biryani,208.0,189.0,portions,friday,prepared_meals,16.1,811,778,,false
+2026-11-20,Chicken curry,143.0,127.0,portions,friday,prepared_meals,13.6,811,778,,false
+2026-11-20,Lentil soup,22.7,17.6,kg,friday,prepared_meals,4.3,811,778,,false
+2026-11-20,Sourdough bread,22.5,17.9,kg,friday,bakery,3.9,811,778,,false
+2026-11-20,Fruit salad cups,92.0,78.0,portions,friday,fruits,11.9,811,778,,false
+2026-11-21,Vegetable biryani,170.0,135.0,portions,saturday,prepared_meals,29.8,757,753,,false
+2026-11-21,Chicken curry,117.0,105.0,portions,saturday,prepared_meals,10.2,757,753,,false
+2026-11-21,Lentil soup,20.9,18.5,kg,saturday,prepared_meals,2.0,757,753,,false
+2026-11-21,Sourdough bread,26.2,26.2,kg,saturday,bakery,0.0,757,753,,false
+2026-11-21,Fruit salad cups,97.0,81.0,portions,saturday,fruits,13.6,757,753,,false
+2026-11-22,Vegetable biryani,106.0,102.0,portions,sunday,prepared_meals,3.4,537,568,,false
+2026-11-22,Chicken curry,86.0,80.0,portions,sunday,prepared_meals,5.1,537,568,,false
+2026-11-22,Lentil soup,19.1,19.0,kg,sunday,prepared_meals,0.1,537,568,,false
+2026-11-22,Sourdough bread,14.6,14.6,kg,sunday,bakery,0.0,537,568,,false
+2026-11-22,Fruit salad cups,96.0,85.0,portions,sunday,fruits,9.3,537,568,,false
+2026-11-23,Vegetable biryani,150.0,121.0,portions,monday,prepared_meals,24.6,655,664,,false
+2026-11-23,Chicken curry,101.0,101.0,portions,monday,prepared_meals,0.0,655,664,,false
+2026-11-23,Lentil soup,23.0,23.0,kg,monday,prepared_meals,0.0,655,664,,false
+2026-11-23,Sourdough bread,16.2,16.2,kg,monday,bakery,0.0,655,664,,false
+2026-11-23,Fruit salad cups,54.0,54.0,portions,monday,fruits,0.0,655,664,,false
+2026-11-24,Vegetable biryani,150.0,150.0,portions,tuesday,prepared_meals,0.0,669,709,,false
+2026-11-24,Chicken curry,110.0,105.0,portions,tuesday,prepared_meals,4.2,669,709,,false
+2026-11-24,Lentil soup,23.2,23.2,kg,tuesday,prepared_meals,0.0,669,709,,false
+2026-11-24,Sourdough bread,19.4,16.8,kg,tuesday,bakery,2.2,669,709,,false
+2026-11-24,Fruit salad cups,64.0,64.0,portions,tuesday,fruits,0.0,669,709,,false

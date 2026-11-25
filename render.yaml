@@ -1,0 +1,24 @@
+# Render Blueprint for the Predict AI service (FastAPI).
+# Render → New → Blueprint → select this repository. You will be prompted for
+# ML_API_KEY (use the same value as ML_API_KEY in the web app's environment).
+services:
+  - type: web
+    name: replate-ml-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/ml-api/Dockerfile
+    dockerContext: ./services/ml-api
+    buildFilter:
+      paths:
+        - services/ml-api/**
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ML_API_KEY
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      # Trained-model cache. The free plan has no persistent disk, so the cache is
+      # rebuilt after a restart; model versions and metrics are stored in Postgres.
+      - key: MODEL_DIR
+        value: /data/models

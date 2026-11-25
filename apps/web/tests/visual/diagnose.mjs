@@ -1,0 +1,11 @@
+import { chromium } from "@playwright/test";
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const events = [];
+page.on("framenavigated", (f) => f === page.mainFrame() && events.push(`nav ${f.url()}`));
+page.on("console", (m) => events.push(`console.${m.type()} ${m.text().slice(0, 200)}`));
+page.on("pageerror", (e) => events.push(`pageerror ${e.message.slice(0, 300)}`));
+await page.goto("http://localhost:3200/login", { waitUntil: "load" });
+await page.waitForTimeout(8000);
+console.log(events.slice(0, 40).join("\n"));
+await browser.close();

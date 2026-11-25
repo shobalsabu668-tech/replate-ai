@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/shadcn-base.css";
+
+/*
+ * REPLATE AI design tokens.
+ * Brand colours are declared once here and consumed through semantic tokens
+ * (primary, muted, border, …) or the brand-* utilities. Components must not use
+ * raw hex values.
+ */
+
+@theme inline {
+  /* Brand palette */
+  --color-forest: var(--brand-forest);
+  --color-forest-900: var(--brand-forest-900);
+  --color-emerald: var(--brand-emerald);
+  --color-emerald-700: var(--brand-emerald-700);
+  --color-emerald-50: var(--brand-emerald-50);
+  --color-lime: var(--brand-lime);
+  --color-lime-50: var(--brand-lime-50);
+  --color-canvas: var(--brand-canvas);
+  --color-ink: var(--brand-ink);
+  --color-ink-muted: var(--brand-ink-muted);
+  --color-line: var(--brand-line);
+  --color-danger: var(--status-danger);
+  --color-danger-50: var(--status-danger-50);
+  --color-warning: var(--status-warning);
+  --color-warning-50: var(--status-warning-50);
+  --color-info: var(--status-info);
+  --color-info-50: var(--status-info-50);
+
+  /* Semantic (shadcn) tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px 0 rgb(21 61 43 / 0.04), 0 1px 3px 0 rgb(21 61 43 / 0.06);
+  --shadow-raised: 0 4px 12px -2px rgb(21 61 43 / 0.08), 0 2px 4px -2px rgb(21 61 43 / 0.06);
+}
+
+:root {
+  /* Brand */
+  --brand-forest: #153d2b;
+  --brand-forest-900: #0e2a1d;
+  --brand-emerald: #168451;
+  --brand-emerald-700: #106a40;
+  --brand-emerald-50: #e7f5ec;
+  --brand-lime: #c7e89b;
+  --brand-lime-50: #f3fae9;
+  --brand-canvas: #f7f8f3;
+  --brand-ink: #18231d;
+  --brand-ink-muted: #64736a;
+  --brand-line: #e3e9e3;
+
+  /* Status (WCAG AA on white and on their -50 tints) */
+  --status-danger: #b42318;
+  --status-danger-50: #fef3f2;
+  --status-warning: #a15c07;
+  --status-warning-50: #fffaeb;
+  --status-info: #1d5fa8;
+  --status-info-50: #eff6ff;
+
+  /* Semantic mapping */
+  --background: var(--brand-canvas);
+  --foreground: var(--brand-ink);
+  --card: #ffffff;
+  --card-foreground: var(--brand-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-emerald);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-emerald-50);
+  --secondary-foreground: var(--brand-forest);
+  --muted: #eff2ec;
+  --muted-foreground: var(--brand-ink-muted);
+  --accent: var(--brand-emerald-50);
+  --accent-foreground: var(--brand-forest);
+  --destructive: var(--status-danger);
+  --border: var(--brand-line);
+  --input: #d5ddd5;
+  --ring: var(--brand-emerald);
+  --radius: 0.625rem;
+
+  /* Chart series — validated with the dataviz palette validator (all pairs, light, on #ffffff):
+     lightness band, chroma floor, CVD ΔE ≥ 9.5, normal-vision ΔE ≥ 22.5, contrast ≥ 3:1.
+     Fixed meaning everywhere: 1 = redistributed / model forecast, 2 = listed / actual demand,
+     3 = recorded waste / recommended preparation (never shown together). */
+  --chart-1: #168451;
+  --chart-2: #2f6fd0;
+  --chart-3: #d4589a;
+  --chart-4: #9aa69f; /* de-emphasis reference (e.g. usual preparation) — not a categorical slot */
+  --chart-5: #e3e9e3; /* gridlines */
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--brand-ink);
+  --sidebar-primary: var(--brand-emerald);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--brand-emerald-50);
+  --sidebar-accent-foreground: var(--brand-forest);
+  --sidebar-border: var(--brand-line);
+  --sidebar-ring: var(--brand-emerald);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight text-ink;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background-color: var(--brand-lime);
+    color: var(--brand-forest);
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-raised {
+    box-shadow: var(--shadow-raised);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(21 61 43 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(21 61 43 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* Scroll-driven reveal: visible by default, animated only where supported. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

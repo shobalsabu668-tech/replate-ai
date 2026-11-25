@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Local data (embedded PostgreSQL cluster, uploaded files, ML model artefacts)
+.data/
+services/ml-api/.venv/
+services/ml-api/model_store/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Environment & secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+
+# Tooling
+.vercel
+.DS_Store
+npm-debug.log*
+.supabase/
+supabase/.temp/
