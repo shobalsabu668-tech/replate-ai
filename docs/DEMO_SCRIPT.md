@@ -1,6 +1,6 @@
 # Demo script (about 5 minutes)
 
-A live walkthrough for presenting REPLATE AI to judges. The recorded four-minute video follows the same story; see [DEMO_VIDEO.md](DEMO_VIDEO.md). Everything shown is **synthetic demo data**, and the app labels it that way on every page. Say so out loud once at the start.
+A live walkthrough for presenting REPLATE AI to judges. The recorded three-minute video follows the same story; see [DEMO_VIDEO.md](DEMO_VIDEO.md). Everything shown is **synthetic demo data**, and the app labels it that way on every page. Say so out loud once at the start.
 
 ## Before you start
 

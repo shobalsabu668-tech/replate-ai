@@ -36,7 +36,7 @@ Windows 11, Node 24.14, npm 11.11, Python 3.13.16 (via `uv`), embedded PostgreSQ
 - **Seed:** six labelled demo organizations, synthetic history, live activity through the real workflow functions, a forecast run. Re-runnable
 - **Deployment config:** `apps/web/vercel.json` (cron), `render.yaml`, `services/ml-api/Dockerfile`, `.github/workflows/ci.yml`
 - **Docs:** README, PRD, ARCHITECTURE, HLD, DATABASE, SECURITY, ML_MODEL_CARD, TESTING, DEPLOYMENT, DEMO_SCRIPT, DEMO_VIDEO, DEVPOST, WEBSITE_EXPERIENCE, plus screenshots in `docs/screenshots`
-- **Demo video:** a four-minute narrated, captioned 1080p video recorded from the running app (`tools/demo-video`, see [DEMO_VIDEO.md](docs/DEMO_VIDEO.md))
+- **Demo video:** a three-minute narrated, captioned 1080p60 video recorded in a real browser window, from typing the address on a new tab through the website and the whole app loop (`tools/demo-video`, see [DEMO_VIDEO.md](docs/DEMO_VIDEO.md))
 
 ## Verification (25 Nov 2026)
 

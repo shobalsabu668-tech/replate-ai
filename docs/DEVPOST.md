@@ -28,7 +28,7 @@ Most food-waste tools stop at "post your leftovers". In practice kitchens over-p
 - **ML service:** Python FastAPI with scikit-learn, pandas, NumPy and joblib. Features are leakage-free (every lag ≥ 7 days), the pooled models learn a scale-free target (demand relative to each item's level), evaluation uses a time-ordered holdout scored with forecast-time information only, and uncertainty comes from split-conformal residual quantiles. A walk-forward backtest (`npm run ml:backtest`) replays the pipeline week by week.
 - **AI:** Claude API (optional) for the analyst, with strict tool schemas, and for photo suggestions with structured output.
 - **Testing:** Vitest unit and integration tests against a real embedded PostgreSQL 17 with every migration applied, pytest for the ML service (including the backtest's no-look-ahead guarantee), Playwright end-to-end journeys against the production build, and responsive screenshot checks.
-- **Demo video:** recorded from the running app by a Playwright script that drives real browsers and times every action to the narration, with a locally generated voice (Kokoro) and captions. See [DEMO_VIDEO.md](DEMO_VIDEO.md).
+- **Demo video:** recorded in a real, clean Brave window from the running app. A Playwright script drives the browser and times every action to a locally generated voice (Kokoro) while the screen is captured at 60 fps; an editing script adds the camera moves, captions and end card. See [DEMO_VIDEO.md](DEMO_VIDEO.md).
 - **Deployment configuration:** Vercel (web + cron), Render (ML service, Docker), Supabase, GitHub Actions CI.
 
 ## Challenges we ran into

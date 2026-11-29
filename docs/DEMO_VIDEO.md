@@ -1,10 +1,10 @@
 # Demo video
 
-A four-minute narrated walkthrough of REPLATE AI, recorded from the running application (production build, seeded **synthetic** demo data).
+A three-minute narrated walkthrough of REPLATE AI, recorded in a real browser window. It opens on a new tab, types the address, follows the home page's story, then signs in to the demo restaurant and runs the whole loop live in the app: forecast, listing, matching, the community kitchen accepting, both confirmations, waste destinations and the AI Analyst. It closes on how we built it. Everything runs on the production build with seeded **synthetic** demo data.
 
 | | |
 | --- | --- |
-| Length | 4:00 · 1920×1080 · 30 fps · H.264 + AAC |
+| Length | 3:00 · 1920×1080 · 60 fps · H.264 + AAC |
 | File | `REPLATE-AI-demo.mp4`, attached to the repository's GitHub release (upload it to YouTube or Vimeo for the Devpost link) |
 | Captions | Burned in, and as a separate file: [demo/replate-ai-demo.srt](demo/replate-ai-demo.srt) |
 | Thumbnail | [demo/thumbnail.jpg](demo/thumbnail.jpg) |
@@ -15,152 +15,135 @@ A four-minute narrated walkthrough of REPLATE AI, recorded from the running appl
 For YouTube's chapter list (every chapter at least 10 seconds), paste:
 
 ```text
-0:00 The problem
-0:29 Predict, rescue, measure
-0:41 Predict AI: forecasts and the backtest
-1:10 Rescue: list surplus and match recipients
-1:40 Rescue: the recipient accepts
-1:56 Measure: dual confirmation
-2:11 Measure: where the rest went
-2:32 AI Analyst and administration
-2:57 How we built it
-3:29 Quality and feasibility
+0:00 Opening the website
+0:17 The idea, told by the home page
+0:39 Live demo: signing in to the demo restaurant
+0:49 Predict AI: forecasts and preparation advice
+1:11 Rescue: listing surplus with Classify AI
+1:31 Match AI: who can take it, and why
+1:42 The community kitchen accepts and collects
+1:53 Verified impact: both sides confirm
+2:07 Where the rest went: the food recovery hierarchy
+2:27 AI Analyst
+2:37 How we built it
 ```
 
 ## What the judging criteria will see
 
 | Criterion | Where in the video |
 | --- | --- |
-| Impact on the waste problem | Prevention (0:41), redistribution (1:10–2:11), recovery and the food recovery hierarchy (2:11) |
-| Technical execution | Leakage-free forecasting with a walk-forward backtest (0:41), atomic database workflows (1:40), architecture (2:57) |
-| Feasibility | Runs locally with no cloud accounts; deploys to Vercel, Render and Supabase; 210 automated tests (3:29) |
-| Completeness and polish | Every step of the loop shown live in the real app, from listing to verified impact |
-| Innovation | Match AI's explainable eligibility and scoring (1:10), honest measurement with basis labels (1:56, 2:11) |
+| Impact on the waste problem | The scale of food-service waste (0:00), prevention with Predict AI (0:49), redistribution (1:11–2:07), recovery and the food recovery hierarchy (2:07) |
+| Technical execution | Models tested on unseen days before use (0:49), explainable eligibility and scoring (1:31), atomic acceptance (1:42), verified-only impact (1:53), architecture (2:37) |
+| Feasibility | One real browser, a production build, every step live; runs locally with no cloud accounts; 210 automated tests (2:37) |
+| Completeness and polish | From typing the address to a verified handover and a logged waste destination, without leaving the browser |
+| Innovation | Food counted only when both sides confirm; Match AI explains every score; the backtest that caught our own model's flaws (2:37) |
 
 ## Script
 
-**0:00 · Title**
+**0:00 · Opening the website**
 
-> This is REPLATE AI. It helps food businesses waste less food, rescue what's left, and prove what changed.
-
-**0:07 · The problem**
-
-> In 2022 the world wasted over a billion tonnes of food. 290 million tonnes of it came from food service.
+> In 2022 the world wasted over a billion tonnes of food. 290 million tonnes of it came from food service: restaurants, canteens and caterers.
+> *(on screen: Source: UNEP Food Waste Index Report 2024)*
 >
-> Kitchens over-prepare, because running out feels worse than throwing food away.
->
-> Good surplus gets binned, because finding someone to collect it in time is hard.
->
-> And waste is rarely measured, so nobody knows if anything improved.
+> Meet REPLATE AI. It helps kitchens waste less, rescue what's left, and measure everything.
 
-**0:29 · The loop: predict, rescue, measure**
+**0:17 · The idea, told by the home page**
 
-> REPLATE closes the loop: predict how much to cook, rescue what's left, and measure only what was verified.
+> Food gets wasted twice: once when kitchens cook too much, and again when the extra can't find a home in time.
 >
-> Everything in this demo runs on synthetic data, and the app labels it that way.
-
-**0:41 · Predict AI: forecasts, recommendations and the backtest**
-
-> Predict AI learns each dish's demand from the kitchen's own history.
+> So Predict AI learns from each kitchen's own history, and suggests how much to cook.
 >
-> It tests a simple average, a linear regression and a random forest on recent days they never saw, and only uses machine learning when it wins.
+> What's left goes only to groups that can really use it, with the right storage, capacity and pickup hours.
+>
+> And food only counts as rescued once both sides confirm the handover.
+
+**0:39 · Live demo: signing in to the demo restaurant**
+
+> Let's run it as a demo restaurant. Everything you'll see is synthetic data, and the app labels it that way.
+
+**0:49 · Predict AI: forecasts and preparation advice**
+
+> Predict AI tests a simple average, a regression and a random forest on days they never saw, and only uses machine learning when it wins.
 >
 > Then it recommends how much to prepare, with a safety buffer sized from its own measured errors.
 >
-> Replaying ten weeks of synthetic history, following its advice would have cut overproduction by about a third, with less demand left unmet.
+> Replaying ten weeks of synthetic history, its advice would have cut overproduction by about a third.
+> *(on screen: Walk-forward backtest on synthetic data: overproduction −33% (portions), −22% (kg) vs cooking by habit)*
 
-**1:10 · Rescue: list surplus with Classify AI, rank recipients with Match AI**
+**1:11 · Rescue: listing surplus with Classify AI**
 
-> When there is surplus anyway, listing it takes seconds.
+> Still have surplus? Listing it takes seconds.
 >
-> Classify AI suggests the category and possible allergens, but the business confirms every allergen before publishing.
+> Classify AI suggests the category and possible allergens, and the business confirms every one before publishing.
+
+**1:31 · Match AI: who can take it, and why**
+
+> Match AI rules out groups that can't take it, ranks the rest with a published formula, and explains every score.
 >
-> Match AI rules out every recipient that can't take it: wrong storage, no capacity, outside pickup hours, or too far away.
+> One click sends the offer.
+
+**1:42 · The community kitchen accepts and collects**
+
+> The community kitchen accepts. If two groups accept at the same moment, exactly one gets it.
 >
-> It ranks the rest with a published formula, and explains every score. One click sends the offer.
+> They schedule a pickup, and confirm how much they collected.
 
-**1:40 · Rescue: the community kitchen accepts and collects**
+**1:53 · Verified impact: both sides confirm**
 
-> The community kitchen sees the offer, with the same reasons.
+> When the restaurant confirms too, the food counts as redistributed: once, at the lower confirmed quantity.
 >
-> Accepting is atomic in the database: if two recipients accept at the same moment, exactly one wins.
+> That verified number is what the impact dashboard reports, never mixed with estimates.
+
+**2:07 · Where the rest went: the food recovery hierarchy**
+
+> Food that can't be eaten is logged with where it went: compost, anaerobic digestion, animal feed or landfill.
 >
-> They schedule the pickup, and confirm the quantity they collected.
+> So every kitchen sees its whole food recovery hierarchy: prevented, redistributed, recovered and disposed.
 
-**1:56 · Measure: dual confirmation and verified impact**
+**2:27 · AI Analyst**
 
-> Food only counts as redistributed when both sides confirm the handover. It's counted once, at the lower confirmed quantity.
+> And anyone can ask the AI Analyst in plain English. It runs only approved, read-only queries, and cites its sources.
+> *(on screen: Shown in built-in mode. With an API key, Claude does the reasoning.)*
+
+**2:37 · How we built it**
+
+> We built it with Next.js and PostgreSQL, where row-level security and database functions enforce every rule, plus a Python forecasting service.
 >
-> That verified number is what the impact dashboard reports, and it is never mixed with estimates.
-
-**2:11 · Measure: where the rest went, the food recovery hierarchy**
-
-> Food that still can't be eaten is logged with the reason, and where it went: animal feed, compost, anaerobic digestion or landfill.
+> It's backed by 210 automated tests, and our backtest even caught two flaws in our own model, which we fixed.
 >
-> So the kitchen sees the whole food recovery hierarchy: prevented, redistributed, recovered and disposed, each marked as estimated, verified or recorded.
-
-**2:32 · AI Analyst**
-
-> Anyone can ask the AI Analyst a question in plain English.
->
-> It can only call read-only, approved queries for its own organization, and it cites its sources. Here it runs in built-in mode; with an API key, Claude does the reasoning.
-
-**2:48 · Administration**
-
-> Administrators verify every organization before it can give or receive food, and every change lands in an audit log.
-
-**2:57 · How we built it**
-
-> So, how did we build it?
->
-> The web app is Next.js and React. Every request runs inside Postgres as the signed-in user, so row-level security decides what each organization can see.
->
-> Accepting, scheduling and confirming are database functions that lock rows and enforce the workflow, even under concurrency.
->
-> Predict AI is a Python service (FastAPI, scikit-learn) with leakage-free features and a walk-forward backtest. The analyst uses Claude with strict tool schemas.
-
-**3:29 · Quality and feasibility**
-
-> It's tested like production software: 112 unit tests, 52 integration tests on real Postgres, 36 for the forecasting service, and 10 end-to-end journeys in a browser.
->
-> The backtest even caught two flaws in our own model. We fixed both, and added tests so they stay fixed.
->
-> It runs locally with no cloud accounts, and is set up to deploy on Vercel, Render and Supabase.
-
-**3:55 · Close**
-
-> That is REPLATE AI. Waste less. Rescue more. Measure everything.
+> That's REPLATE AI. Waste less. Rescue more. Measure everything.
 
 ## How it was made
 
-Everything on screen is the real application. Nothing is mocked or edited after recording.
+Everything on screen is the real website and application, in one browser window. There are no slides and no mock-ups.
 
-1. **Data.** `npm run db:seed` creates the labelled synthetic demo organizations and history on an isolated database. The listing, offer, acceptance, pickup, both confirmations and the waste log in the video are created live during recording.
-2. **Narration first.** `tools/demo-video/tts.py` turns [narration.json](../tools/demo-video/narration.json) into one WAV per line with Kokoro, and writes the planned timing of every line.
-3. **Recording.** `tools/demo-video/record.mjs` drives headless Chromium on the GPU with Playwright, at a 1280×720 layout rendered at 1.5× (1920×1080 frames from the DevTools screencast). It moves a visible cursor, types and clicks like a person, and starts each step's visuals on that line's cue. When a step runs long, the line and every later one move with it, so voice and picture stay in sync.
-4. **Slides.** The problem, architecture and quality slides are HTML (`slides.html`) in the app's own design language, revealed line by line.
-5. **Assembly.** `overlays.mjs` renders captions, chapter chips and the backtest card. `assemble.py` (ffmpeg) turns each scene's frames into a constant-30 fps clip, places every narration line at its recorded time, normalises loudness to −16 LUFS in two passes, and encodes the final MP4 and the `.srt`.
-6. **Checks.** `sheet.py` builds contact sheets at every line's start, middle and end. `transcribe_check.py` transcribes the final narration with Whisper (small.en) and compares it with the script word by word: 594 words, 98% identical; the remaining differences are spellings such as "tons" for "tonnes" and "superbase" for "Supabase".
+1. **Data.** `npm run db:seed` creates the labelled synthetic demo organizations and history on an isolated database. The listing, offer, acceptance, pickup, both confirmations, the waste log and the analyst's answer are created live during the take. The web server runs with `SHOW_DEMO_CREDENTIALS=true`, so signing in is one click.
+2. **Narration first.** [`tts.py`](../tools/demo-video/tts.py) turns [`narration.json`](../tools/demo-video/narration.json) into one WAV per line with Kokoro and records each line's length.
+3. **Recording.** [`record.mjs`](../tools/demo-video/record.mjs) opens Brave with a fresh, throwaway profile: no extensions, no toolbar extras, no saved logins. The window is maximised at 1.25× scale and kept on top, and Windows Desktop Duplication (ffmpeg `ddagrab`) captures it at 60 fps. Playwright drives the page over the DevTools protocol, with a visible pointer on app pages; the public site draws its own 3D plate cursor. The address is typed into the real address bar. Each narration line starts at a logged moment, and the script waits for it to finish before moving on, so voice and picture can't drift apart. Account switches happen off camera between segments. Off-camera magenta flashes pin the wall clock to the capture.
+4. **Editing.** [`compose.mjs`](../tools/demo-video/compose.mjs) finds the flashes and fits capture time to wall-clock time (residuals under 30 ms). It keeps only the logged segments, places the window on a backdrop and applies the logged camera moves, each framed on a page element. It dissolves across cuts and slides the window aside for the end card ([`endcard.mjs`](../tools/demo-video/endcard.mjs), set in the site's own fonts). It burns in the captions, with chapter labels and on-screen source notes, using libass. Finally it normalises loudness to −16 LUFS in two passes and encodes H.264 (BT.709).
+5. **Checks.** `node record.mjs --dry` walks the whole script in an invisible browser and saves a still for every line. `node compose.mjs stills 12.5,60` renders any moment of the edit. [`transcribe_check.py`](../tools/demo-video/transcribe_check.py) transcribes the finished video with Whisper (small.en) and compares it with the script word by word.
 
 ### Reproduce
 
 ```bash
-# 1. An isolated stack with demo data (see BUILD_STATUS.md / TESTING.md), e.g. web on :3390
-# 2. Tools (Python 3.12, separate from the app):
-uv venv tools/demo-video/.venv --python 3.12
-uv pip install --python tools/demo-video/.venv -r tools/demo-video/requirements.txt
+# 1. An isolated stack with fresh demo data (see TESTING.md), web on :3390 with SHOW_DEMO_CREDENTIALS=true
+# 2. Tools (Windows; Brave; ffmpeg 6+ with ddagrab and libass, e.g. a gyan.dev build; Python 3.12):
+cd tools/demo-video && npm install
+uv venv .venv --python 3.12 && uv pip install --python .venv -r requirements.txt
 #    Kokoro model files (kokoro-v1.0.onnx, voices-v1.0.bin) into tools/demo-video/models
-cd tools/demo-video
-.venv/Scripts/python tts.py                     # narration + timings.json
-BASE=http://localhost:3390 DEMO_PASSWORD=… ADMIN_EMAIL=… ADMIN_PASSWORD=… node record.mjs
-node overlays.mjs
-.venv/Scripts/python assemble.py                # -> REPLATE-AI-demo.mp4 + .srt
+.venv/Scripts/python tts.py                      # narration + work/narration/manifest.json
+node record.mjs --dry                            # rehearsal, stills in work/dry
+FFMPEG=/path/to/ffmpeg node record.mjs           # the take: Brave fills the screen for ~4 minutes
+node endcard.mjs
+FFMPEG=/path/to/ffmpeg node compose.mjs render   # -> work/final/REPLATE-AI-demo.mp4 + .srt
+.venv/Scripts/python transcribe_check.py
 ```
 
-The listing scene creates data, so re-run `npm run db:seed` before recording the app scenes again. Pickup windows are real: record while the demo community kitchen is open (Mon–Sat, 07:00–22:00 London time).
+The take creates data, so run `npm run db:seed` before each one. Pickup windows are real: record while the demo community kitchen can collect before the listing's deadline. Turn off desktop notifications during a take: anything that pops up over the window is captured.
 
 ## Honesty notes
 
-- All data shown is synthetic and labelled as such in the app. The backtest figures are on synthetic data and are not real-world results.
-- The AI Analyst runs in its deterministic mode in the video because no API key was configured; the narration says so.
+- All data shown is synthetic and labelled as such in the app. The backtest figures are on synthetic data and are not real-world results; the caption says so.
+- The AI Analyst runs in its built-in (deterministic) mode because no API key was configured; an on-screen note says so.
 - The problem statistics are from the UNEP Food Waste Index Report 2024 (data for 2022), cited on screen.
+- Beyond cuts, zooms and dissolves, one repair was made. A desktop call notification covered the left edge of the window for about seven seconds while the Record waste dialog was open. That area, which is outside the dialog, was replaced with the same area from a frame half a second earlier, when only the unchanging page backdrop was there. The 0.8 seconds where it overlapped the dialog closing were cut. No app content was changed.

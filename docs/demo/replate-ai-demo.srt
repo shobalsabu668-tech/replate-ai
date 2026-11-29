@@ -1,131 +1,98 @@
 1
-00:00:00,454 --> 00:00:06,741
-This is REPLATE AI. It helps food businesses waste less food, rescue what's left, and prove what changed.
+00:00:01,016 --> 00:00:11,374
+In 2022 the world wasted over a billion tonnes of food. 290 million tonnes of it came from food service: restaurants, canteens and caterers.
+(Source: UNEP Food Waste Index Report 2024)
 
 2
-00:00:07,886 --> 00:00:15,837
-In 2022 the world wasted over a billion tonnes of food. 290 million tonnes of it came from food service.
+00:00:11,425 --> 00:00:17,010
+Meet REPLATE AI. It helps kitchens waste less, rescue what's left, and measure everything.
 
 3
-00:00:15,919 --> 00:00:20,393
-Kitchens over-prepare, because running out feels worse than throwing food away.
+00:00:17,072 --> 00:00:23,620
+THE PROBLEM · Food gets wasted twice: once when kitchens cook too much, and again when the extra can't find a home in time.
 
 4
-00:00:20,473 --> 00:00:25,075
-Good surplus gets binned, because finding someone to collect it in time is hard.
+00:00:23,680 --> 00:00:28,797
+PREDICT · So Predict AI learns from each kitchen's own history, and suggests how much to cook.
 
 5
-00:00:25,154 --> 00:00:29,180
-And waste is rarely measured, so nobody knows if anything improved.
+00:00:28,847 --> 00:00:34,863
+RESCUE · What's left goes only to groups that can really use it, with the right storage, capacity and pickup hours.
 
 6
-00:00:30,283 --> 00:00:36,570
-REPLATE closes the loop: predict how much to cook, rescue what's left, and measure only what was verified.
+00:00:34,918 --> 00:00:39,363
+MEASURE · And food only counts as rescued once both sides confirm the handover.
 
 7
-00:00:36,640 --> 00:00:41,306
-Everything in this demo runs on synthetic data, and the app labels it that way.
+00:00:39,425 --> 00:00:45,640
+LIVE DEMO · Let's run it as a demo restaurant. Everything you'll see is synthetic data, and the app labels it that way.
 
 8
-00:00:42,425 --> 00:00:46,771
-Predict AI learns each dish's demand from the kitchen's own history.
+00:00:49,328 --> 00:00:58,033
+PREDICT AI · Predict AI tests a simple average, a regression and a random forest on days they never saw, and only uses machine learning when it wins.
 
 9
-00:00:46,847 --> 00:00:55,545
-It tests a simple average, a linear regression and a random forest on recent days they never saw, and only uses machine learning when it wins.
-
-10
-00:00:55,624 --> 00:01:01,165
+00:00:58,095 --> 00:01:03,684
 Then it recommends how much to prepare, with a safety buffer sized from its own measured errors.
 
+10
+00:01:03,735 --> 00:01:09,454
+Replaying ten weeks of synthetic history, its advice would have cut overproduction by about a third.
+(Walk-forward backtest on synthetic data: overproduction −33% (portions), −22% (kg) vs cooking by habit)
+
 11
-00:01:01,239 --> 00:01:09,659
-Replaying ten weeks of synthetic history, following its advice would have cut overproduction by about a third, with less demand left unmet.
+00:01:11,399 --> 00:01:14,042
+RESCUE · Still have surplus? Listing it takes seconds.
 
 12
-00:01:10,784 --> 00:01:13,765
-When there is surplus anyway, listing it takes seconds.
+00:01:19,576 --> 00:01:26,655
+Classify AI suggests the category and possible allergens, and the business confirms every one before publishing.
 
 13
-00:01:15,676 --> 00:01:23,286
-Classify AI suggests the category and possible allergens, but the business confirms every allergen before publishing.
+00:01:31,050 --> 00:01:37,825
+MATCH AI · Match AI rules out groups that can't take it, ranks the rest with a published formula, and explains every score.
 
 14
-00:01:26,120 --> 00:01:34,327
-Match AI rules out every recipient that can't take it: wrong storage, no capacity, outside pickup hours, or too far away.
+00:01:37,887 --> 00:01:39,551
+One click sends the offer.
 
 15
-00:01:34,401 --> 00:01:40,091
-It ranks the rest with a published formula, and explains every score. One click sends the offer.
+00:01:42,232 --> 00:01:47,807
+COMMUNITY KITCHEN · The community kitchen accepts. If two groups accept at the same moment, exactly one gets it.
 
 16
-00:01:41,231 --> 00:01:44,660
-The community kitchen sees the offer, with the same reasons.
+00:01:47,869 --> 00:01:51,257
+They schedule a pickup, and confirm how much they collected.
 
 17
-00:01:44,744 --> 00:01:51,394
-Accepting is atomic in the database: if two recipients accept at the same moment, exactly one wins.
+00:01:53,945 --> 00:02:00,400
+VERIFIED IMPACT · When the restaurant confirms too, the food counts as redistributed: once, at the lower confirmed quantity.
 
 18
-00:01:51,470 --> 00:01:55,048
-They schedule the pickup, and confirm the quantity they collected.
+00:02:00,457 --> 00:02:05,680
+That verified number is what the impact dashboard reports, never mixed with estimates.
 
 19
-00:01:56,963 --> 00:02:04,786
-Food only counts as redistributed when both sides confirm the handover. It's counted once, at the lower confirmed quantity.
+00:02:07,627 --> 00:02:14,458
+WHERE THE REST WENT · Food that can't be eaten is logged with where it went: compost, anaerobic digestion, animal feed or landfill.
 
 20
-00:02:04,856 --> 00:02:10,482
-That verified number is what the impact dashboard reports, and it is never mixed with estimates.
+00:02:18,248 --> 00:02:25,221
+So every kitchen sees its whole food recovery hierarchy: prevented, redistributed, recovered and disposed.
 
 21
-00:02:11,589 --> 00:02:19,796
-Food that still can't be eaten is logged with the reason, and where it went: animal feed, compost, anaerobic digestion or landfill.
+00:02:27,372 --> 00:02:35,126
+AI ANALYST · And anyone can ask the AI Analyst in plain English. It runs only approved, read-only queries, and cites its sources.
+(Shown in built-in mode. With an API key, Claude does the reasoning.)
 
 22
-00:02:21,332 --> 00:02:32,100
-So the kitchen sees the whole food recovery hierarchy: prevented, redistributed, recovered and disposed, each marked as estimated, verified or recorded.
+00:02:37,743 --> 00:02:46,842
+HOW WE BUILT IT · We built it with Next.js and PostgreSQL, where row-level security and database functions enforce every rule, plus a Python forecasting service.
 
 23
-00:02:33,226 --> 00:02:37,017
-Anyone can ask the AI Analyst a question in plain English.
+00:02:46,895 --> 00:02:53,953
+It's backed by 210 automated tests, and our backtest even caught two flaws in our own model, which we fixed.
 
 24
-00:02:37,136 --> 00:02:47,925
-It can only call read-only, approved queries for its own organization, and it cites its sources. Here it runs in built-in mode; with an API key, Claude does the reasoning.
-
-25
-00:02:49,065 --> 00:02:56,675
-Administrators verify every organization before it can give or receive food, and every change lands in an audit log.
-
-26
-00:02:57,784 --> 00:02:59,442
-So, how did we build it?
-
-27
-00:02:59,515 --> 00:03:10,368
-The web app is Next.js and React. Every request runs inside Postgres as the signed-in user, so row-level security decides what each organization can see.
-
-28
-00:03:10,438 --> 00:03:18,090
-Accepting, scheduling and confirming are database functions that lock rows and enforce the workflow, even under concurrency.
-
-29
-00:03:18,168 --> 00:03:29,042
-Predict AI is a Python service (FastAPI, scikit-learn) with leakage-free features and a walk-forward backtest. The analyst uses Claude with strict tool schemas.
-
-30
-00:03:30,151 --> 00:03:42,113
-It's tested like production software: 112 unit tests, 52 integration tests on real Postgres, 36 for the forecasting service, and 10 end-to-end journeys in a browser.
-
-31
-00:03:42,186 --> 00:03:48,367
-The backtest even caught two flaws in our own model. We fixed both, and added tests so they stay fixed.
-
-32
-00:03:48,448 --> 00:03:54,500
-It runs locally with no cloud accounts, and is set up to deploy on Vercel, Render and Supabase.
-
-33
-00:03:55,620 --> 00:03:59,774
-That is REPLATE AI. Waste less. Rescue more. Measure everything.
+00:02:54,011 --> 00:02:58,107
+That's REPLATE AI. Waste less. Rescue more. Measure everything.

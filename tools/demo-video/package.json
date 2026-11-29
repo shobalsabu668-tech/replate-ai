@@ -1,0 +1,15 @@
+{
+  "name": "replate-demo-video",
+  "private": true,
+  "description": "Records and edits the REPLATE AI demo video (see docs/DEMO_VIDEO.md).",
+  "type": "module",
+  "scripts": {
+    "dry": "node record.mjs --dry",
+    "record": "node record.mjs",
+    "endcard": "node endcard.mjs",
+    "compose": "node compose.mjs render"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

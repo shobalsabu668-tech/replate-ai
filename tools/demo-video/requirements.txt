@@ -3,5 +3,4 @@ kokoro-onnx
 soundfile
 numpy
 imageio-ffmpeg
-pillow
 faster-whisper
