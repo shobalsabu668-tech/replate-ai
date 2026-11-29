@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { PlateRing } from "./plate-ring";
 
 const COLUMNS = [
   {
     title: "Product",
     links: [
-      { href: "/#product", label: "Intelligence modules" },
+      { href: "/#story", label: "Follow the food" },
       { href: "/how-it-works", label: "How it works" },
-      { href: "/impact", label: "Impact methodology" },
+      { href: "/impact", label: "How we count impact" },
     ],
   },
   {
@@ -24,42 +25,57 @@ const COLUMNS = [
       { href: "/about", label: "About" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
+      { href: "/login", label: "Log in" },
     ],
   },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-card">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-8">
-        <div className="max-w-sm">
-          <Logo />
-          <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-            Waste less. Rescue more. Measure everything. An AI platform for preventing food waste and redistributing surplus food.
+    <footer className="relative z-10 bg-stage-950 text-porcelain">
+      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-3xl font-display text-display-md text-porcelain">
+            Waste <em className="text-lime">less</em>. Rescue <em className="text-lime">more</em>. Measure{" "}
+            <em className="text-lime">everything</em>.
           </p>
-          <div className="mt-5 rounded-lg border border-dashed border-line p-3 text-xs leading-relaxed text-ink-muted">
-            <p className="font-medium text-ink">Contact (placeholder)</p>
-            <p>contact@replate.example — placeholder address for the hackathon prototype; not a monitored inbox.</p>
-          </div>
+          <PlateRing closed className="size-16 shrink-0 text-lime sm:size-20" />
         </div>
-        {COLUMNS.map((col) => (
-          <div key={col.title}>
-            <p className="text-sm font-semibold text-ink">{col.title}</p>
-            <ul className="mt-3 flex flex-col gap-2">
-              {col.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-ink-muted hover:text-forest">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        <div className="mk-rule mt-10 text-porcelain" aria-hidden />
+
+        <div className="grid gap-12 py-12 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+          <div className="max-w-sm">
+            <Logo inverted className="outline-lime focus-visible:outline-2" />
+            <p className="mt-4 text-sm leading-relaxed text-porcelain/65">
+              Helps kitchens cook the right amount, share what&apos;s left, and count only what both sides confirm.
+            </p>
+            <div className="mt-6 border-l border-porcelain/15 pl-4 text-xs leading-relaxed text-porcelain/55">
+              <p className="mk-eyebrow text-porcelain/70">Contact · placeholder</p>
+              <p className="mt-1.5">contact@replate.example is a placeholder for the hackathon prototype, not a monitored inbox.</p>
+            </div>
           </div>
-        ))}
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <p className="mk-eyebrow text-porcelain/50">{col.title}</p>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="mk-link text-sm text-porcelain/80 outline-none hover:text-porcelain focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} REPLATE AI. Built for Arbiter Hacks V1 — Theme Track: Rethinking Waste.</p>
+      <div className="border-t border-porcelain/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs leading-relaxed text-porcelain/55 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <p>© {new Date().getFullYear()} REPLATE AI. Built for Arbiter Hacks V1, Theme Track: Rethinking Waste.</p>
           <p>REPLATE AI does not certify food safety. Donating organizations remain responsible for the food they provide.</p>
         </div>
       </div>

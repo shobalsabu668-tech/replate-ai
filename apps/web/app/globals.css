@@ -79,6 +79,23 @@
   /* Elevation */
   --shadow-card: 0 1px 2px 0 rgb(21 61 43 / 0.04), 0 1px 3px 0 rgb(21 61 43 / 0.06);
   --shadow-raised: 0 4px 12px -2px rgb(21 61 43 / 0.08), 0 2px 4px -2px rgb(21 61 43 / 0.06);
+
+  /* Marketing site ("Grain by Grain", see docs/WEBSITE_EXPERIENCE.md).
+     Stage = the cinematic night-kitchen chapters; paper = the ledger chapters. */
+  --color-stage-950: var(--mk-stage-950);
+  --color-stage-900: var(--mk-stage-900);
+  --color-stage-800: var(--mk-stage-800);
+  --color-stage-700: var(--mk-stage-700);
+  --color-porcelain: var(--mk-porcelain);
+  --color-paper: var(--mk-paper);
+  --color-paper-deep: var(--mk-paper-deep);
+  --color-paper-ink-muted: var(--mk-paper-ink-muted);
+  --color-saffron: var(--mk-saffron);
+  --color-clay: var(--mk-clay);
+  --color-ghost: var(--mk-ghost);
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 :root {
@@ -142,6 +159,21 @@
   --sidebar-accent-foreground: var(--brand-forest);
   --sidebar-border: var(--brand-line);
   --sidebar-ring: var(--brand-emerald);
+
+  /* Marketing site palette (contrast-checked: porcelain/lime/saffron/clay on stage-950,
+     forest/paper-ink-muted/emerald-700 on paper all ≥ 4.5:1). */
+  --mk-stage-950: #07140e;
+  --mk-stage-900: #0b1f16;
+  --mk-stage-800: #10291d;
+  --mk-stage-700: #1a3d2c;
+  --mk-porcelain: #f3efe6;
+  --mk-paper: #f4f1e9;
+  --mk-paper-deep: #ebe6da;
+  --mk-paper-ink-muted: #55635a;
+  --mk-saffron: #e3a23b;
+  --mk-clay: #e0937a;
+  /* "Avoidable" grains in the forecast chart (planned, never needed). */
+  --mk-ghost: #a8bdb0;
 }
 
 @layer base {
@@ -217,5 +249,167 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Marketing site
+ * ------------------------------------------------------------------------- */
+
+html:has(.marketing-root) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: var(--mk-stage-950);
+}
+
+/* On the public site, the app's neutral surfaces take on the warm paper palette. */
+.marketing-root {
+  --card: #fbf9f3;
+  --brand-canvas: #efeadf;
+  --brand-line: #e0d9cb;
+  --border: #e0d9cb;
+  --brand-ink-muted: var(--mk-paper-ink-muted);
+  --muted-foreground: var(--mk-paper-ink-muted);
+}
+
+@layer utilities {
+  /* Fraunces at display optical size, softened slightly: warm, editorial, legible. */
+  .font-display {
+    /* Literal stack: @theme inline does not emit --font-display at runtime. */
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 30;
+    letter-spacing: -0.022em;
+  }
+  .text-display-xl {
+    font-size: clamp(2.6rem, 1.15rem + 5.4vw, 6.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.032em;
+  }
+  .text-display-lg {
+    font-size: clamp(2.15rem, 1.15rem + 3.4vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.028em;
+  }
+  .text-display-md {
+    font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.5rem);
+    line-height: 1.08;
+  }
+  /* Measurement label: the voice of the ledger. */
+  .mk-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  /* A hairline with calibration ticks, echoing the plate rim. */
+  .mk-rule {
+    height: 9px;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 12px),
+      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 120px);
+    background-size: 100% 1px, 100% 4px, 100% 9px;
+    background-position: 0 100%, 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    opacity: 0.22;
+  }
+  .mk-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 240ms var(--ease-out-quint), color 160ms ease;
+  }
+  .mk-link:hover,
+  .mk-link:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* The night-kitchen stage behind the cinematic chapters. */
+.stage-backdrop {
+  background:
+    radial-gradient(38% 44% at 69% 52%, rgb(227 162 59 / 0.07), transparent 72%),
+    radial-gradient(70% 60% at 70% 58%, rgb(26 61 44 / 0.5), transparent 75%),
+    linear-gradient(180deg, #0b1f16 0%, #07140e 55%, #050f0a 100%);
+}
+@media (max-aspect-ratio: 9/10) {
+  .stage-backdrop {
+    background:
+      radial-gradient(70% 34% at 50% 30%, rgb(227 162 59 / 0.08), transparent 72%),
+      radial-gradient(90% 50% at 50% 34%, rgb(26 61 44 / 0.5), transparent 75%),
+      linear-gradient(180deg, #0b1f16 0%, #07140e 55%, #050f0a 100%);
+  }
+}
+/* Fine film grain: hides gradient banding and gives the stage a photographic texture. */
+.stage-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+/* Paper texture for ledger chapters (very subtle). */
+.paper-texture {
+  background-color: var(--mk-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Hero entrance: CSS only, so content is visible without JavaScript and instantly with reduced motion. */
+@keyframes mk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mk-rise {
+  animation: mk-rise 0.9s var(--ease-out-quint) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 250ms);
+}
+.mk-fade {
+  animation: mk-fade 1.2s var(--ease-out-quint) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 250ms);
+}
+@keyframes mk-scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  70%,
+  100% {
+    transform: translateY(260%);
+  }
+}
+.mk-scroll-cue {
+  animation: mk-scroll-cue 2.4s var(--ease-in-out-cubic) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-scroll-cue {
+    animation: none;
+  }
+}
+
+/* Legibility scrims over the stage: text column on the left (wide), bottom (tall). */
+.stage-scrim {
+  background: linear-gradient(90deg, rgb(7 20 14 / 0.82) 0%, rgb(7 20 14 / 0.5) 30%, rgb(7 20 14 / 0) 56%);
+}
+@media (max-aspect-ratio: 9/10) {
+  .stage-scrim {
+    background: linear-gradient(0deg, rgb(7 20 14 / 0.94) 0%, rgb(7 20 14 / 0.78) 36%, rgb(7 20 14 / 0) 60%);
+  }
+  /* Story chapters on phones read from solid sheets: let the scene breathe. */
+  .stage-scrim[data-story] {
+    opacity: 0;
   }
 }

@@ -1,0 +1,21 @@
+/* The public site's 3D plate cursor (plate-cursor-engine.ts). The class is added only after the
+   first mouse move, so the system cursor shows until there is something to draw. Text fields
+   keep the system I-beam: this selector matches TEXT_FIELD in the engine. */
+html.plate-cursor,
+html.plate-cursor * {
+  cursor: none !important;
+}
+html.plate-cursor
+  :is(
+    input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"], [type="image"]):not(:disabled),
+    textarea:not(:disabled),
+    [contenteditable]:not([contenteditable="false"]),
+    [contenteditable]:not([contenteditable="false"]) *
+  ) {
+  cursor: auto !important;
+}
+@media print {
+  .plate-cursor-canvas {
+    display: none !important;
+  }
+}

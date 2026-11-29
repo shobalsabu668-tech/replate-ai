@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BarChart3, Camera, ClipboardList, Sparkles, Target, TrendingUp } from "lucide-react";
 import { CtaBand, MarketingSection, PageHero } from "@/components/marketing/sections";
-import { Button } from "@/components/ui/button";
+import { MkButton } from "@/components/marketing/mk-button";
 
 export const metadata: Metadata = {
   title: "For food businesses",
@@ -10,12 +9,12 @@ export const metadata: Metadata = {
 };
 
 const FEATURES = [
-  { icon: TrendingUp, title: "Prepare closer to real demand", body: "Upload past preparation and sales or log them daily. Predict AI recommends quantities per menu item, with a safety buffer sized from its measured error." },
-  { icon: ClipboardList, title: "Know where waste comes from", body: "Log discarded food with a reason — overproduction, spoilage, unsold food, preparation waste. Daily, weekly and monthly reports show the pattern." },
-  { icon: Camera, title: "List surplus in minutes", body: "Enter what you have, its deadline, storage and allergens. Classify AI suggests a category, tags and description you can edit before publishing." },
-  { icon: Target, title: "Reach the right recipient", body: "See which verified organizations can safely take the food before your deadline, ranked with an explainable score. You choose who receives an offer." },
-  { icon: BarChart3, title: "Report what actually happened", body: "Redistribution is counted only after both sides confirm the handover, so your numbers stand up to scrutiny." },
-  { icon: Sparkles, title: "Ask your data", body: "The AI Analyst answers questions such as “which weekdays generate the most surplus?” using only your organization's records, with references." },
+  { icon: TrendingUp, title: "Cook closer to real demand", body: "Upload what you made and sold before, or log it each day. Predict AI suggests how much of each dish to make, plus a safety margin based on how far off it has been." },
+  { icon: ClipboardList, title: "Know where waste comes from", body: "Log thrown-away food with a reason: made too much, spoiled, unsold, prep waste and more. Daily, weekly and monthly reports show the pattern." },
+  { icon: Camera, title: "Post leftovers in minutes", body: "Enter what you have, the deadline, how to store it, and allergens. Classify AI suggests a food type, tags and a description you can edit before posting." },
+  { icon: Target, title: "Reach the right group", body: "See which approved groups can safely take the food before your deadline, ranked with a score that explains itself. You choose who gets an offer." },
+  { icon: BarChart3, title: "Report what really happened", body: "Food only counts as shared once both sides confirm the handover, so your numbers hold up when someone checks." },
+  { icon: Sparkles, title: "Ask questions about your data", body: "Ask the AI Analyst things like “which weekdays have the most leftovers?” It answers using only your organization's records, and shows where each answer came from." },
 ];
 
 export default function ForBusinessesPage() {
@@ -24,13 +23,13 @@ export default function ForBusinessesPage() {
       <PageHero
         eyebrow="For food businesses"
         title="Make less waste. Rescue the rest."
-        description="Restaurants, cafeterias, university dining, hotels, hostels, bakeries, caterers and food service providers use REPLATE AI to plan preparation and redistribute what's left."
+        description="Restaurants, cafeterias, university dining halls, hotels, hostels, bakeries and caterers can use REPLATE AI to plan how much to cook and share what's left."
       >
-        <Button asChild className="h-11 px-5">
-          <Link href="/signup">Create a business account</Link>
-        </Button>
+        <MkButton href="/signup" size="lg" arrow>
+          Create a business account
+        </MkButton>
       </PageHero>
-      <MarketingSection eyebrow="What you get" title="Everything between the kitchen and a confirmed handover">
+      <MarketingSection eyebrow="What you get" title="Everything from the kitchen to a confirmed handover">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <article key={f.title} className="rounded-2xl border border-line bg-card p-6 shadow-card">
@@ -43,7 +42,7 @@ export default function ForBusinessesPage() {
       </MarketingSection>
       <MarketingSection eyebrow="Your responsibility" title="You stay in control of food safety" className="border-t border-line bg-card">
         <p className="max-w-3xl text-base leading-relaxed text-ink-muted">
-          REPLATE AI never decides whether food is safe to eat. Before publishing, you confirm the allergen information and that the food has been prepared, stored and handled in line with the regulations that apply to you. Photo assistance only suggests a category and description — it never judges freshness, contamination or allergens.
+          REPLATE AI never decides whether food is safe to eat. Before posting, you confirm the allergen information, and that the food was made, stored and handled following the rules that apply to you. Photo help only suggests a food type and description. It never judges freshness, contamination or allergens.
         </p>
       </MarketingSection>
       <div className="pt-16">

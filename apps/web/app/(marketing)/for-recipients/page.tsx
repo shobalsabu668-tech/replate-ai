@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CalendarClock, Filter, History, ShieldCheck, Snowflake, Truck } from "lucide-react";
 import { CtaBand, MarketingSection, PageHero } from "@/components/marketing/sections";
-import { Button } from "@/components/ui/button";
+import { MkButton } from "@/components/marketing/mk-button";
 
 export const metadata: Metadata = {
   title: "For recipient organizations",
@@ -10,12 +9,12 @@ export const metadata: Metadata = {
 };
 
 const FEATURES = [
-  { icon: Filter, title: "Only food you can accept", body: "Set the categories you accept, mandatory dietary requirements and allergens you must exclude. Incompatible listings never reach you as recommendations." },
-  { icon: Snowflake, title: "Matched to your equipment", body: "Tell us about refrigeration, freezers, hot holding and refrigerated transport. Chilled or frozen food is only matched where it can be kept safely." },
-  { icon: CalendarClock, title: "Realistic pickups", body: "Your pickup days, hours and radius decide whether you can collect before the deadline — and how urgent a listing is for you." },
-  { icon: Truck, title: "Simple coordination", body: "Accept offers, request available food, schedule the pickup and confirm what you received. Both organizations see the same status." },
-  { icon: History, title: "A record of what you received", body: "Every completed donation is recorded with the confirmed quantity, category and business — useful for your own reporting." },
-  { icon: ShieldCheck, title: "Verified organizations", body: "Organizations are reviewed by platform administrators before they can exchange food, and issues can be reported at any time." },
+  { icon: Filter, title: "Only food you can take", body: "Choose the kinds of food you accept, the diet rules you must follow and the allergens you must avoid. Food that doesn't fit is never suggested to you." },
+  { icon: Snowflake, title: "Matched to your equipment", body: "Tell us about your fridges, freezers, hot-holding equipment and cold transport. Chilled or frozen food is only matched with you if you can keep it safe." },
+  { icon: CalendarClock, title: "Pickups that work", body: "Your pickup days, hours and travel distance decide whether you can collect before the deadline, and how urgent each offer is for you." },
+  { icon: Truck, title: "Simple to arrange", body: "Accept offers, ask for available food, book the pickup and confirm what you received. Both sides see the same status." },
+  { icon: History, title: "A record of what you received", body: "Every completed donation is saved with the confirmed amount, the type of food and who gave it, which helps with your own reports." },
+  { icon: ShieldCheck, title: "Checked organizations", body: "Platform admins check every organization before it can give or receive food, and you can report a problem at any time." },
 ];
 
 export default function ForRecipientsPage() {
@@ -24,11 +23,11 @@ export default function ForRecipientsPage() {
       <PageHero
         eyebrow="For recipient organizations"
         title="Good food, matched to what you can use."
-        description="NGOs, community kitchens, shelters, food banks and food recovery organizations use REPLATE AI to find surplus they can safely receive and collect in time."
+        description="NGOs, community kitchens, shelters, food banks and food rescue groups can use REPLATE AI to find extra food they can safely take and collect in time."
       >
-        <Button asChild className="h-11 px-5">
-          <Link href="/signup">Register your organization</Link>
-        </Button>
+        <MkButton href="/signup" size="lg" arrow>
+          Register your organization
+        </MkButton>
       </PageHero>
       <MarketingSection eyebrow="What you get" title="Less time searching, more food served">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -43,7 +42,7 @@ export default function ForRecipientsPage() {
       </MarketingSection>
       <MarketingSection eyebrow="Privacy" title="Your location stays approximate" className="border-t border-line bg-card">
         <p className="max-w-3xl text-base leading-relaxed text-ink-muted">
-          Businesses see your organization name, type, city and an approximate distance — your coordinates are rounded to about one kilometre for matching. Contact details are only shared with a business once you are working together on a donation.
+          Kitchens see your organization&apos;s name, type, city and a rough distance. Your exact location is rounded to about one kilometre for matching. Contact details are only shared with a kitchen once you are working together on a donation.
         </p>
       </MarketingSection>
       <div className="pt-16">
