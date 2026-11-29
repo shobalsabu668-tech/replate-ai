@@ -40,6 +40,7 @@ const RULES: Array<{ test: RegExp; tool: string; roles?: Array<"business" | "rec
   { test: /deadline|expir|approaching|urgent|due soon|running out of time/i, tool: "upcoming_deadlines" },
   { test: /unmatched|not (?:yet )?(?:been )?(?:matched|accepted|claimed)|no (?:offers|takers)|unclaimed listings/i, tool: "unmatched_listings", roles: ["business"] },
   { test: /reduce|overproduc|over-produc|operational change|improve|cut (?:down )?waste|recommend.*(?:change|action)/i, tool: "overproduction_insights", roles: ["business"] },
+  { test: /compost|landfill|recycl|divert|anaerobic|digestion|animal feed|incinerat|where (?:did|does) (?:our |the |all )?(?:food )?(?:waste|discarded food) go/i, tool: "waste_destinations", roles: ["business"] },
   { test: /weekday|day of (?:the )?week|which days?|busiest day/i, tool: "surplus_by_weekday", roles: ["business"] },
   { test: /(?:waste|discard|thrown|bin).*(?:categor|highest|most|which)|(?:categor|which).*(?:waste|discard)/i, tool: "waste_by_category", roles: ["business"] },
   { test: /redistribut|confirmed|donat(?:ed|ions?).*(?:total|how much|month|week)|how much (?:food )?(?:have we|did we) (?:give|donat|receiv)|received/i, tool: "redistribution_summary" },
@@ -77,6 +78,7 @@ export function routeQuestion(question: string, role: "business" | "recipient", 
 export const SUGGESTED_QUESTIONS: Record<"business" | "recipient", string[]> = {
   business: [
     "Which food categories have the highest recorded waste?",
+    "How much of our waste was kept out of landfill?",
     "What was our total confirmed redistribution this month?",
     "Which weekdays have the greatest surplus?",
     "Which donations are approaching their collection deadline?",

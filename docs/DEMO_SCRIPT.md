@@ -1,6 +1,6 @@
 # Demo script (about 5 minutes)
 
-A walkthrough for presenting REPLATE AI to judges. Everything shown is **synthetic demo data**, and the app labels it that way on every page. Say so out loud once at the start.
+A live walkthrough for presenting REPLATE AI to judges. The recorded four-minute video follows the same story; see [DEMO_VIDEO.md](DEMO_VIDEO.md). Everything shown is **synthetic demo data**, and the app labels it that way on every page. Say so out loud once at the start.
 
 ## Before you start
 
@@ -58,9 +58,13 @@ Point at the hero ("Food deserves a future beyond the plate.") and the three ste
 - "Only now, with both sides confirmed, does it count as redistributed, and only once. If the quantities differ we record the lower one."
 - **Business → Analytics:** listed vs accepted vs redistributed vs expired, each with its basis badge (Recorded / Verified / Estimated). Toggle a chart to its **table view**.
 
+## 4:00 — Where the rest went
+
+**Business → Waste Logs:** click **Record waste**, choose **Where it went → Compost**, and save. "The kitchen sees how much of its unavoidable waste was kept out of disposal." Then **Analytics → Food recovery hierarchy**: prevented (estimate), redistributed (verified), recovered and disposed, with the share of surplus kept from disposal.
+
 ## 4:15 — AI Analyst and admin
 
-**Business → AI Analyst:** ask "Which weekdays have the greatest surplus?" The answer cites its sources (tool, date range, record count). "It can only call read-only, allow-listed queries scoped to this organization. It never writes SQL." The mode badge shows whether it is using the Claude API or the deterministic mode.
+**Business → AI Analyst:** ask "How much of our waste was kept out of landfill?" or "Which weekdays have the greatest surplus?" The answer cites its sources (tool, date range, record count). "It can only call read-only, allow-listed queries scoped to this organization. It never writes SQL." The mode badge shows whether it is using the Claude API or the deterministic mode.
 
 **Admin → Organizations:** "Demo Hostel Canteen" is pending verification. Unverified organizations can't publish or receive. Open **Audit logs** to show every step you just took.
 

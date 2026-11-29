@@ -12,11 +12,20 @@ Policy (documented in docs/ML_MODEL_CARD.md):
 * ≥ 42 feature-ready dates  -> ``evaluated``: baseline, linear regression and
   random forest are compared on the same held-out rows. An ML model is selected
   only if its MAE beats the baseline by at least 1 %.
-* Uncertainty: per-item empirical quantiles of held-out residuals (actual −
-  predicted) of the selected model, only when an item has ≥ 14 residuals.
-* Recommended preparation = prediction + the residual quantile at the requested
-  service level (never negative), so it would have covered demand on roughly
-  that share of held-out days.
+* Held-out days are scored with the information a real forecast has. The web
+  app sends no advance information about forecast days, so each test day's
+  expected customers are replaced by the same-weekday 4-week mean and its
+  holiday/event flags by "none", exactly as ``build_future_frame`` does
+  without future inputs. Otherwise evaluation would be optimistic and the
+  uncertainty too narrow for the forecasts users actually get.
+* Uncertainty: per-item split-conformal quantiles of held-out residuals
+  (actual − predicted) of the selected model, only when an item has ≥ 14
+  residuals. The finite-sample order statistic keeps the stated coverage for
+  exchangeable residuals, where a plain empirical quantile of ~20 values
+  under-covers.
+* Recommended preparation = prediction + the conformal residual quantile at the
+  requested service level (never negative), so it would have covered demand on
+  at least that share of comparable days.
 """
 
 from __future__ import annotations
@@ -33,7 +42,13 @@ import pandas as pd
 from app.models import ML_FACTORIES, baseline_predict
 from app.schemas import ForecastRequest
 from app.services import metrics
-from app.services.features import build_future_frame, build_training_frame, feature_columns, observations_frame
+from app.services.features import (
+    MIN_LAG_DAYS,
+    build_future_frame,
+    build_training_frame,
+    feature_columns,
+    observations_frame,
+)
 
 MIN_READY_DATES_FOR_EVALUATION = 21
 MIN_READY_DATES_FOR_ML = 42
@@ -44,6 +59,9 @@ ML_MIN_IMPROVEMENT = 0.01
 EXPECTED_CUSTOMERS_MIN_COVERAGE = 0.8
 INTERVAL_QUANTILES = (0.1, 0.9)
 MAX_BACKTEST_POINTS = 3000
+# Bump when training or evaluation changes, so cached models are retrained.
+# 2: forecast-time scoring of held-out days, split-conformal quantiles, scale-free ML target.
+PIPELINE_VERSION = "2"
 
 
 def fingerprint(request: ForecastRequest) -> str:
@@ -85,11 +103,45 @@ class TrainedModel:
     rows: int
     trained_at: str
     warnings: list[str] = field(default_factory=list)
+    pipeline_version: str = PIPELINE_VERSION
 
 
 def _split_dates(ready_dates: list[pd.Timestamp]) -> tuple[list[pd.Timestamp], list[pd.Timestamp]]:
     n_test = max(MIN_TEST_DATES, math.ceil(len(ready_dates) * TEST_FRACTION))
     return ready_dates[:-n_test], ready_dates[-n_test:]
+
+
+def conformal_quantile(residuals: list[float] | np.ndarray, level: float, side: str = "upper") -> float:
+    """Split-conformal order statistic of held-out residuals.
+
+    upper: the ceil((n + 1) · level)-th smallest residual, so a new exchangeable
+    residual is at or below it with probability ≥ level (capped at the largest,
+    which guarantees n / (n + 1)). lower: the floor((n + 1) · level)-th smallest
+    (at least the smallest), so a new residual is below it with probability ≤ level.
+    """
+    r = np.sort(np.asarray(residuals, dtype=float))
+    n = len(r)
+    if n == 0:
+        raise ValueError("No residuals")
+    if side == "upper":
+        k = math.ceil((n + 1) * level - 1e-9)
+        return float(r[min(max(k, 1), n) - 1])
+    k = math.floor((n + 1) * level + 1e-9)
+    return float(r[min(max(k, 1), n) - 1])
+
+
+def max_conformal_level(n: int) -> float:
+    """The highest one-sided coverage n held-out residuals can guarantee."""
+    return n / (n + 1)
+
+
+def _as_forecast_time(frame: pd.DataFrame) -> pd.DataFrame:
+    """Target-day context as a forecast without future inputs sees it (see build_future_frame)."""
+    frame = frame.copy()
+    frame["expected_customers"] = np.nan
+    frame["is_holiday"] = 0
+    frame["has_event"] = 0
+    return frame
 
 
 def _fill_expected(frame: pd.DataFrame, fill: dict[str, float]) -> pd.DataFrame:
@@ -155,6 +207,10 @@ def train(request: ForecastRequest) -> TrainedModel:
         train_dates, test_dates = _split_dates(ready_dates)
         train_rows = ready[ready["date"].isin(train_dates)]
         test_rows = ready[ready["date"].isin(test_dates)]
+        # Score test days with forecast-time information only (no advance knowledge).
+        test_inputs = _as_forecast_time(test_rows)
+        if use_expected:
+            test_inputs = _fill_expected(test_inputs, expected_fill)
         y_test = test_rows["served"].to_numpy(dtype=float)
 
         predictions: dict[str, np.ndarray] = {}
@@ -165,7 +221,7 @@ def train(request: ForecastRequest) -> TrainedModel:
             for name, factory in ML_FACTORIES.items():
                 model = factory(numeric, categorical)
                 model.fit(train_rows[x_cols], train_rows["served"].to_numpy(dtype=float))
-                predictions[name] = np.clip(model.predict(test_rows[x_cols]), 0, None)
+                predictions[name] = np.clip(model.predict(test_inputs[x_cols]), 0, None)
                 fitted[name] = model
 
         for name, pred in predictions.items():
@@ -260,10 +316,15 @@ def forecast(model: TrainedModel, request: ForecastRequest) -> dict:
     last = df["date"].max()
     origin = pd.Timestamp(request.origin_date) if request.origin_date else last
     warnings = list(model.warnings)
-    if origin > last + pd.Timedelta(days=0):
-        gap = (origin - last).days
-        warnings.append(f"The latest observation is {gap} day(s) before the forecast origin; recent lags may be missing.")
     targets = [origin + pd.Timedelta(days=h) for h in range(1, request.horizon_days + 1)]
+    # Every feature uses demand from at least MIN_LAG_DAYS earlier. Only warn when
+    # some target date's 7-day lag falls after the latest observation.
+    lagless = [t for t in targets if t - pd.Timedelta(days=MIN_LAG_DAYS) > last]
+    if lagless:
+        warnings.append(
+            f"The latest observation is {last.date().isoformat()}; {len(lagless)} forecast date(s) from "
+            f"{lagless[0].date().isoformat()} have no demand from 7 days earlier, so they rely on older history."
+        )
 
     future_inputs: dict[tuple[str | None, pd.Timestamp], dict] = {}
     for fi in request.future_inputs:
@@ -281,6 +342,7 @@ def forecast(model: TrainedModel, request: ForecastRequest) -> dict:
 
     q_lo, q_hi = INTERVAL_QUANTILES
     buffers: dict[str, float] = {}
+    thin_items: set[str] = set()
     points = []
     stale_items: set[str] = set()
     for (_, row), pred in zip(frame.iterrows(), preds):
@@ -293,11 +355,12 @@ def forecast(model: TrainedModel, request: ForecastRequest) -> dict:
         lower = upper = None
         buffer = 0.0
         if len(resid) >= MIN_RESIDUALS_PER_ITEM:
-            arr = np.asarray(resid, dtype=float)
-            lower = max(0.0, float(pred + np.quantile(arr, q_lo)))
-            upper = max(0.0, float(pred + np.quantile(arr, q_hi)))
-            buffer = max(0.0, float(np.quantile(arr, request.service_level)))
+            lower = max(0.0, float(pred + conformal_quantile(resid, q_lo, "lower")))
+            upper = max(0.0, float(pred + conformal_quantile(resid, q_hi, "upper")))
+            buffer = max(0.0, conformal_quantile(resid, request.service_level, "upper"))
             buffers[item] = round(buffer, 3)
+            if max_conformal_level(len(resid)) < request.service_level:
+                thin_items.add(item)
         typical = row.get("typical_preparation")
         typical = None if typical is None or np.isnan(typical) else float(typical)
         points.append({
@@ -313,6 +376,11 @@ def forecast(model: TrainedModel, request: ForecastRequest) -> dict:
         })
     if stale_items:
         warnings.append(f"No forecast for {len(stale_items)} item(s) without enough recent history.")
+    if thin_items:
+        warnings.append(
+            f"{len(thin_items)} item(s) have too few held-out days to guarantee a {request.service_level:.0%} service level; "
+            "their buffer uses the largest observed shortfall."
+        )
     items_without_interval = sorted({p["menu_item"] for p in points if p["lower_bound"] is None})
     if items_without_interval and model.evaluation["status"] != "insufficient_data":
         warnings.append(
@@ -336,7 +404,7 @@ def forecast(model: TrainedModel, request: ForecastRequest) -> dict:
     n_resid = sum(len(v) for v in model.residuals_by_item.values())
     if buffers:
         interval = {
-            "method": "Empirical quantiles of held-out residuals (actual − predicted) of the selected model, per menu item",
+            "method": "Split-conformal quantiles of held-out residuals (actual − predicted) of the selected model, per menu item, scored with forecast-time information",
             "lower_quantile": q_lo,
             "upper_quantile": q_hi,
             "n_residuals": n_resid,

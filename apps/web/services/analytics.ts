@@ -4,6 +4,7 @@ import type { OrgContext } from "@/lib/auth/guards";
 import { withUser, type Tx } from "@/lib/db";
 import { compareWastePeriods, donationSuccessRate, offerAcceptanceRate } from "@/lib/domain/impact";
 import { addDays, localDateString, localInputToUtc } from "@/lib/domain/time";
+import { summarizeDiversion } from "@/lib/domain/waste";
 import type { DimensionTotals } from "@/lib/domain/units";
 
 /**
@@ -113,6 +114,12 @@ export async function businessAnalytics(ctx: OrgContext, range: DateRange) {
         group by 1 order by 1 desc`,
     ]);
 
+    const wasteRoutes = await tx.unsafe<{ route: string; kg: number; portions: number; logs: number }[]>(
+      `select disposal_route as route, ${KG("quantity_discarded")} as kg, ${PORTIONS("quantity_discarded")} as portions, count(*)::int as logs
+       from public.waste_logs where organization_id = $1 and logged_on between $2::date and $3::date group by 1`,
+      [org, range.from, range.to] as never[],
+    );
+
     const [listedDaily, redistributedDaily, wasteDaily, byCategory, monthly, wasteLogs] = await Promise.all([
       tx<{ day: string; kg: number; portions: number }[]>`
         select to_char((published_at at time zone ${tz})::date, 'YYYY-MM-DD') as day,
@@ -193,6 +200,7 @@ export async function businessAnalytics(ctx: OrgContext, range: DateRange) {
         scoreBands,
       },
       estimated: estimatedTotals,
+      diversion: summarizeDiversion(wasteRoutes),
       observedWasteChange: compareWastePeriods(wasteLogs, { start: prevRange.from, end: prevRange.to }, { start: range.from, end: range.to }),
       daily,
       byCategory,

@@ -33,12 +33,17 @@ ITEMS = [
 CUSTOMER_WEEKDAY = [0.95, 0.97, 1.0, 1.03, 1.18, 1.1, 0.78]
 
 
-def generate() -> list[dict]:
+def simulate() -> list[tuple[dict, float]]:
+    """Every CSV row together with that day's uncensored demand in the item's unit.
+
+    Recorded "served" is capped by what was prepared, so on sell-out days true
+    demand is higher. Only synthetic data lets a backtest see the difference.
+    """
     rng = np.random.default_rng(SEED)
     start = END - timedelta(days=DAYS - 1)
     holidays = {start + timedelta(days=d) for d in (17, 52, 88, 113)}
     events = {start + timedelta(days=int(d)): "Campus open day" for d in rng.choice(np.arange(10, DAYS), size=6, replace=False)}
-    rows: list[dict] = []
+    rows: list[tuple[dict, float]] = []
     history: dict[str, dict[date, float]] = {item[0]: {} for item in ITEMS}
 
     for offset in range(DAYS):
@@ -62,13 +67,15 @@ def generate() -> list[dict]:
                 prepared *= 1.1  # staff anticipate events, imperfectly
             if unit == "portions":
                 prepared = float(round(prepared))
-                served = float(min(round(demand), prepared))
+                true_demand = float(round(demand))
+                served = float(min(true_demand, prepared))
             else:
                 prepared = round(prepared, 1)
+                true_demand = round(demand, 1)
                 served = round(min(demand, prepared), 1)
             discarded = round((prepared - served) * 0.85, 1)
             history[name][day] = served
-            rows.append({
+            rows.append(({
                 "date": day.isoformat(),
                 "menu_item": name,
                 "quantity_prepared": prepared,
@@ -81,8 +88,17 @@ def generate() -> list[dict]:
                 "actual_customers": int(round(actual_customers)),
                 "special_event": events.get(day, ""),
                 "is_holiday": "true" if day in holidays else "false",
-            })
+            }, true_demand))
     return rows
+
+
+def generate() -> list[dict]:
+    return [row for row, _ in simulate()]
+
+
+def true_demand() -> dict[tuple[str, str], float]:
+    """Uncensored demand per (menu item, ISO date). Known only because the data is synthetic."""
+    return {(row["menu_item"], row["date"]): demand for row, demand in simulate()}
 
 
 def main() -> None:

@@ -56,14 +56,24 @@ export async function createOrganization(ctx: AppContext, input: Onboarding): Pr
   });
 }
 
-export async function updateOrganizationProfile(ctx: OrgContext, input: z.output<typeof organizationProfileSchema>) {
-  await withUser(ctx.user.id, (tx) => tx`
+/**
+ * Update the caller's organisation. If it was verified and its name, type or
+ * location changed, the database returns it to review (organizations_guard)
+ * and `returnedToReview` is true.
+ */
+export async function updateOrganizationProfile(
+  ctx: OrgContext,
+  input: z.output<typeof organizationProfileSchema>,
+): Promise<{ returnedToReview: boolean }> {
+  const [row] = await withUser(ctx.user.id, (tx) => tx<{ status: string }[]>`
     update public.organizations set
       name = ${input.name}, org_type = ${input.orgType}, description = ${input.description ?? null},
       contact_name = ${input.contactName}, contact_email = ${input.contactEmail}, contact_phone = ${input.contactPhone},
       address_line = ${input.addressLine}, city = ${input.city}, postal_code = ${input.postalCode},
       latitude = ${input.latitude ?? null}, longitude = ${input.longitude ?? null}, timezone = ${input.timezone}
-    where id = ${ctx.organization.id}`);
+    where id = ${ctx.organization.id}
+    returning status`);
+  return { returnedToReview: ctx.organization.status === "verified" && row?.status === "pending" };
 }
 
 export async function updateRecipientCapabilities(ctx: OrgContext, input: Capabilities) {

@@ -20,6 +20,12 @@ logging.basicConfig(level=logging.INFO, format='{"level":"%(levelname)s","logger
 log = logging.getLogger("replate.ml")
 
 if not settings.requires_api_key:
+    if settings.environment == "production":
+        # Fail closed: a public, CPU-heavy training endpoint must never run unauthenticated.
+        raise RuntimeError(
+            "ML_API_KEY is not set but ENVIRONMENT=production. Set ML_API_KEY (the same value as the web app's "
+            "ML_API_KEY) before starting the service."
+        )
     log.warning("ML_API_KEY is not set — the forecasting endpoint is unauthenticated (acceptable for local development only)")
 
 app = FastAPI(

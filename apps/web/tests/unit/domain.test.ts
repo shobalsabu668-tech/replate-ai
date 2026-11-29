@@ -16,7 +16,8 @@ import {
 } from "@/lib/domain/listing-lifecycle";
 import { earliestPickupWithinWindow, isoWeekday, parseTimeOfDay, zonedWallTimeToUtc } from "@/lib/domain/time";
 import { convertQuantity, dimensionOf, formatQuantity, sumByDimension, toKg } from "@/lib/domain/units";
-import { validateWasteQuantities, wasteRate } from "@/lib/domain/waste";
+import { DISPOSAL_ROUTES, disposalGroup } from "@/lib/domain/constants";
+import { summarizeDiversion, surplusRecoveryShare, validateWasteQuantities, wasteRate } from "@/lib/domain/waste";
 
 describe("units", () => {
   it("converts mass exactly and refuses mass ↔ portion conversion", () => {
@@ -150,6 +151,44 @@ describe("waste quantities", () => {
     expect(validateWasteQuantities({ quantityPrepared: null, quantityServed: 5, quantityDiscarded: 1 })?.field).toBe("quantityPrepared");
     expect(validateWasteQuantities({ quantityPrepared: null, quantityServed: null, quantityDiscarded: 0 })?.field).toBe("quantityDiscarded");
     expect(wasteRate({ quantityPrepared: 20, quantityServed: 15, quantityDiscarded: 5 })).toBe(0.25);
+  });
+});
+
+describe("waste destinations (food recovery hierarchy)", () => {
+  it("groups every destination as diverted, disposed or not recorded", () => {
+    expect(DISPOSAL_ROUTES.filter((r) => r.group === "diverted").map((r) => r.value)).toEqual(["animal_feed", "compost", "anaerobic_digestion"]);
+    expect(DISPOSAL_ROUTES.filter((r) => r.group === "disposed").map((r) => r.value)).toEqual(["incineration", "landfill", "sewer"]);
+    expect(disposalGroup("not_recorded")).toBe("unknown");
+    expect(disposalGroup("something_else")).toBe("unknown");
+  });
+
+  it("computes diversion over waste with a known destination only, per dimension", () => {
+    const d = summarizeDiversion([
+      { route: "compost", kg: 6, portions: 0, logs: 2 },
+      { route: "anaerobic_digestion", kg: 2, portions: 10, logs: 2 },
+      { route: "landfill", kg: 2, portions: 30, logs: 3 },
+      { route: "not_recorded", kg: 50, portions: 0, logs: 1 },
+    ]);
+    expect(d.diverted).toEqual({ kg: 8, portions: 10, logs: 4 });
+    expect(d.disposed).toEqual({ kg: 2, portions: 30, logs: 3 });
+    expect(d.unknown).toEqual({ kg: 50, portions: 0, logs: 1 });
+    expect(d.rateKg).toBeCloseTo(0.8); // the 50 kg with no destination is excluded, not counted as disposed
+    expect(d.ratePortions).toBeCloseTo(0.25);
+    expect(d.coverage).toBeCloseTo(7 / 8);
+  });
+
+  it("reports no rate rather than 0% when nothing has a destination", () => {
+    const d = summarizeDiversion([{ route: "not_recorded", kg: 3, portions: 0, logs: 1 }]);
+    expect(d.rateKg).toBeNull();
+    expect(d.ratePortions).toBeNull();
+    expect(d.coverage).toBe(0);
+    expect(summarizeDiversion([]).coverage).toBeNull();
+  });
+
+  it("counts redistributed and diverted food as kept from disposal", () => {
+    expect(surplusRecoveryShare(30, 10, 10)).toBeCloseTo(0.8);
+    expect(surplusRecoveryShare(0, 0, 5)).toBe(0);
+    expect(surplusRecoveryShare(0, 0, 0)).toBeNull();
   });
 });
 

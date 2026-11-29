@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { actionOrg, actionUser } from "@/lib/auth/guards";
-import { parseInput, runAction } from "@/lib/actions";
+import { parseInput, runAction, ValidationFailure } from "@/lib/actions";
+import { BUSINESS_TYPE_VALUES, RECIPIENT_TYPE_VALUES } from "@/lib/domain/constants";
 import { DomainError } from "@/lib/errors";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import {
@@ -35,14 +36,23 @@ export async function createOrganizationAction(raw: unknown) {
 }
 
 export async function updateOrganizationAction(raw: unknown) {
-  return runAction(async () => {
+  const result = await runAction(async () => {
     const ctx = await actionOrg();
     if (ctx.memberRole === "staff") throw new DomainError("not_authorized", "Only owners and managers can edit organization details.", 403);
     const input = parseInput(organizationProfileSchema, raw);
-    await updateOrganizationProfile(ctx, input);
+    const allowedTypes: readonly string[] = ctx.organization.kind === "business" ? BUSINESS_TYPE_VALUES : RECIPIENT_TYPE_VALUES;
+    if (!allowedTypes.includes(input.orgType)) {
+      throw new ValidationFailure({ orgType: ["Choose a type that matches your organization's role."] });
+    }
+    const { returnedToReview } = await updateOrganizationProfile(ctx, input);
     revalidatePath("/app", "layout");
-    return null;
+    return { returnedToReview };
   }, "Organization details saved.");
+  if (result.ok && result.data.returnedToReview) {
+    result.message =
+      "Saved. Because the name, type or location changed, a platform administrator will verify your organization again. Publishing, offers and requests are paused until then.";
+  }
+  return result;
 }
 
 export async function updateCapabilitiesAction(raw: unknown) {

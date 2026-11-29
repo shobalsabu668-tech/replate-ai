@@ -1,11 +1,11 @@
 import "server-only";
+import { afterResponse } from "@/lib/after-response";
 import type { OrgContext } from "@/lib/auth/guards";
 import { withSystem, withUser, type Tx } from "@/lib/db";
 import { evaluateMatch, rankListingsForRecipient, rankRecipients } from "@/lib/domain/matching/engine";
 import type { MatchListing, MatchRecipient, MatchResult, MatchWeights } from "@/lib/domain/matching/types";
 import { parseWeights } from "@/lib/domain/matching/weights";
 import { NotFoundError } from "@/lib/errors";
-import { logger } from "@/lib/logger";
 import type { Listing, RecipientListing } from "./listings";
 import { listOpenListings } from "./listings";
 
@@ -125,27 +125,38 @@ export async function rankRecipientsForListing(ctx: OrgContext, listingId: strin
   }));
 
   if (listing.status === "available" || listing.status === "reserved") {
-    persistSnapshot(ctx, listing.id, results, weights).catch((error) =>
-      logger.warn("failed to persist match snapshot", { error }),
-    );
+    // Written after the response is sent, so it neither slows the page nor is
+    // cut off when a serverless function freezes.
+    await afterResponse("persist match snapshot", () => persistSnapshot(ctx, listing.id, results, weights));
   }
   return { listing, results, weights, computedAt: now };
 }
 
+/** Upsert one snapshot row per recipient in a single statement. */
 async function persistSnapshot(ctx: OrgContext, listingId: string, results: RankedRecipient[], weights: MatchWeights) {
   if (results.length === 0) return;
+  const rows = results.map((r) => ({
+    recipient_organization_id: r.recipientId,
+    eligible: r.eligible,
+    score: r.score,
+    rank: r.rank,
+    components: r.components ?? {},
+    weights: r.appliedWeights ?? weights,
+    reasons: r.eligible ? r.explanation : r.ineligibilityReasons,
+    distance_km: r.distanceKm === null ? null : Math.round(r.distanceKm * 100) / 100,
+  }));
   await withSystem(async (tx) => {
-    for (const r of results) {
-      await tx`
-        insert into public.match_recommendations
-          (listing_id, business_organization_id, recipient_organization_id, eligible, score, rank, components, weights, reasons, distance_km, computed_at)
-        values (${listingId}, ${ctx.organization.id}, ${r.recipientId}, ${r.eligible}, ${r.score}, ${r.rank},
-                ${tx.json((r.components ?? {}) as never)}, ${tx.json((r.appliedWeights ?? weights) as never)},
-                ${r.eligible ? r.explanation : r.ineligibilityReasons}, ${r.distanceKm === null ? null : Math.round(r.distanceKm * 100) / 100}, now())
-        on conflict (listing_id, recipient_organization_id) do update set
-          eligible = excluded.eligible, score = excluded.score, rank = excluded.rank, components = excluded.components,
-          weights = excluded.weights, reasons = excluded.reasons, distance_km = excluded.distance_km, computed_at = excluded.computed_at`;
-    }
+    await tx`
+      insert into public.match_recommendations
+        (listing_id, business_organization_id, recipient_organization_id, eligible, score, rank, components, weights, reasons, distance_km, computed_at)
+      select ${listingId}, ${ctx.organization.id}, x.recipient_organization_id, x.eligible, x.score, x.rank,
+             x.components, x.weights, array(select jsonb_array_elements_text(x.reasons)), x.distance_km, now()
+      from jsonb_to_recordset(${tx.json(rows as never)}) as x(
+        recipient_organization_id uuid, eligible boolean, score numeric, rank integer,
+        components jsonb, weights jsonb, reasons jsonb, distance_km numeric)
+      on conflict (listing_id, recipient_organization_id) do update set
+        eligible = excluded.eligible, score = excluded.score, rank = excluded.rank, components = excluded.components,
+        weights = excluded.weights, reasons = excluded.reasons, distance_km = excluded.distance_km, computed_at = excluded.computed_at`;
   }, ctx.user.id);
 }
 

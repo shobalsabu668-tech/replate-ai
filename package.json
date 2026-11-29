@@ -19,6 +19,7 @@
     "ml:setup": "cd services/ml-api && uv venv --python 3.13 .venv && uv pip install --python .venv -r requirements-dev.txt",
     "ml:dev": "cd services/ml-api && uv run --python .venv --no-project uvicorn app.main:app --reload --port 8000",
     "ml:test": "cd services/ml-api && uv run --python .venv --no-project pytest -q",
+    "ml:backtest": "cd services/ml-api && uv run --python .venv --no-project python scripts/backtest.py",
     "ml:train-demo": "cd services/ml-api && uv run --python .venv --no-project python scripts/generate_synthetic_data.py",
     "dev:web": "npm run dev --workspace apps/web",
     "dev": "concurrently -k -n db,ml,web -c green,magenta,cyan \"npm:db:start\" \"npm:ml:dev\" \"npm:dev:web\"",

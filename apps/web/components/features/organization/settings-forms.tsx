@@ -51,7 +51,17 @@ export interface OrgProfileValues {
   timezone: string;
 }
 
-export function OrganizationProfileForm({ kind, initial, canEdit }: { kind: "business" | "recipient"; initial: OrgProfileValues; canEdit: boolean }) {
+export function OrganizationProfileForm({
+  kind,
+  initial,
+  canEdit,
+  verified = false,
+}: {
+  kind: "business" | "recipient";
+  initial: OrgProfileValues;
+  canEdit: boolean;
+  verified?: boolean;
+}) {
   const s = useSave();
   const zones = useTimeZones();
   const [v, setV] = useState(initial);
@@ -86,6 +96,12 @@ export function OrganizationProfileForm({ kind, initial, canEdit }: { kind: "bus
         )}</Field>
       </div>
       <LocationFields latitude={v.latitude} longitude={v.longitude} onChange={(lat, lng) => set({ latitude: lat, longitude: lng })} errors={{ latitude: s.err("latitude"), longitude: s.err("longitude") }} />
+      {canEdit && verified && (
+        <p className="text-xs text-ink-muted">
+          Changing the name, type, address or map location sends a verified organization back to an administrator for review.
+          Contact details, the description and the time zone can be changed freely.
+        </p>
+      )}
       {canEdit && (
         <Button className="h-10 w-fit" onClick={() => s.save(() => updateOrganizationAction(v))}>
           {s.pending && <Loader2 className="size-4 animate-spin" aria-hidden />} Save organization details

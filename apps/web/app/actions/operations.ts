@@ -58,13 +58,19 @@ export async function addObservationAction(raw: unknown) {
 }
 
 export async function loadSyntheticDemoAction() {
-  return runAction(async () => {
+  const result = await runAction(async () => {
     const ctx = await actionOrg("business");
     await enforceRateLimit("forecast", ctx.user.id);
-    const rows = await loadSyntheticDemo(ctx);
+    const loaded = await loadSyntheticDemo(ctx);
     revalidatePath("/app/business/forecasts");
-    return { rows };
+    return loaded;
   }, "Synthetic demo dataset loaded. It is labelled as synthetic everywhere it is used.");
+  if (result.ok && result.data.skipped > 0) {
+    result.message =
+      `Synthetic demo dataset loaded (${result.data.rows} rows). ${result.data.skipped} synthetic day(s) were skipped ` +
+      "because you already have real observations for the same menu item and date; real data is never overwritten.";
+  }
+  return result;
 }
 
 export async function removeSyntheticDataAction() {

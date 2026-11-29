@@ -3,6 +3,7 @@ import {
   ALLERGEN_VALUES,
   BUSINESS_TYPE_VALUES,
   DIETARY_TAG_VALUES,
+  DISPOSAL_ROUTE_VALUES,
   FOOD_CATEGORY_VALUES,
   QUANTITY_UNIT_VALUES,
   RECIPIENT_TYPE_VALUES,
@@ -274,6 +275,7 @@ export const wasteLogSchema = z
     quantityDiscarded: positiveQuantity,
     unit: z.enum(QUANTITY_UNIT_VALUES),
     reason: z.enum(WASTE_REASON_VALUES),
+    disposalRoute: z.preprocess(blankToUndefined, z.enum(DISPOSAL_ROUTE_VALUES).default("not_recorded")),
     notes: optionalText(1000),
   })
   .superRefine((v, ctx) => {

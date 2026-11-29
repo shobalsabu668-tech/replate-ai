@@ -71,7 +71,14 @@ export function mlConfigured(): boolean {
   return Boolean(getEnv().ML_API_URL);
 }
 
-async function call<T>(pathname: string, init: RequestInit = {}): Promise<T> {
+/**
+ * Health checks use a short timeout. They also act as a warm-up: on hosts that
+ * sleep when idle (Render's free plan) the request wakes the service even if
+ * it times out here, so it is usually ready by the time a forecast is run.
+ */
+const HEALTH_TIMEOUT_MS = 3000;
+
+async function call<T>(pathname: string, init: RequestInit = {}, timeoutMs?: number): Promise<T> {
   const env = getEnv();
   if (!env.ML_API_URL) throw new MlServiceError("ML service is not configured (ML_API_URL).");
   const url = new URL(pathname, env.ML_API_URL.endsWith("/") ? env.ML_API_URL : `${env.ML_API_URL}/`);
@@ -84,7 +91,7 @@ async function call<T>(pathname: string, init: RequestInit = {}): Promise<T> {
         ...(env.ML_API_KEY ? { "x-api-key": env.ML_API_KEY } : {}),
         ...init.headers,
       },
-      signal: AbortSignal.timeout(env.ML_API_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs ?? env.ML_API_TIMEOUT_MS),
       cache: "no-store",
     });
   } catch (error) {
@@ -107,7 +114,7 @@ async function call<T>(pathname: string, init: RequestInit = {}): Promise<T> {
 export async function mlHealth(): Promise<{ ok: boolean; detail?: Record<string, unknown> }> {
   if (!mlConfigured()) return { ok: false };
   try {
-    const detail = await call<Record<string, unknown>>("health", { method: "GET" });
+    const detail = await call<Record<string, unknown>>("health", { method: "GET" }, HEALTH_TIMEOUT_MS);
     return { ok: detail.status === "ok", detail };
   } catch {
     return { ok: false };

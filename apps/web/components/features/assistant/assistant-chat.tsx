@@ -7,6 +7,7 @@ import { askAssistantAction } from "@/app/actions/operations";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type { AssistantAnswer } from "@/services/assistant";
+import { TOOL_LABELS } from "@/services/assistant/labels";
 
 interface Turn {
   id: number;
@@ -15,17 +16,6 @@ interface Turn {
   error?: string;
 }
 
-const TOOL_LABELS: Record<string, string> = {
-  waste_by_category: "Recorded waste by category",
-  redistribution_summary: "Verified redistribution",
-  surplus_by_weekday: "Surplus by weekday",
-  upcoming_deadlines: "Upcoming deadlines",
-  forecast_for_date: "Forecasts",
-  unmatched_listings: "Unmatched listings",
-  overproduction_insights: "Overproduction evidence",
-  donation_status_summary: "Donation status",
-  available_matches: "Available matches",
-};
 
 export function AssistantChat({ suggestions }: { suggestions: string[] }) {
   const [turns, setTurns] = useState<Turn[]>([]);

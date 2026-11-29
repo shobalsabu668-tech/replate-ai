@@ -12,6 +12,8 @@ PostgreSQL 17 (Supabase in production, embedded PostgreSQL locally). The schema 
 | `…0600_workflows.sql` | `api.*` workflow functions, eligibility checks, maintenance |
 | `…0700_storage.sql` | Private `listing-images` bucket (only when Supabase Storage exists) |
 | `…0800_forecast_artifacts.sql` | Backtest points, overproduction patterns and model source on forecast models |
+| `…0900_hardening.sql` | Demo isolation; capacity counts only open or received-today donations; maintenance closes abandoned donations; suspension cancels pickups; re-verification after identity changes; organization types match the role; `organization_names` view; `is_synthetic` follows `source`; 4-photo limit; revocable local sessions |
+| `…1000_waste_disposal.sql` | `waste_logs.disposal_route`: where discarded food went (animal feed, compost, anaerobic digestion, incineration, landfill, drain, not recorded), with a check constraint and column grants |
 
 Apply them with `npm run db:migrate`. It uses `MIGRATE_DATABASE_URL` or `DATABASE_URL` and records applied files in `supabase_migrations.schema_migrations`, the same table the Supabase CLI uses. The local shim (`supabase/local/000_supabase_shim.sql`) is applied only when the target has no `auth` schema, so it never touches a real Supabase project.
 
@@ -60,7 +62,7 @@ erDiagram
 | `food_images` | Storage path, MIME type, size per listing image | Max 4 per listing (service), 5 MB, JPEG/PNG/WebP |
 | `demand_datasets` | Uploaded/entered demand data sets (source, synthetic flag, row count) | |
 | `demand_observations` | Daily prepared/served/discarded per menu item, customers, holiday/event | `unique(org, date, lower(menu_item))`; served ≤ prepared |
-| `waste_logs` | Discarded food per day with reason; edits audited | served + discarded ≤ prepared |
+| `waste_logs` | Discarded food per day with reason and destination (`disposal_route`); edits audited | served + discarded ≤ prepared; destination from a fixed list, default `not_recorded` |
 | `forecast_models` | One row per training run: engine, selected algorithm and reason, data range, fingerprint, synthetic flag, warnings, backtest, patterns | |
 | `model_evaluations` | MAE, RMSE, WAPE and train/test sizes per candidate algorithm | `unique(model, algorithm)` |
 | `forecasts` | Per item/date forecast, interval, recommended preparation, usual preparation | |
@@ -83,7 +85,7 @@ RLS is enabled on every `public` table. End users get no table privileges by def
 | Data | Who can read | Who can write directly |
 | --- | --- | --- |
 | Own profile | Self (admins: all) | Self: `full_name` only |
-| Organization | Members; verified counterparties via `organization_directory` (rounded coordinates); admins | Owners/managers: contact and profile fields only |
+| Organization | Members; organizations it has a donation with (full record, incl. contact details); offer/request counterparties via `organization_names` (name, type, city only); verified organizations on the same side of the demo boundary via `organization_directory` (rounded coordinates); admins | Owners/managers: contact and profile fields only. Changing a verified organization's name, type or location returns it to review |
 | Recipient capabilities | Members; businesses via `recipient_directory`; admins | Owners/managers of that recipient |
 | Food listings & images | Owning business; verified recipients for open listings; counterparties of a donation; admins | Owning business: drafts and editable fields (status via `api.*` only) |
 | Offers, donations, pickups, confirmations, impact | The two organizations involved; admins | None: `api.*` functions only |
@@ -109,4 +111,4 @@ Helpers live in the `private` schema and are not executable by users: `hard_elig
 - Live activity created through the real `api.*` functions (open listings, pending offers, a scheduled pickup, an open report)
 - A Predict AI run on the synthetic data
 
-All demo rows are flagged `is_demo`, and the UI labels them as synthetic everywhere. Demo accounts are never administrators. The optional administrator account comes from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`, which are never shown on the login page.
+All demo rows are flagged `is_demo` (listings and waste logs inherit it from their organization), and the UI labels them as synthetic everywhere. Demo and real organizations never see or exchange each other's food: RLS, the directory views and `private.hard_eligibility_violations` all enforce it. Demo accounts are never administrators. The optional administrator account comes from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`, which are never shown on the login page.

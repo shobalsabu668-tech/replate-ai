@@ -24,6 +24,7 @@ interface ImportSummary {
   dateEnd: string | null;
   menuItems: number;
   missingOptionalValues: Record<string, number>;
+  replaced: number;
 }
 
 export function CsvUpload() {
@@ -81,7 +82,7 @@ export function CsvUpload() {
             <p className="text-danger">Missing required columns: {summary.missingColumns.join(", ")}. Nothing was imported.</p>
           ) : (
             <p className="text-ink">
-              <strong>{summary.imported}</strong> rows imported{summary.rejected > 0 && <>, <strong className="text-danger">{summary.rejected}</strong> rejected</>}
+              <strong>{summary.imported}</strong> rows imported{summary.replaced > 0 && <> ({summary.replaced} replaced existing rows)</>}{summary.rejected > 0 && <>, <strong className="text-danger">{summary.rejected}</strong> rejected</>}
               {summary.dateStart && ` · ${summary.dateStart} → ${summary.dateEnd} · ${summary.menuItems} menu item${summary.menuItems === 1 ? "" : "s"}`}
             </p>
           )}

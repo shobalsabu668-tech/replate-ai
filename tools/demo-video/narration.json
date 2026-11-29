@@ -1,0 +1,216 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "scenes": [
+    {
+      "id": "s01-title",
+      "kind": "slide",
+      "lines": [
+        {
+          "say": "This is Replate AI It helps food businesses waste less food, rescue what's left, and prove what changed.",
+          "cap": "This is REPLATE AI. It helps food businesses waste less food, rescue what's left, and prove what changed."
+        }
+      ]
+    },
+    {
+      "id": "s02-problem",
+      "kind": "slide",
+      "lines": [
+        {
+          "say": "In twenty twenty-two, the world wasted over a billion tonnes of food. Two hundred and ninety million tonnes of it came from food service.",
+          "cap": "In 2022 the world wasted over a billion tonnes of food. 290 million tonnes of it came from food service."
+        },
+        {
+          "say": "Kitchens over-prepare, because running out feels worse than throwing food away.",
+          "cap": "Kitchens over-prepare, because running out feels worse than throwing food away."
+        },
+        {
+          "say": "Good surplus gets binned, because finding someone to collect it in time is hard.",
+          "cap": "Good surplus gets binned, because finding someone to collect it in time is hard."
+        },
+        {
+          "say": "And waste is rarely measured, so nobody knows if anything improved.",
+          "cap": "And waste is rarely measured, so nobody knows if anything improved."
+        }
+      ]
+    },
+    {
+      "id": "s03-loop",
+      "kind": "home",
+      "lines": [
+        {
+          "say": "Replate closes the loop: predict how much to cook, rescue what's left, and measure only what was verified.",
+          "cap": "REPLATE closes the loop: predict how much to cook, rescue what's left, and measure only what was verified."
+        },
+        {
+          "say": "Everything in this demo runs on synthetic data, and the app labels it that way.",
+          "cap": "Everything in this demo runs on synthetic data, and the app labels it that way."
+        }
+      ]
+    },
+    {
+      "id": "s04-predict",
+      "kind": "app",
+      "lines": [
+        {
+          "say": "Predict AI learns each dish's demand from the kitchen's own history.",
+          "cap": "Predict AI learns each dish's demand from the kitchen's own history."
+        },
+        {
+          "say": "It tests a simple average, a linear regression and a random forest on recent days they never saw, and only uses machine learning when it wins.",
+          "cap": "It tests a simple average, a linear regression and a random forest on recent days they never saw, and only uses machine learning when it wins."
+        },
+        {
+          "say": "Then it recommends how much to prepare, with a safety buffer sized from its own measured errors.",
+          "cap": "Then it recommends how much to prepare, with a safety buffer sized from its own measured errors."
+        },
+        {
+          "say": "Replaying ten weeks of synthetic history, following its advice would have cut overproduction by about a third, with less demand left unmet.",
+          "cap": "Replaying ten weeks of synthetic history, following its advice would have cut overproduction by about a third, with less demand left unmet."
+        }
+      ]
+    },
+    {
+      "id": "s05-list-match",
+      "kind": "app",
+      "lines": [
+        {
+          "say": "When there is surplus anyway, listing it takes seconds.",
+          "cap": "When there is surplus anyway, listing it takes seconds."
+        },
+        {
+          "say": "Classify AI suggests the category and possible allergens, but the business confirms every allergen before publishing.",
+          "cap": "Classify AI suggests the category and possible allergens, but the business confirms every allergen before publishing."
+        },
+        {
+          "say": "Match AI rules out every recipient that can't take it: the wrong storage, no capacity, outside pickup hours, or too far away.",
+          "cap": "Match AI rules out every recipient that can't take it: wrong storage, no capacity, outside pickup hours, or too far away."
+        },
+        {
+          "say": "It ranks the rest with a published formula, and explains every score. One click sends the offer.",
+          "cap": "It ranks the rest with a published formula, and explains every score. One click sends the offer."
+        }
+      ]
+    },
+    {
+      "id": "s06-recipient",
+      "kind": "app",
+      "lines": [
+        {
+          "say": "The community kitchen sees the offer, with the same reasons.",
+          "cap": "The community kitchen sees the offer, with the same reasons."
+        },
+        {
+          "say": "Accepting is atomic in the database: if two recipients accept at the same moment, exactly one wins.",
+          "cap": "Accepting is atomic in the database: if two recipients accept at the same moment, exactly one wins."
+        },
+        {
+          "say": "They schedule the pickup, and confirm the quantity they collected.",
+          "cap": "They schedule the pickup, and confirm the quantity they collected."
+        }
+      ]
+    },
+    {
+      "id": "s07-verify",
+      "kind": "app",
+      "lines": [
+        {
+          "say": "Food only counts as redistributed when both sides confirm the handover. It's counted once, at the lower confirmed quantity.",
+          "cap": "Food only counts as redistributed when both sides confirm the handover. It's counted once, at the lower confirmed quantity."
+        },
+        {
+          "say": "That verified number is what the impact dashboard reports, and it is never mixed with estimates.",
+          "cap": "That verified number is what the impact dashboard reports, and it is never mixed with estimates."
+        }
+      ]
+    },
+    {
+      "id": "s08-waste",
+      "kind": "app",
+      "lines": [
+        {
+          "say": "Food that still can't be eaten is logged with the reason, and where it went: animal feed, compost, anaerobic digestion, or landfill.",
+          "cap": "Food that still can't be eaten is logged with the reason, and where it went: animal feed, compost, anaerobic digestion or landfill."
+        },
+        {
+          "say": "So the kitchen sees the whole food recovery hierarchy: prevented, redistributed, recovered and disposed. Each figure is marked as estimated, verified or recorded.",
+          "cap": "So the kitchen sees the whole food recovery hierarchy: prevented, redistributed, recovered and disposed, each marked as estimated, verified or recorded."
+        }
+      ]
+    },
+    {
+      "id": "s09-analyst",
+      "kind": "app",
+      "lines": [
+        {
+          "say": "Anyone can ask the AI Analyst a question in plain English.",
+          "cap": "Anyone can ask the AI Analyst a question in plain English."
+        },
+        {
+          "say": "It can only call read-only, approved queries for its own organization, and it cites its sources. Here it runs in its built-in mode; with an API key, Claude does the reasoning.",
+          "cap": "It can only call read-only, approved queries for its own organization, and it cites its sources. Here it runs in built-in mode; with an API key, Claude does the reasoning."
+        }
+      ]
+    },
+    {
+      "id": "s10-admin",
+      "kind": "app",
+      "lines": [
+        {
+          "say": "Administrators verify every organization before it can give or receive food, and every change lands in an audit log.",
+          "cap": "Administrators verify every organization before it can give or receive food, and every change lands in an audit log."
+        }
+      ]
+    },
+    {
+      "id": "s11-built",
+      "kind": "slide",
+      "lines": [
+        {
+          "say": "So, how did we build it?",
+          "cap": "So, how did we build it?"
+        },
+        {
+          "say": "The web app is Next J S and React. Every request runs inside Postgres as the signed-in user, so row level security decides what each organization can see.",
+          "cap": "The web app is Next.js and React. Every request runs inside Postgres as the signed-in user, so row-level security decides what each organization can see."
+        },
+        {
+          "say": "Accepting, scheduling and confirming are database functions that lock rows and enforce the workflow, even under concurrency.",
+          "cap": "Accepting, scheduling and confirming are database functions that lock rows and enforce the workflow, even under concurrency."
+        },
+        {
+          "say": "Predict AI is a Python service with FastAPI and scikit learn, leakage-free features and a walk-forward backtest. The analyst uses Claude, with strict tool schemas.",
+          "cap": "Predict AI is a Python service (FastAPI, scikit-learn) with leakage-free features and a walk-forward backtest. The analyst uses Claude with strict tool schemas."
+        }
+      ]
+    },
+    {
+      "id": "s12-quality",
+      "kind": "slide",
+      "lines": [
+        {
+          "say": "It's tested like production software: a hundred and twelve unit tests, fifty-two integration tests on real Postgres, thirty-six for the forecasting service, and ten end-to-end journeys in a browser.",
+          "cap": "It's tested like production software: 112 unit tests, 52 integration tests on real Postgres, 36 for the forecasting service, and 10 end-to-end journeys in a browser."
+        },
+        {
+          "say": "The backtest even caught two flaws in our own model. We fixed both, and added tests so they stay fixed.",
+          "cap": "The backtest even caught two flaws in our own model. We fixed both, and added tests so they stay fixed."
+        },
+        {
+          "say": "It runs locally with no cloud accounts, and is set up to deploy on ver-sell, Render and Supabase.",
+          "cap": "It runs locally with no cloud accounts, and is set up to deploy on Vercel, Render and Supabase."
+        }
+      ]
+    },
+    {
+      "id": "s13-close",
+      "kind": "slide",
+      "lines": [
+        {
+          "say": "That is Replate AI. Waste less. Rescue more. Measure everything.",
+          "cap": "That is REPLATE AI. Waste less. Rescue more. Measure everything."
+        }
+      ]
+    }
+  ]
+}

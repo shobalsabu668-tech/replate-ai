@@ -11,6 +11,7 @@ import {
 } from "@/lib/domain/donation-lifecycle";
 import { evaluateMatch } from "@/lib/domain/matching/engine";
 import { localInputToUtc } from "@/lib/domain/time";
+import { formatQuantity } from "@/lib/domain/units";
 import { DomainError, NotFoundError } from "@/lib/errors";
 import type {
   cancelDonationSchema,
@@ -68,7 +69,46 @@ export async function createRequest(ctx: OrgContext, input: z.output<typeof crea
   });
 }
 
+/**
+ * Application-level checks at acceptance time. The database re-checks the hard
+ * food-safety rules; this adds the rules only the application evaluates:
+ * today's remaining receiving capacity, pickup hours before the deadline and
+ * the pickup radius. Without it, a recipient could accept several offers that
+ * together exceed its capacity, or an offer made before it changed its settings.
+ */
+async function assertAcceptable(ctx: OrgContext, offerId: string, quantity: number | undefined): Promise<void> {
+  const data = await withUser(ctx.user.id, async (tx) => {
+    const [offer] = await tx<{ listingId: string; recipientOrganizationId: string; quantity: number; unit: QuantityUnit }[]>`
+      select listing_id, recipient_organization_id, quantity, unit from public.donation_offers where id = ${offerId}`;
+    if (!offer) return null;
+    const [[listing], [recipient], weights] = await Promise.all([
+      tx<Listing[]>`select * from public.food_listings where id = ${offer.listingId}`,
+      tx`select * from public.recipient_directory where id = ${offer.recipientOrganizationId}`,
+      getMatchWeights(tx),
+    ]);
+    return { offer, listing, recipient, weights };
+  });
+  // Not visible to the caller: let the database report not-found / not-authorised.
+  if (!data?.listing) return;
+  if (!data.recipient) {
+    throw new DomainError("recipient_not_eligible", "The recipient organization is no longer verified or available.");
+  }
+  const match = evaluateMatch(toMatchListing(data.listing), toMatchRecipient(data.recipient as never), { weights: data.weights });
+  if (!match.eligible) {
+    throw new DomainError("recipient_not_eligible", `This can no longer be accepted: ${match.ineligibilityReasons.join("; ")}.`);
+  }
+  const accepted = quantity ?? data.offer.quantity;
+  if (accepted > match.acceptableQuantity + 1e-9) {
+    throw new DomainError(
+      "over_capacity",
+      `Accepting ${formatQuantity(accepted, data.offer.unit)} would exceed the recipient's remaining receiving capacity for today. ` +
+        `Accept up to ${formatQuantity(match.acceptableQuantity, data.offer.unit)} (partial acceptance relists the rest).`,
+    );
+  }
+}
+
 export async function respondToOffer(ctx: OrgContext, input: z.output<typeof respondOfferSchema>): Promise<string | null> {
+  if (input.accept) await assertAcceptable(ctx, input.offerId, input.quantity);
   return withUser(ctx.user.id, async (tx) => {
     const [row] = await tx<{ id: string | null }[]>`
       select api.respond_to_offer(${input.offerId}, ${input.accept}, ${input.quantity ?? null}, ${input.note ?? null}) as id`;
@@ -112,7 +152,7 @@ export async function listOffers(ctx: OrgContext, opts: { status?: OfferStatus |
            c.id as counterparty_id, c.name as counterparty_name
     from public.donation_offers o
     join public.food_listings l on l.id = o.listing_id
-    join public.organizations c on c.id = ${isBusiness ? tx`o.recipient_organization_id` : tx`o.business_organization_id`}
+    join public.organization_names c on c.id = ${isBusiness ? tx`o.recipient_organization_id` : tx`o.business_organization_id`}
     where ${isBusiness ? tx`o.business_organization_id` : tx`o.recipient_organization_id`} = ${ctx.organization.id}
       ${opts.status && opts.status !== "all" ? tx`and o.status = ${opts.status}` : tx``}
     order by (o.status = 'pending') desc, o.created_at desc
@@ -161,7 +201,7 @@ export async function listDonations(
            (select i.quantity_redistributed from public.impact_records i where i.donation_id = d.id) as verified_quantity
     from public.donations d
     join public.food_listings l on l.id = d.listing_id
-    join public.organizations c on c.id = ${isBusiness ? tx`d.recipient_organization_id` : tx`d.business_organization_id`}
+    join public.organization_names c on c.id = ${isBusiness ? tx`d.recipient_organization_id` : tx`d.business_organization_id`}
     where ${isBusiness ? tx`d.business_organization_id` : tx`d.recipient_organization_id`} = ${ctx.organization.id}
       ${statuses ? tx`and d.status = any(${statuses})` : tx``}
     order by case d.status when 'handover_pending' then 0 when 'pickup_scheduled' then 1 when 'accepted' then 2 else 3 end,

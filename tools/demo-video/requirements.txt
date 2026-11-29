@@ -1,0 +1,7 @@
+# Demo-video tooling (separate from the app). Python 3.12.
+kokoro-onnx
+soundfile
+numpy
+imageio-ffmpeg
+pillow
+faster-whisper

@@ -4,6 +4,7 @@ import { CategoryBars, TimeSeriesChart } from "@/components/charts/chart-kit";
 import { Notice, PageHeader, Section, StatCard } from "@/components/common/layout";
 import { BasisBadge } from "@/components/common/status";
 import { RangeControls } from "@/components/features/analytics/range-controls";
+import { RecoveryHierarchy } from "@/components/features/analytics/recovery-hierarchy";
 import { requireOrgKind } from "@/lib/auth/guards";
 import { labelFor } from "@/lib/domain/constants";
 import { formatPercent } from "@/lib/domain/forecast/metrics";
@@ -88,6 +89,14 @@ export default async function AnalyticsPage(props: PageProps<"/app/business/anal
           )}
         </div>
       </div>
+
+      <Section
+        title="Food recovery hierarchy"
+        className="mt-6"
+        description={`Where surplus ended up, from the most to the least preferred outcome, in ${unit}. ${METRIC_DEFINITIONS.surplusRecovery.definition}`}
+      >
+        <RecoveryHierarchy unit={unit} estimated={a.estimated} redistributed={k.redistributed} diversion={a.diversion} />
+      </Section>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <Section title="Daily: listed vs redistributed" description={`Per day, in ${unit}.`}>

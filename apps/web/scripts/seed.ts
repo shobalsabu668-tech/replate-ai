@@ -76,20 +76,52 @@ async function ensureUser(email: string, password: string, fullName: string): Pr
 // ---------------------------------------------------------------------------
 // Cleanup of previous demo data (demo organizations only)
 // ---------------------------------------------------------------------------
+/**
+ * Removes the previous demo organizations and everything that belongs only to
+ * them. Records shared with a real organization (an offer, donation or impact
+ * record between a demo and a non-demo organization) are real history, so
+ * the seed refuses to run rather than delete them. The database has prevented
+ * new demo ↔ real exchanges since migration 0900.
+ */
 async function removeDemoData() {
   await withSystem(async (tx) => {
     const orgs = (await tx<{ id: string }[]>`select id from public.organizations where is_demo`).map((o) => o.id);
     if (orgs.length === 0) return;
-    await tx`delete from public.impact_records where business_organization_id = any(${orgs}::uuid[]) or recipient_organization_id = any(${orgs}::uuid[])`;
-    await tx`delete from public.handover_confirmations where donation_id in (select id from public.donations where business_organization_id = any(${orgs}::uuid[]) or recipient_organization_id = any(${orgs}::uuid[]))`;
-    await tx`delete from public.donations where business_organization_id = any(${orgs}::uuid[]) or recipient_organization_id = any(${orgs}::uuid[])`;
-    await tx`delete from public.donation_offers where business_organization_id = any(${orgs}::uuid[]) or recipient_organization_id = any(${orgs}::uuid[])`;
+
+    const [cross] = await tx<{ offers: number; donations: number; impact: number }[]>`
+      with demo as (select unnest(${orgs}::uuid[]) as id)
+      select
+        (select count(*)::int from public.donation_offers x
+          where (x.business_organization_id in (select id from demo)) <> (x.recipient_organization_id in (select id from demo))) as offers,
+        (select count(*)::int from public.donations d
+          where (d.business_organization_id in (select id from demo)) <> (d.recipient_organization_id in (select id from demo))) as donations,
+        (select count(*)::int from public.impact_records i
+          where (i.business_organization_id in (select id from demo)) <> (i.recipient_organization_id in (select id from demo))) as impact`;
+    if (cross.offers + cross.donations + cross.impact > 0) {
+      throw new Error(
+        `Refusing to re-seed: ${cross.offers} offer(s), ${cross.donations} donation(s) and ${cross.impact} impact record(s) ` +
+          "link demo organizations to real organizations. Deleting the demo organizations would delete that real history. " +
+          "Resolve these records first (for example, cancel the donations as an administrator). Nothing was deleted.",
+      );
+    }
+
+    // Everything below involves demo organizations on both sides (or only one demo organization).
+    await tx`delete from public.impact_records where business_organization_id = any(${orgs}::uuid[])`;
+    await tx`delete from public.handover_confirmations where donation_id in (select id from public.donations where business_organization_id = any(${orgs}::uuid[]))`;
+    await tx`delete from public.donations where business_organization_id = any(${orgs}::uuid[])`;
+    await tx`delete from public.donation_offers where business_organization_id = any(${orgs}::uuid[])`;
     await tx`delete from public.match_recommendations where business_organization_id = any(${orgs}::uuid[]) or recipient_organization_id = any(${orgs}::uuid[])`;
-    await tx`delete from public.reported_issues where reporter_organization_id = any(${orgs}::uuid[]) or subject_organization_id = any(${orgs}::uuid[])`;
+    // Reports filed by demo organizations go; reports filed by real users are kept
+    // (their subject reference is cleared when the demo organization is deleted).
+    await tx`delete from public.reported_issues where reporter_organization_id = any(${orgs}::uuid[])`;
     await tx`update public.food_listings set parent_listing_id = null where organization_id = any(${orgs}::uuid[])`;
     await tx`delete from public.food_listings where organization_id = any(${orgs}::uuid[])`;
     await tx`delete from public.notifications where organization_id = any(${orgs}::uuid[])`;
-    await tx`delete from public.audit_logs where organization_id = any(${orgs}::uuid[]) or counterparty_org_id = any(${orgs}::uuid[])`;
+    // Audit entries that involve a real organization are kept.
+    await tx`
+      delete from public.audit_logs
+      where organization_id = any(${orgs}::uuid[])
+        and (counterparty_org_id is null or counterparty_org_id = any(${orgs}::uuid[]))`;
     await tx`delete from public.organizations where id = any(${orgs}::uuid[])`;
   });
 }
@@ -306,6 +338,16 @@ async function seedWasteLogs(tx: Tx, ids: Record<string, string>, users: Record<
   const rows = await readSyntheticDataset(TZ);
   const cutoff = addDays(localDateString(new Date(), TZ), -45);
   const reasons = ["overproduction", "overproduction", "overproduction", "unsold", "spoilage", "preparation_waste", "quality_rejection"] as const;
+  // Synthetic destinations: the kitchen starts separating food waste for
+  // collection three weeks before "today". Catering waste can't go to farm
+  // animals in the UK/EU, so the dining hall never uses animal feed.
+  const sortingFrom = addDays(localDateString(new Date(), TZ), -21);
+  const destination = (day: string) => {
+    const p = rand();
+    if (p < 0.06) return "not_recorded";
+    if (day >= sortingFrom) return p < 0.5 ? "compost" : p < 0.78 ? "anaerobic_digestion" : p < 0.95 ? "landfill" : "incineration";
+    return p < 0.2 ? "compost" : p < 0.3 ? "anaerobic_digestion" : p < 0.9 ? "landfill" : "incineration";
+  };
   const values = rows
     .filter((r) => r.observedOn >= cutoff && (r.quantityDiscarded ?? 0) > 0 && rand() < 0.7)
     .map((r) => ({
@@ -318,6 +360,7 @@ async function seedWasteLogs(tx: Tx, ids: Record<string, string>, users: Record<
       quantityDiscarded: r.quantityDiscarded,
       unit: r.unit,
       reason: pick(reasons),
+      disposalRoute: destination(r.observedOn),
       notes: "Synthetic demo waste log",
       isDemo: true,
       createdBy: users.dining,
@@ -403,7 +446,7 @@ async function main() {
   const wasteCount = await withSystem((tx) => seedWasteLogs(tx, ids, users));
   const diningCtx = await contextFor(users.dining);
   const { loadSyntheticDemo } = await import("@/services/demand");
-  const demandRows = await loadSyntheticDemo(diningCtx);
+  const { rows: demandRows } = await loadSyntheticDemo(diningCtx);
 
   console.log("Creating live demo activity through the workflow functions…");
   await seedLiveActivity(ids, users);

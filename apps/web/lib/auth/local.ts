@@ -5,6 +5,7 @@ import { jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { withSystem } from "@/lib/db";
 import { getEnv } from "@/lib/env";
+import { DomainError } from "@/lib/errors";
 import { logger } from "@/lib/logger";
 import { SESSION_COOKIE, type AuthProvider, type AuthResult, type SessionUser } from "./types";
 
@@ -38,6 +39,9 @@ async function issueSession(user: { id: string; email: string; encryptedPassword
     .setSubject(user.id)
     .setIssuer("replate-local")
     .setAudience("replate")
+    // Session id: signing out records it in local_auth.revoked_sessions, so a
+    // copied cookie stops working once its owner signs out.
+    .setJti(randomBytes(16).toString("base64url"))
     .setIssuedAt()
     .setExpirationTime(`${SESSION_TTL_SECONDS}s`)
     .sign(secretKey());
@@ -63,13 +67,15 @@ export const localAuthProvider: AuthProvider = {
     if (!token) return null;
     try {
       const { payload } = await jwtVerify(token, secretKey(), { issuer: "replate-local", audience: "replate" });
-      if (!payload.sub) return null;
+      if (!payload.sub || !payload.jti) return null;
       const row = await withSystem(async (tx) => {
-        const [u] = await tx<{ email: string; encryptedPassword: string }[]>`
-          select email, encrypted_password from auth.users where id = ${payload.sub!}`;
+        const [u] = await tx<{ email: string; encryptedPassword: string; revoked: boolean }[]>`
+          select u.email, u.encrypted_password,
+                 exists (select 1 from local_auth.revoked_sessions r where r.jti = ${payload.jti!}) as revoked
+          from auth.users u where u.id = ${payload.sub!}`;
         return u;
       });
-      if (!row || sessionVersion(row.encryptedPassword) !== payload.sv) return null;
+      if (!row || row.revoked || sessionVersion(row.encryptedPassword) !== payload.sv) return null;
       return { id: payload.sub, email: row.email };
     } catch {
       return null;
@@ -79,16 +85,27 @@ export const localAuthProvider: AuthProvider = {
   async signUp({ email, password, fullName }) {
     const normalised = normaliseEmail(email);
     const hash = await bcrypt.hash(password, BCRYPT_COST);
-    const created = await withSystem(async (tx) => {
-      const existing = await tx`select 1 from auth.users where email = ${normalised}`;
-      if (existing.length > 0) return null;
-      const [u] = await tx<{ id: string }[]>`
-        insert into auth.users (email, encrypted_password, email_confirmed_at, raw_user_meta_data, aud, role)
-        values (${normalised}, ${hash}, now(), ${tx.json({ full_name: fullName })}, 'authenticated', 'authenticated')
-        returning id`;
-      return u;
-    });
-    if (!created) return { ok: false, error: "An account with this email already exists. Try signing in." };
+    let created: { id: string } | undefined;
+    try {
+      created = await withSystem(async (tx) => {
+        const existing = await tx`select 1 from auth.users where email = ${normalised}`;
+        if (existing.length > 0) return undefined;
+        const [u] = await tx<{ id: string }[]>`
+          insert into auth.users (email, encrypted_password, email_confirmed_at, raw_user_meta_data, aud, role)
+          values (${normalised}, ${hash}, now(), ${tx.json({ full_name: fullName })}, 'authenticated', 'authenticated')
+          returning id`;
+        return u;
+      });
+    } catch (error) {
+      // A concurrent sign-up for the same address won the race.
+      if (!(error instanceof DomainError && error.code === "conflict")) throw error;
+    }
+    if (!created) {
+      // Respond exactly as Supabase does with email confirmation enabled, so the
+      // sign-up form never reveals which addresses already have accounts.
+      logger.info("local-auth: sign-up for an existing account; no account created (development only — no email is sent)");
+      return { ok: true, needsEmailConfirmation: true };
+    }
     await issueSession({ id: created.id, email: normalised, encryptedPassword: hash });
     return { ok: true, needsEmailConfirmation: false };
   },
@@ -108,7 +125,24 @@ export const localAuthProvider: AuthProvider = {
   },
 
   async signOut() {
-    (await cookies()).delete(SESSION_COOKIE);
+    const store = await cookies();
+    const token = store.get(SESSION_COOKIE)?.value;
+    store.delete(SESSION_COOKIE);
+    if (!token) return;
+    try {
+      const { payload } = await jwtVerify(token, secretKey(), { issuer: "replate-local", audience: "replate" });
+      if (!payload.jti || !payload.exp) return;
+      const expiresAt = new Date(payload.exp * 1000);
+      await withSystem(async (tx) => {
+        await tx`
+          insert into local_auth.revoked_sessions (jti, expires_at) values (${payload.jti!}, ${expiresAt})
+          on conflict (jti) do nothing`;
+        // Expired tokens fail verification anyway, so their revocations can go.
+        await tx`delete from local_auth.revoked_sessions where expires_at < now()`;
+      });
+    } catch (error) {
+      logger.warn("local-auth: could not record sign-out", { error });
+    }
   },
 
   async requestPasswordReset(email: string) {

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import joblib
 
-from app.services.forecasting import TrainedModel
+from app.services.forecasting import PIPELINE_VERSION, TrainedModel
 
 log = logging.getLogger("replate.ml.store")
 _SAFE = re.compile(r"^[A-Za-z0-9-]{1,64}$")
@@ -35,7 +35,9 @@ class ModelStore:
             return None
         try:
             model = joblib.load(path)
-            return model if isinstance(model, TrainedModel) else None
+            if not isinstance(model, TrainedModel) or getattr(model, "pipeline_version", None) != PIPELINE_VERSION:
+                return None  # trained by an older pipeline -> retrain
+            return model
         except Exception:  # corrupted or incompatible artefact -> retrain
             log.warning("could not load model artefact; retraining", extra={"path": str(path)})
             return None

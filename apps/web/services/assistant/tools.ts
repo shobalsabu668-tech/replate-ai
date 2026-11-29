@@ -1,7 +1,9 @@
 import "server-only";
 import type { OrgContext } from "@/lib/auth/guards";
 import { withUser } from "@/lib/db";
-import { labelFor, WEEKDAYS } from "@/lib/domain/constants";
+import { DISPOSAL_ROUTES, labelFor, WEEKDAYS } from "@/lib/domain/constants";
+import { formatPercent } from "@/lib/domain/forecast/metrics";
+import { summarizeDiversion } from "@/lib/domain/waste";
 import { addDays, localDateString, localInputToUtc } from "@/lib/domain/time";
 import { formatQuantity, formatTotals, round } from "@/lib/domain/units";
 import { rankListingsForMe } from "../matching";
@@ -72,7 +74,7 @@ const PT = (c: string) => `coalesce(sum(case when unit = 'portions' then ${c} en
 export const TOOLS: ToolSpec[] = [
   {
     name: "waste_by_category",
-    description: "Recorded food waste (from waste logs) grouped by food category and by reason for a date range. Mass in kg and portions are reported separately.",
+    description: "Recorded food waste (from waste logs) grouped by food category, by reason and by where it went (animal feed, compost, anaerobic digestion, incineration, landfill, drain, not recorded) for a date range, with the share diverted from disposal. Mass in kg and portions are reported separately.",
     roles: ["business"],
     input_schema: rangeSchema,
     async run(ctx, input) {
@@ -85,14 +87,67 @@ export const TOOLS: ToolSpec[] = [
         `select reason, count(*)::int as logs from public.waste_logs
          where organization_id = $1 and logged_on between $2::date and $3::date group by reason order by logs desc`,
         [ctx.organization.id, range.from, range.to] as never[]));
+      const routes = await withUser(ctx.user.id, (tx) => tx.unsafe<{ route: string; kg: number; portions: number; logs: number }[]>(
+        `select disposal_route as route, ${KG("quantity_discarded")} as kg, ${PT("quantity_discarded")} as portions, count(*)::int as logs
+         from public.waste_logs where organization_id = $1 and logged_on between $2::date and $3::date group by 1 order by logs desc`,
+        [ctx.organization.id, range.from, range.to] as never[]));
+      const diversion = summarizeDiversion(routes);
+      const known = diversion.diverted.logs + diversion.disposed.logs;
+      const rateParts = [
+        diversion.rateKg === null ? null : `${formatPercent(diversion.rateKg, 0)} of kg`,
+        diversion.ratePortions === null ? null : `${formatPercent(diversion.ratePortions, 0)} of portions`,
+      ].filter(Boolean);
+      const destination = known === 0
+        ? " No log in this period records where the food went."
+        : ` Where it went (${known} of ${rows.reduce((a, r) => a + r.logs, 0)} logs record a destination): ` +
+          routes.filter((r) => r.route !== "not_recorded").map((r) => `${labelFor("disposal", r.route)} ${formatTotals({ kg: round(r.kg, 2), portions: round(r.portions, 2) })}`).join("; ") +
+          `. Diverted from disposal (animal feed, compost, anaerobic digestion): ${rateParts.join(", ")}.`;
       const logs = rows.reduce((a, r) => a + r.logs, 0);
       const summary = rows.length === 0
         ? `No waste was recorded between ${range.from} and ${range.to}.`
         : `Recorded waste ${range.from} to ${range.to} (${logs} log${logs === 1 ? "" : "s"}): ` +
           rows.map((r) => `${labelFor("category", r.category)} ${formatTotals({ kg: round(r.kg, 2), portions: round(r.portions, 2) })}`).join("; ") +
-          `. Most common reason: ${labelFor("waste", reasons[0]?.reason)} (${reasons[0]?.logs} logs).`;
+          `. Most common reason: ${labelFor("waste", reasons[0]?.reason)} (${reasons[0]?.logs} logs).` + destination;
       return {
-        tool: "waste_by_category", range, data: { categories: rows, reasons }, summary, recordCount: logs,
+        tool: "waste_by_category", range, data: { categories: rows, reasons, destinations: routes, diversion }, summary, recordCount: logs,
+        references: [{ label: `Waste logs ${range.from} → ${range.to}`, href: `/app/business/waste-logs?from=${range.from}&to=${range.to}` }],
+      };
+    },
+  },
+  {
+    name: "waste_destinations",
+    description: "Where recorded food waste went for a date range (animal feed, compost, anaerobic digestion, incineration, landfill, drain) and the share kept out of disposal, by weight and by portions. Use for questions about landfill, compost, recycling, diversion or where waste went.",
+    roles: ["business"],
+    input_schema: rangeSchema,
+    async run(ctx, input) {
+      const range = clampRange(ctx, input);
+      const routes = await withUser(ctx.user.id, (tx) => tx.unsafe<{ route: string; kg: number; portions: number; logs: number }[]>(
+        `select disposal_route as route, ${KG("quantity_discarded")} as kg, ${PT("quantity_discarded")} as portions, count(*)::int as logs
+         from public.waste_logs where organization_id = $1 and logged_on between $2::date and $3::date group by 1`,
+        [ctx.organization.id, range.from, range.to] as never[]));
+      const d = summarizeDiversion(routes);
+      const logs = d.diverted.logs + d.disposed.logs + d.unknown.logs;
+      const known = d.diverted.logs + d.disposed.logs;
+      const list = (group: "diverted" | "disposed") =>
+        DISPOSAL_ROUTES.filter((r) => r.group === group)
+          .map((r) => routes.find((x) => x.route === r.value))
+          .filter((r): r is NonNullable<typeof r> => Boolean(r && r.logs > 0))
+          .map((r) => `${labelFor("disposal", r.route).toLowerCase()} ${formatTotals({ kg: round(r.kg, 2), portions: round(r.portions, 2) })}`)
+          .join(", ") || "nothing";
+      // Lead with weight when there is any; portions are never converted to kg.
+      const share = d.rateKg !== null
+        ? `${formatPercent(d.rateKg, 0)} of recorded waste with a known destination was kept out of disposal by weight` +
+          (d.ratePortions !== null ? ` (${formatPercent(d.ratePortions, 0)} of portions)` : "")
+        : `${formatPercent(d.ratePortions, 0)} of recorded portions with a known destination were kept out of disposal`;
+      const summary = logs === 0
+        ? `No waste was recorded between ${range.from} and ${range.to}.`
+        : known === 0
+          ? `Between ${range.from} and ${range.to}, none of the ${logs} waste log${logs === 1 ? "" : "s"} record where the food went, so the share kept out of disposal is unknown.`
+          : `Between ${range.from} and ${range.to}, ${share}. ` +
+            `Diverted: ${list("diverted")}. Disposed of: ${list("disposed")}.` +
+            (d.unknown.logs > 0 ? ` ${d.unknown.logs} of ${logs} logs have no recorded destination and are left out.` : "");
+      return {
+        tool: "waste_destinations", range, data: { destinations: routes, diversion: d }, summary, recordCount: logs,
         references: [{ label: `Waste logs ${range.from} → ${range.to}`, href: `/app/business/waste-logs?from=${range.from}&to=${range.to}` }],
       };
     },
@@ -183,7 +238,8 @@ export const TOOLS: ToolSpec[] = [
         select 'donation', d.id, l.title, d.status, l.collection_deadline, d.quantity, d.unit
         from public.donations d join public.food_listings l on l.id = d.listing_id
         where ${isBusiness ? tx`d.business_organization_id` : tx`d.recipient_organization_id`} = ${ctx.organization.id}
-          and d.status in ('accepted', 'pickup_scheduled') and l.collection_deadline <= now() + make_interval(hours => ${hours})
+          and d.status in ('accepted', 'pickup_scheduled') and l.collection_deadline > now()
+          and l.collection_deadline <= now() + make_interval(hours => ${hours})
         order by deadline limit 25`);
       const summary = rows.length === 0
         ? `Nothing has a collection deadline in the next ${hours} hours.`

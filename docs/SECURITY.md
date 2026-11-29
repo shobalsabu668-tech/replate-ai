@@ -45,16 +45,16 @@ A fixed-window counter in `private.rate_limits` (`private.rate_limit_hit`), shar
 
 | Operation | Limit | Key |
 | --- | --- | --- |
-| Login | 10 / 15 min | IP + email |
+| Login | 10 / 15 min · 30 / 15 min · 100 / 15 min | IP + email · email (any IP) · IP (any email) |
 | Sign-up (and organization creation) | 5 / hour | IP (user for organization creation) |
-| Password reset | 5 / hour | IP |
+| Password reset | 5 / hour · 5 / hour | IP · email (over the limit looks like success, so accounts are not revealed) |
 | AI Analyst | 30 / hour | user |
 | Image or CSV upload | 60 / hour | user |
 | Forecast run | 20 / hour | user |
 | Photo classification | 30 / hour | user |
 | Other mutations (offers, requests, etc.) | 300 / hour | user |
 
-The client IP comes from the first `X-Forwarded-For` entry, which the hosting proxy (Vercel) sets.
+The client IP is the `X-Forwarded-For` entry `TRUSTED_PROXY_COUNT` positions from the right (default 1). Entries further left are client-supplied and ignored. Vercel replaces the header with a single entry, so the default is correct there. If the limiter's database call fails, authentication limits fail closed and other limits fail open.
 
 ## Secrets and configuration
 

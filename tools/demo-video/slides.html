@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>REPLATE AI slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --stage-950: #07140e; --stage-900: #0b1f16; --stage-800: #10291d; --stage-700: #1a3d2c;
+    --porcelain: #f3efe6; --muted: rgba(243, 239, 230, 0.62); --faint: rgba(243, 239, 230, 0.16);
+    --lime: #c7e89b; --emerald: #168451; --saffron: #e3a23b; --clay: #e0937a; --pink: #d4589a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--stage-900); color: var(--porcelain); font-family: "Geist", system-ui, sans-serif; }
+  body::before { content: ""; position: fixed; inset: 0; background:
+      radial-gradient(900px 520px at 88% -10%, rgba(199, 232, 155, 0.10), transparent 60%),
+      radial-gradient(700px 480px at -5% 110%, rgba(22, 132, 81, 0.16), transparent 60%); }
+  section { position: absolute; inset: 0; padding: 64px 84px; display: none; }
+  section.active { display: block; }
+  .eyebrow { font-family: "Geist Mono", monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
+  h1, h2, .display { font-family: "Fraunces", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .reveal.on { opacity: 1; transform: none; }
+  .muted { color: var(--muted); }
+
+  /* Title & close */
+  #title, #close { display: none; }
+  #title.active, #close.active { display: flex; flex-direction: column; justify-content: center; }
+  .wordmark { font-size: 116px; line-height: 0.95; }
+  .wordmark span { color: var(--lime); font-style: italic; }
+  .tag { margin-top: 26px; font-size: 32px; font-family: "Fraunces", serif; color: var(--porcelain); }
+  .sub { margin-top: 18px; font-size: 18px; color: var(--muted); max-width: 640px; line-height: 1.5; }
+  .plate { position: absolute; right: 96px; top: 50%; width: 360px; height: 360px; transform: translateY(-50%); }
+  .plate circle { fill: none; }
+  .spin { transform-origin: 180px 180px; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Problem */
+  .bigstat { margin-top: 18px; font-family: "Fraunces", serif; font-size: 92px; line-height: 1; }
+  .bigstat small { font-family: "Geist", sans-serif; font-size: 24px; color: var(--muted); margin-left: 10px; }
+  .stat2 { margin-top: 14px; font-size: 24px; color: var(--porcelain); }
+  .stat2 b { color: var(--saffron); font-weight: 600; }
+  .cards { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { border: 1px solid var(--faint); border-radius: 16px; padding: 22px 22px 24px; background: rgba(7, 20, 14, 0.45); }
+  .card .n { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--lime); }
+  .card b { display: block; margin-top: 10px; font-size: 22px; font-weight: 600; }
+  .card p { margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .source { position: absolute; left: 84px; bottom: 40px; font-size: 13px; color: rgba(243, 239, 230, 0.45); }
+
+  /* Architecture */
+  h2 { font-size: 46px; margin-top: 12px; }
+  .arch { position: relative; margin-top: 34px; height: 470px; }
+  .box { position: absolute; border: 1px solid var(--faint); border-radius: 14px; background: rgba(7, 20, 14, 0.55); padding: 14px 16px; }
+  .box h3 { font-size: 17px; font-weight: 600; }
+  .box p { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .box .k { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
+  .box.hl { border-color: rgba(199, 232, 155, 0.55); box-shadow: 0 0 0 1px rgba(199, 232, 155, 0.18), 0 10px 40px rgba(0,0,0,0.25); }
+  .chip { display: inline-block; margin: 8px 6px 0 0; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid rgba(199, 232, 155, 0.35); color: var(--lime); }
+  svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  svg.links path { stroke: rgba(199, 232, 155, 0.5); stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; }
+
+  /* Quality */
+  .counters { margin-top: 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .counter { border: 1px solid var(--faint); border-radius: 16px; padding: 20px; background: rgba(7, 20, 14, 0.45); }
+  .counter .v { font-family: "Fraunces", serif; font-size: 64px; line-height: 1; color: var(--porcelain); }
+  .counter .l { margin-top: 10px; font-size: 15px; color: var(--muted); line-height: 1.4; }
+  .flaws { margin-top: 26px; border: 1px solid rgba(227, 162, 59, 0.4); border-radius: 16px; padding: 18px 22px; background: rgba(227, 162, 59, 0.06); }
+  .flaws .k { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--saffron); }
+  .flaws ul { margin-top: 10px; padding-left: 18px; font-size: 17px; line-height: 1.6; }
+  .flaws li span { color: var(--muted); }
+  .deploy { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 16px; }
+  .deploy .pill { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--faint); }
+  .deploy .pill.main { border-color: rgba(199, 232, 155, 0.5); color: var(--lime); }
+</style>
+</head>
+<body>
+
+<section id="title">
+  <svg class="plate reveal" data-cue="0" viewBox="0 0 360 360" aria-hidden="true">
+    <circle cx="180" cy="180" r="170" stroke="rgba(243,239,230,0.14)" stroke-width="2" />
+    <circle cx="180" cy="180" r="128" stroke="rgba(243,239,230,0.22)" stroke-width="2" />
+    <g class="spin">
+      <circle cx="180" cy="180" r="150" stroke="#c7e89b" stroke-width="10" stroke-linecap="round" stroke-dasharray="300 642" />
+      <circle cx="180" cy="180" r="150" stroke="#168451" stroke-width="10" stroke-linecap="round" stroke-dasharray="190 752" stroke-dashoffset="-330" />
+      <circle cx="180" cy="180" r="150" stroke="#e3a23b" stroke-width="10" stroke-linecap="round" stroke-dasharray="110 832" stroke-dashoffset="-540" />
+    </g>
+    <text x="180" y="172" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#f3efe6">Predict</text>
+    <text x="180" y="206" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#f3efe6">Rescue · Measure</text>
+  </svg>
+  <p class="eyebrow reveal" data-cue="0">Arbiter Hacks V1 · Rethinking Waste</p>
+  <h1 class="wordmark reveal" data-cue="0" style="margin-top: 22px">REPLATE <span>AI</span></h1>
+  <p class="tag reveal" data-cue="0">Waste less. Rescue more. Measure everything.</p>
+  <p class="sub reveal" data-cue="0">Food-waste prevention and redistribution for kitchens, and for the community kitchens, shelters and food banks that can use their surplus.</p>
+</section>
+
+<section id="problem">
+  <p class="eyebrow reveal" data-cue="0">The problem</p>
+  <p class="bigstat reveal" data-cue="0">1.05 billion<small>tonnes of food wasted in 2022</small></p>
+  <p class="stat2 reveal" data-cue="0"><b>290 million tonnes</b> of it from food service: restaurants, canteens, caterers.</p>
+  <div class="cards">
+    <div class="card reveal" data-cue="1"><span class="n">01</span><b>Kitchens over-prepare</b><p>Running out feels worse than throwing food away.</p></div>
+    <div class="card reveal" data-cue="2"><span class="n">02</span><b>Good surplus is binned</b><p>Finding someone who can collect it in time is hard.</p></div>
+    <div class="card reveal" data-cue="3"><span class="n">03</span><b>Waste goes unmeasured</b><p>So nobody knows whether anything improved.</p></div>
+  </div>
+  <p class="source reveal" data-cue="0">Source: UNEP Food Waste Index Report 2024 (data for 2022).</p>
+</section>
+
+<section id="built">
+  <p class="eyebrow reveal" data-cue="0">How we built it</p>
+  <h2 class="reveal" data-cue="0">The database is the final authority.</h2>
+  <div class="arch">
+    <svg class="links reveal" data-cue="1" viewBox="0 0 1112 470" preserveAspectRatio="none">
+      <path d="M 196 62 L 262 62" />
+      <path d="M 482 118 L 482 262" />
+      <path d="M 702 50 L 760 50" />
+      <path d="M 702 84 C 735 84, 728 205, 760 205" />
+      <path d="M 702 104 C 722 140, 728 360, 760 360" />
+    </svg>
+    <div class="box reveal" data-cue="1" style="left:0; top:14px; width:196px;">
+      <p class="k">Browser</p><h3>Business · Recipient · Admin</h3><p>Server-rendered pages and server actions; no secrets in the browser</p>
+    </div>
+    <div class="box hl reveal" data-cue="1" style="left:262px; top:0; width:440px;">
+      <p class="k">Web app</p><h3>Next.js 16 · React 19 · TypeScript</h3>
+      <p>Each request is one Postgres transaction as the signed-in user (role + JWT claims), so Row Level Security applies to every query.</p>
+    </div>
+    <div class="box hl reveal" data-cue="1" style="left:262px; top:262px; width:440px;">
+      <p class="k">Data</p><h3>PostgreSQL 17 (Supabase)</h3>
+      <p>RLS on every table · column-level grants · audit log on every change</p>
+      <div class="reveal" data-cue="2">
+        <span class="chip">accept · schedule · confirm = row-locked functions</span>
+        <span class="chip">state machines in SQL</span>
+        <span class="chip">one live donation per listing</span>
+      </div>
+    </div>
+    <div class="box reveal" data-cue="3" style="left:760px; top:0; width:352px; height:132px;">
+      <p class="k">Predict AI</p><h3>Python · FastAPI · scikit-learn</h3><p>Leakage-free features; ML must beat the baseline; walk-forward backtest</p>
+    </div>
+    <div class="box reveal" data-cue="3" style="left:760px; top:150px; width:352px; height:132px;">
+      <p class="k">AI Analyst</p><h3>Claude API with tool use</h3><p>Read-only, allow-listed, organization-scoped tools; cites its sources</p>
+    </div>
+    <div class="box reveal" data-cue="3" style="left:760px; top:300px; width:352px; height:132px;">
+      <p class="k">Match AI</p><h3>Hard rules, then a published score</h3><p>0.30 capacity · 0.25 urgency · 0.20 distance · 0.15 category fit · 0.10 handling</p>
+    </div>
+  </div>
+</section>
+
+<section id="quality">
+  <p class="eyebrow reveal" data-cue="0">Quality and feasibility</p>
+  <h2 class="reveal" data-cue="0">Tested like production software.</h2>
+  <div class="counters">
+    <div class="counter reveal" data-cue="0"><p class="v">112</p><p class="l">unit tests</p></div>
+    <div class="counter reveal" data-cue="0"><p class="v">52</p><p class="l">integration tests on real PostgreSQL with every migration</p></div>
+    <div class="counter reveal" data-cue="0"><p class="v">36</p><p class="l">forecasting-service tests</p></div>
+    <div class="counter reveal" data-cue="0"><p class="v">10</p><p class="l">end-to-end journeys in a real browser</p></div>
+  </div>
+  <div class="flaws reveal" data-cue="1">
+    <p class="k">The walk-forward backtest found two flaws in our own model, and we fixed both</p>
+    <ul>
+      <li>The 80% range held demand on 65% of days <span>→ now 86% (forecast-time scoring, conformal quantiles)</span></li>
+      <li>Small kg items were forecast worse than a simple average <span>→ all five items now beat it (scale-free target)</span></li>
+    </ul>
+  </div>
+  <div class="deploy reveal" data-cue="2">
+    <span class="pill main">Runs locally with no cloud accounts</span>
+    <span class="pill">Vercel</span><span class="pill">Render</span><span class="pill">Supabase</span><span class="pill">GitHub Actions CI</span>
+  </div>
+</section>
+
+<section id="close">
+  <p class="eyebrow reveal" data-cue="0">REPLATE AI</p>
+  <h1 class="wordmark reveal" data-cue="0" style="margin-top: 22px; font-size: 84px">Waste less.<br />Rescue more.<br /><span>Measure everything.</span></h1>
+</section>
+
+<script>
+  function show(id) {
+    document.querySelectorAll("section").forEach((s) => s.classList.toggle("active", s.id === id));
+  }
+  window.cue = (n) => {
+    const s = document.querySelector("section.active");
+    s.querySelectorAll("[data-cue]").forEach((el) => { if (Number(el.dataset.cue) <= n) el.classList.add("on"); });
+  };
+  window.showSlide = (id) => show(id);
+  show(location.hash.slice(1) || "title");
+</script>
+</body>
+</html>

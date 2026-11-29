@@ -5,7 +5,7 @@ import { getAuthProvider } from "@/lib/auth";
 import { actionUser } from "@/lib/auth/guards";
 import { parseInput, runAction } from "@/lib/actions";
 import { DomainError } from "@/lib/errors";
-import { clientIp, enforceRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, clientIp, enforceRateLimit } from "@/lib/rate-limit";
 import {
   changePasswordSchema,
   forgotPasswordSchema,
@@ -35,6 +35,8 @@ export async function signInAction(raw: unknown) {
     next = safeNext(input.next);
     const ip = await clientIp();
     await enforceRateLimit("login", `${ip}:${input.email}`);
+    await enforceRateLimit("loginAccount", input.email);
+    await enforceRateLimit("loginIp", ip);
     const res = await getAuthProvider().signIn({ email: input.email, password: input.password });
     if (!res.ok) throw new DomainError("login_failed", res.error, 401);
     return null;
@@ -52,6 +54,9 @@ export async function forgotPasswordAction(raw: unknown) {
   return runAction(async () => {
     const input = parseInput(forgotPasswordSchema, raw);
     await enforceRateLimit("passwordReset", await clientIp());
+    // Per account too, so nobody can flood one person's inbox from many IPs.
+    // Exceeding it looks exactly like success, to avoid revealing accounts.
+    if (!(await checkRateLimit("passwordResetAccount", input.email))) return null;
     await getAuthProvider().requestPasswordReset(input.email);
     return null;
   }, "If an account exists for that email, a password reset link has been sent.");

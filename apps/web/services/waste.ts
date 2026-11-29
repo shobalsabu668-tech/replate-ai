@@ -2,7 +2,8 @@ import "server-only";
 import type { z } from "zod";
 import type { OrgContext } from "@/lib/auth/guards";
 import { withUser } from "@/lib/db";
-import type { QuantityUnit } from "@/lib/domain/constants";
+import { DISPOSAL_ROUTES, type DisposalRoute, type QuantityUnit } from "@/lib/domain/constants";
+import { summarizeDiversion } from "@/lib/domain/waste";
 import { NotFoundError } from "@/lib/errors";
 import type { wasteLogSchema } from "@/lib/validation";
 
@@ -18,6 +19,7 @@ export interface WasteLog {
   quantityDiscarded: number;
   unit: QuantityUnit;
   reason: string;
+  disposalRoute: DisposalRoute;
   notes: string | null;
   isDemo: boolean;
   createdAt: Date;
@@ -35,6 +37,7 @@ function row(input: WasteLogInput) {
     quantityDiscarded: input.quantityDiscarded,
     unit: input.unit,
     reason: input.reason,
+    disposalRoute: input.disposalRoute,
     notes: input.notes ?? null,
   };
 }
@@ -124,7 +127,17 @@ export async function wasteReport(ctx: OrgContext, granularity: "day" | "week" |
       from public.waste_logs
       where organization_id = ${ctx.organization.id} and logged_on between ${from} and ${to}
       group by 1, 2 order by logs desc, discarded desc limit 10`;
-    return { buckets, byReason, byCategory, byItem };
+    const routeRows = await tx<{ route: DisposalRoute; kg: number; portions: number; logs: number }[]>`
+      select disposal_route as route,
+             coalesce(sum(case unit when 'kg' then quantity_discarded when 'g' then quantity_discarded / 1000 end), 0)::float8 as kg,
+             coalesce(sum(case when unit = 'portions' then quantity_discarded end), 0)::float8 as portions,
+             count(*)::int as logs
+      from public.waste_logs
+      where organization_id = ${ctx.organization.id} and logged_on between ${from} and ${to}
+      group by 1`;
+    // Every destination in hierarchy order, including those with nothing recorded.
+    const byRoute = DISPOSAL_ROUTES.map((r) => routeRows.find((x) => x.route === r.value) ?? { route: r.value, kg: 0, portions: 0, logs: 0 });
+    return { buckets, byReason, byCategory, byItem, byRoute, diversion: summarizeDiversion(routeRows) };
   });
 }
 

@@ -18,6 +18,8 @@ export interface ForecastRunResult {
   notice?: string;
 }
 
+const minDate = (a: string, b: string) => (a < b ? a : b);
+
 function fingerprintOf(obs: ObservationForModel[]): string {
   const rows = obs
     .map((o) => [o.date, o.menuItem.toLowerCase(), o.quantityPrepared, o.quantityServed, o.unit, o.expectedCustomers, o.isHoliday, o.specialEvent ?? ""])
@@ -98,8 +100,11 @@ export async function runForecast(ctx: OrgContext, opts: { horizonDays: number; 
   }
   const lastDate = obs.reduce((m, o) => (o.date > m ? o.date : m), obs[0].date);
   const today = localDateString(new Date(), ctx.organization.timezone);
-  // Forecast from the latest observation, but never from before "yesterday" if data is current.
-  const origin = lastDate;
+  // Forecasts cover origin+1 … origin+horizon. Every target date needs the
+  // demand observed 7 days earlier, so the latest usable origin is
+  // lastDate + (7 − horizon). Forecast from today (i.e. starting tomorrow)
+  // whenever the data allows it.
+  const origin = minDate(today, addDays(lastDate, 7 - opts.horizonDays));
   const isSynthetic = obs.some((o) => o.isSynthetic);
 
   let engine: ForecastEngine = "ml_service";
@@ -132,8 +137,11 @@ export async function runForecast(ctx: OrgContext, opts: { horizonDays: number; 
     result = fallbackRun(obs, opts.horizonDays, origin);
     notice = "The ML service was unavailable, so a transparent fallback baseline was used.";
   }
-  if (origin < addDays(today, -7)) {
-    result.warnings.push(`The most recent observation is ${origin}; forecasts start the day after it, not from today.`);
+  if (origin < today) {
+    result.warnings.push(
+      `The most recent observation is ${lastDate}, so these forecasts cover ${addDays(origin, 1)} to ${addDays(origin, opts.horizonDays)} ` +
+        "(each forecast needs the demand from 7 days earlier). Add data up to yesterday to forecast from tomorrow.",
+    );
   }
 
   const modelId = await persistRun(ctx, result, engine, opts, isSynthetic);

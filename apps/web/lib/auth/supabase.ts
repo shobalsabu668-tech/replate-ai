@@ -66,6 +66,13 @@ export const supabaseAuthProvider: AuthProvider = {
       },
     });
     if (error) {
+      // With email confirmation enabled (the default), Supabase answers sign-ups
+      // for existing addresses like new ones. If confirmation is disabled it
+      // reports "already registered"; answer the same way so the form never
+      // reveals which addresses have accounts.
+      if (error.code === "user_already_exists" || /already (been )?registered/i.test(error.message ?? "")) {
+        return { ok: true, needsEmailConfirmation: true };
+      }
       logger.warn("supabase signUp failed", { status: error.status, code: error.code });
       return { ok: false, error: friendly(error.message) };
     }

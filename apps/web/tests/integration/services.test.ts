@@ -185,8 +185,8 @@ describe("demand data, forecasting and the analyst", () => {
   });
 
   it("loads the synthetic dataset, labelled as synthetic", async () => {
-    const rows = await loadSyntheticDemo(business);
-    expect(rows).toBe(630);
+    const loaded = await loadSyntheticDemo(business);
+    expect(loaded).toEqual({ rows: 630, skipped: 0 });
     const summary = await demandSummary(business);
     expect(summary.syntheticRows).toBe(630);
     const obs = await observationsForModel(business);

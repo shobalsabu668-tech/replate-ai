@@ -37,10 +37,14 @@ const schema = z.object({
   ML_API_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(30000),
 
   ANTHROPIC_API_KEY: optionalString,
-  ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-5"),
+  ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),
   AI_EXTERNAL_PROVIDER_ENABLED: z.enum(["true", "false"]).default("true"),
 
   CRON_SECRET: z.preprocess(emptyToUndefined, z.string().min(16).optional()),
+
+  // Proxies in front of the app that append to X-Forwarded-For (Vercel: 1).
+  // 0 ignores the header. Used for per-IP rate limits.
+  TRUSTED_PROXY_COUNT: z.coerce.number().int().min(0).max(5).default(1),
 });
 
 export type Env = z.infer<typeof schema> & {

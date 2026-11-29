@@ -3,6 +3,7 @@ import { actionOrg } from "@/lib/auth/guards";
 import { MAX_IMAGE_BYTES } from "@/lib/domain/images";
 import { toDomainError } from "@/lib/errors";
 import { enforceRateLimit } from "@/lib/rate-limit";
+import { rejectOversizedUpload } from "@/lib/upload-limit";
 import { uuid } from "@/lib/validation";
 import { uploadListingImage } from "@/services/listings";
 
@@ -13,10 +14,8 @@ export async function POST(request: Request, ctx: RouteContext<"/api/listings/[i
     const listingId = uuid.parse(id);
     const org = await actionOrg("business");
     await enforceRateLimit("upload", org.user.id);
-    const length = Number(request.headers.get("content-length") ?? 0);
-    if (length > MAX_IMAGE_BYTES + 64 * 1024) {
-      return Response.json({ ok: false, error: "Images must be 5 MB or smaller." }, { status: 413 });
-    }
+    const rejected = rejectOversizedUpload(request, MAX_IMAGE_BYTES, "Images must be 5 MB or smaller.");
+    if (rejected) return rejected;
     const form = await request.formData();
     const file = form.get("file");
     if (!(file instanceof File)) return Response.json({ ok: false, error: "No file was uploaded." }, { status: 400 });

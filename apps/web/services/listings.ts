@@ -4,7 +4,7 @@ import type { z } from "zod";
 import type { OrgContext } from "@/lib/auth/guards";
 import { withUser, type Tx } from "@/lib/db";
 import type { QuantityUnit } from "@/lib/domain/constants";
-import { IMAGE_EXTENSION, validateImage } from "@/lib/domain/images";
+import { IMAGE_EXTENSION, MAX_IMAGE_BYTES, validateImage } from "@/lib/domain/images";
 import type { ListingStatus } from "@/lib/domain/listing-lifecycle";
 import type { OfferStatus } from "@/lib/domain/donation-lifecycle";
 import { localInputToUtc } from "@/lib/domain/time";
@@ -132,21 +132,26 @@ export async function cancelListing(ctx: OrgContext, id: string, reason?: string
   await withUser(ctx.user.id, (tx) => tx`select api.cancel_listing(${id}, ${reason ?? null})`);
 }
 
-async function signedImages(tx: Tx, listingIds: string[]): Promise<Map<string, ListingImage[]>> {
+/**
+ * Photos for the given listings, with signed URLs (one batched Storage call).
+ * `firstOnly` loads just the first photo of each listing, for list views.
+ */
+async function signedImages(tx: Tx, listingIds: string[], opts: { firstOnly?: boolean } = {}): Promise<Map<string, ListingImage[]>> {
   const map = new Map<string, ListingImage[]>();
   if (listingIds.length === 0) return map;
-  const rows = await tx<(Omit<ListingImage, "url"> & { listingId: string })[]>`
-    select id, listing_id, storage_path, content_type, alt_text from public.food_images
-    where listing_id = any(${listingIds}::uuid[]) order by created_at`;
-  const storage = getStorage();
-  await Promise.all(
-    rows.map(async (r) => {
-      const url = await storage.signedUrl(r.storagePath, 3600);
-      const list = map.get(r.listingId) ?? [];
-      list.push({ id: r.id, storagePath: r.storagePath, contentType: r.contentType, altText: r.altText, url });
-      map.set(r.listingId, list);
-    }),
-  );
+  const rows = opts.firstOnly
+    ? await tx<(Omit<ListingImage, "url"> & { listingId: string })[]>`
+        select distinct on (listing_id) id, listing_id, storage_path, content_type, alt_text from public.food_images
+        where listing_id = any(${listingIds}::uuid[]) order by listing_id, created_at`
+    : await tx<(Omit<ListingImage, "url"> & { listingId: string })[]>`
+        select id, listing_id, storage_path, content_type, alt_text from public.food_images
+        where listing_id = any(${listingIds}::uuid[]) order by created_at`;
+  const urls = await getStorage().signedUrls(rows.map((r) => r.storagePath));
+  for (const r of rows) {
+    const list = map.get(r.listingId) ?? [];
+    list.push({ id: r.id, storagePath: r.storagePath, contentType: r.contentType, altText: r.altText, url: urls.get(r.storagePath) ?? null });
+    map.set(r.listingId, list);
+  }
   return map;
 }
 
@@ -189,11 +194,11 @@ export async function getOwnListing(ctx: OrgContext, id: string): Promise<Listin
       tx<ListingOffer[]>`
         select o.id, o.direction, o.status, o.quantity, o.unit, o.message, o.response_note, o.match_score,
                o.expires_at, o.created_at, o.responded_at, o.recipient_organization_id, r.name as recipient_name
-        from public.donation_offers o join public.organizations r on r.id = o.recipient_organization_id
+        from public.donation_offers o join public.organization_names r on r.id = o.recipient_organization_id
         where o.listing_id = ${id} order by o.created_at desc`,
       tx<NonNullable<ListingDetail["donation"]>[]>`
         select d.id, d.status, d.quantity, d.unit, d.scheduled_pickup_at, r.name as recipient_name
-        from public.donations d join public.organizations r on r.id = d.recipient_organization_id
+        from public.donations d join public.organization_names r on r.id = d.recipient_organization_id
         where d.listing_id = ${id} and d.status <> 'cancelled'`,
       listing.parentListingId
         ? tx<{ id: string; title: string }[]>`select id, title from public.food_listings where id = ${listing.parentListingId}`
@@ -250,7 +255,7 @@ export async function listOwnListings(ctx: OrgContext, query: ListingQuery = {})
         ${search ? tx`and (l.title ilike ${search} or l.description ilike ${search})` : tx``}
       order by ${order}
       limit ${pageSize} offset ${(page - 1) * pageSize}`;
-    const images = await signedImages(tx, rows.map((r) => r.id));
+    const images = await signedImages(tx, rows.map((r) => r.id), { firstOnly: true });
     const total = rows[0]?.total ?? 0;
     return {
       items: rows.map(({ total: _t, ...r }) => ({ ...r, imageUrl: images.get(r.id)?.[0]?.url ?? null })) as ListingListItem[],
@@ -284,7 +289,8 @@ export async function listOpenListings(ctx: OrgContext): Promise<RecipientListin
       order by l.collection_deadline asc
       limit 500`;
     const [images, pending, donations] = await Promise.all([
-      signedImages(tx, rows.map((r) => r.id)),
+      // Match cards show one photo; the detail page loads them all.
+      signedImages(tx, rows.map((r) => r.id), { firstOnly: true }),
       tx<{ id: string; listingId: string; direction: "offer" | "request"; quantity: number; expiresAt: Date }[]>`
         select id, listing_id, direction, quantity, expires_at from public.donation_offers
         where recipient_organization_id = ${ctx.organization.id} and status = 'pending'`,
@@ -312,7 +318,7 @@ export async function getRecipientListing(ctx: OrgContext, id: string): Promise<
              coalesce(d.org_type, o.org_type) as business_type
       from public.food_listings l
       left join public.organization_directory d on d.id = l.organization_id
-      left join public.organizations o on o.id = l.organization_id
+      left join public.organization_names o on o.id = l.organization_id
       where l.id = ${id}`;
     if (!row) return null;
     const [images, pending, donation] = await Promise.all([
@@ -332,6 +338,9 @@ export async function getRecipientListing(ctx: OrgContext, id: string): Promise<
 // Images
 // ---------------------------------------------------------------------------
 export async function uploadListingImage(ctx: OrgContext, listingId: string, file: File): Promise<ListingImage> {
+  if (file.size > MAX_IMAGE_BYTES) throw new DomainError("invalid_file", "Images must be 5 MB or smaller.");
+  // The database also enforces the photo limit (food_images_limit trigger), so
+  // concurrent uploads cannot exceed it; this check just fails fast.
   const bytes = new Uint8Array(await file.arrayBuffer());
   const check = validateImage(bytes);
   if (!check.ok) throw new DomainError("invalid_file", check.error);

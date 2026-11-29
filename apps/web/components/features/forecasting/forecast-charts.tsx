@@ -56,7 +56,7 @@ export function ForecastCharts({
       <div className="grid gap-6 xl:grid-cols-2">
         <div className="rounded-xl border border-line bg-card p-4 shadow-card">
           <h3 className="text-sm font-semibold text-ink">Forecast & preparation recommendation</h3>
-          <p className="mb-3 text-xs text-ink-muted">Predicted demand{hasBand ? " with its 80% empirical interval" : ""} and the recommended preparation, against usual preparation.</p>
+          <p className="mb-3 text-xs text-ink-muted">Predicted demand{hasBand ? " with its 80% range (from errors on held-out days)" : ""} and the recommended preparation, against usual preparation.</p>
           <TimeSeriesChart
             ariaLabel={`Forecast for ${item}`}
             data={forecastData}

@@ -35,6 +35,13 @@ def observations_frame(observations: Iterable[dict]) -> pd.DataFrame:
     df = df.rename(columns={"quantity_served": "served", "quantity_prepared": "prepared"})
     df["date"] = pd.to_datetime(df["date"])
     df["menu_item"] = df["menu_item"].astype(str).str.strip()
+    # Menu items match case-insensitively (as in the web app's database), so
+    # "Rice" and "rice" form one series under the item's most recent spelling.
+    item_key = df["menu_item"].str.lower()
+    latest_spelling = (
+        df.assign(_key=item_key).sort_values("date", kind="stable").groupby("_key")["menu_item"].last()
+    )
+    df["menu_item"] = item_key.map(latest_spelling)
     df["served"] = df["served"].astype(float)
     df["prepared"] = df["prepared"].astype(float)
     if "expected_customers" not in df:

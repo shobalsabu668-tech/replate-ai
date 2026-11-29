@@ -27,6 +27,7 @@ export default async function SettingsPage() {
             <OrganizationProfileForm
               kind={o.kind as "business" | "recipient"}
               canEdit={canEdit}
+              verified={o.status === "verified"}
               initial={{
                 name: o.name, orgType: o.orgType, description: o.description ?? "", contactName: o.contactName, contactEmail: o.contactEmail,
                 contactPhone: o.contactPhone, addressLine: o.addressLine, city: o.city, postalCode: o.postalCode,

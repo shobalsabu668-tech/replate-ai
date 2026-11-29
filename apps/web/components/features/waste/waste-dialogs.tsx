@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { FOOD_CATEGORIES, QUANTITY_UNITS, WASTE_REASONS } from "@/lib/domain/constants";
+import { DISPOSAL_ROUTES, FOOD_CATEGORIES, QUANTITY_UNITS, WASTE_REASONS } from "@/lib/domain/constants";
 import { validateWasteQuantities } from "@/lib/domain/waste";
 
 export interface WasteFormValues {
@@ -23,6 +23,7 @@ export interface WasteFormValues {
   quantityDiscarded: string;
   unit: string;
   reason: string;
+  disposalRoute: string;
   notes: string;
 }
 
@@ -31,7 +32,7 @@ export function WasteLogDialog({ mode, id, initial, today, openOnMount = false }
   const [open, setOpen] = useState(openOnMount);
   const [pending, startTransition] = useTransition();
   const [errors, setErrors] = useState<Record<string, string[]>>({});
-  const blank: WasteFormValues = { loggedOn: today, foodItem: "", category: "prepared_meals", quantityPrepared: "", quantityServed: "", quantityDiscarded: "", unit: "kg", reason: "overproduction", notes: "" };
+  const blank: WasteFormValues = { loggedOn: today, foodItem: "", category: "prepared_meals", quantityPrepared: "", quantityServed: "", quantityDiscarded: "", unit: "kg", reason: "overproduction", disposalRoute: "not_recorded", notes: "" };
   const [v, setV] = useState<WasteFormValues>({ ...blank, ...initial });
   const set = (patch: Partial<WasteFormValues>) => setV((s) => ({ ...s, ...patch }));
   const err = (k: string) => errors[k]?.[0];
@@ -84,6 +85,12 @@ export function WasteLogDialog({ mode, id, initial, today, openOnMount = false }
               <SelectContent>{WASTE_REASONS.map((r) => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}</SelectContent>
             </Select>
           )}</Field>
+          <Field label="Where it went" description="Animal feed, compost and anaerobic digestion keep food out of landfill. Kitchen and catering waste can't be fed to farm animals in the UK or EU." className="sm:col-span-2" error={err("disposalRoute")}>{(p) => (
+            <Select value={v.disposalRoute} onValueChange={(d) => set({ disposalRoute: d })}>
+              <SelectTrigger {...p} className="h-10 w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>{DISPOSAL_ROUTES.map((d) => <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>)}</SelectContent>
+            </Select>
+          )}</Field>
           <Field label="Unit">{(p) => (
             <Select value={v.unit} onValueChange={(u) => set({ unit: u })}>
               <SelectTrigger {...p} className="h-10 w-full"><SelectValue /></SelectTrigger>
@@ -122,7 +129,7 @@ export function WasteHistoryDialog({ id }: { id: string }) {
       if (result.ok) setEntries(result.data as unknown as HistoryEntry[]);
       else toast.error(result.error);
     });
-  const FIELDS = ["foodItem", "loggedOn", "category", "quantityPrepared", "quantityServed", "quantityDiscarded", "unit", "reason", "notes"];
+  const FIELDS = ["foodItem", "loggedOn", "category", "quantityPrepared", "quantityServed", "quantityDiscarded", "unit", "reason", "disposalRoute", "notes"];
   return (
     <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (o) load(); }}>
       <DialogTrigger asChild>

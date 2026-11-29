@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardList, Trash2 } from "lucide-react";
+import { ClipboardList, Recycle, Trash2 } from "lucide-react";
 import { deleteWasteLogAction } from "@/app/actions/operations";
 import { CategoryBars, TimeSeriesChart } from "@/components/charts/chart-kit";
 import { ActionButton } from "@/components/common/action-button";
 import { EmptyState, PageHeader, Section, StatCard } from "@/components/common/layout";
 import { Pagination } from "@/components/common/pagination";
 import { Pill } from "@/components/common/status";
+import { DisposalBreakdown } from "@/components/features/waste/disposal-breakdown";
 import { WasteHistoryDialog, WasteLogDialog } from "@/components/features/waste/waste-dialogs";
 import { requireOrgKind } from "@/lib/auth/guards";
-import { labelFor } from "@/lib/domain/constants";
+import { disposalGroup, labelFor } from "@/lib/domain/constants";
+import { formatPercent } from "@/lib/domain/forecast/metrics";
+import { METRIC_DEFINITIONS } from "@/lib/domain/impact";
 import { addDays, formatDate, localDateString } from "@/lib/domain/time";
 import { formatQuantity, formatTotals, round } from "@/lib/domain/units";
 import { listWasteLogs, wasteReport } from "@/services/waste";
@@ -34,6 +37,9 @@ export default async function WasteLogsPage(props: PageProps<"/app/business/wast
   const logCount = report.buckets.reduce((a, b) => a + b.logs, 0);
   const overproduction = report.byReason.find((r) => r.reason === "overproduction");
   const unitSeries = totalKg >= totalPortions / 10 ? "kg" : "portions";
+  const d = report.diversion;
+  const diversionRate = unitSeries === "kg" ? d.rateKg : d.ratePortions;
+  const knownLogs = d.diverted.logs + d.disposed.logs;
 
   return (
     <>
@@ -52,9 +58,16 @@ export default async function WasteLogsPage(props: PageProps<"/app/business/wast
         <span className="text-xs text-ink-muted">{formatDate(from)} – {formatDate(to)}</span>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Recorded waste" value={formatTotals({ kg: round(totalKg, 1), portions: round(totalPortions, 0) }, "0 kg")} sub={`${logCount} logs in period`} icon={Trash2} basis="recorded" />
         <StatCard label="Due to overproduction" value={overproduction ? formatTotals({ kg: round(overproduction.kg, 1), portions: round(overproduction.portions, 0) }) : "0 kg"} sub={overproduction ? `${overproduction.logs} logs — what forecasting targets` : "No overproduction logged"} icon={ClipboardList} basis="recorded" />
+        <StatCard
+          label={METRIC_DEFINITIONS.diversion.label}
+          value={diversionRate === null ? "—" : formatPercent(diversionRate, 0)}
+          sub={knownLogs === 0 ? "Record where discarded food went" : `${formatTotals({ kg: round(d.diverted.kg, 1), portions: round(d.diverted.portions, 0) }, "0 kg")} to feed, compost or digestion · ${knownLogs} of ${logCount} logs have a destination`}
+          icon={Recycle}
+          basis="recorded"
+        />
         <StatCard label="Most frequent item" value={report.byItem[0]?.foodItem ?? "—"} sub={report.byItem[0] ? `${report.byItem[0].logs} logs · ${formatQuantity(round(report.byItem[0].discarded, 1), report.byItem[0].unit)}` : undefined} basis="recorded" />
       </div>
 
@@ -80,18 +93,27 @@ export default async function WasteLogsPage(props: PageProps<"/app/business/wast
         </Section>
       </div>
 
+      <Section
+        title="Where it went"
+        className="mt-6"
+        description={`After prevention and redistribution, the next best outcome for unavoidable waste is animal feed, then compost or anaerobic digestion. Bars compare ${unitSeries}. The diversion rate counts only logs with a recorded destination.`}
+      >
+        <DisposalBreakdown rows={report.byRoute} unit={unitSeries} />
+      </Section>
+
       <Section title="Logs" className="mt-6" bodyClassName="p-0">
         {logs.items.length === 0 ? (
           <div className="p-5"><EmptyState icon={ClipboardList} title="No waste logged in this period" description="Record discarded food daily to make waste patterns and reductions measurable." /></div>
         ) : (
           <>
             <div className="relative overflow-x-auto">
-              <table className="w-full min-w-[760px] text-sm">
+              <table className="w-full min-w-[880px] text-sm">
                 <thead className="text-left text-xs text-ink-muted">
                   <tr>
                     <th scope="col" className="px-5 py-2.5 font-medium">Date</th>
                     <th scope="col" className="px-3 py-2.5 font-medium">Item</th>
                     <th scope="col" className="px-3 py-2.5 font-medium">Reason</th>
+                    <th scope="col" className="px-3 py-2.5 font-medium">Where it went</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">Prepared</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">Served</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">Discarded</th>
@@ -109,6 +131,11 @@ export default async function WasteLogsPage(props: PageProps<"/app/business/wast
                         {w.isDemo && <Pill tone="brand" dot={false} className="ml-2">Demo</Pill>}
                       </td>
                       <td className="px-3 py-2 text-ink-muted">{labelFor("waste", w.reason)}</td>
+                      <td className="px-3 py-2">
+                        {disposalGroup(w.disposalRoute) === "unknown"
+                          ? <span className="text-ink-muted">Not recorded</span>
+                          : <Pill tone={disposalGroup(w.disposalRoute) === "diverted" ? "success" : "neutral"} dot={false}>{labelFor("disposal", w.disposalRoute)}</Pill>}
+                      </td>
                       <td className="px-3 py-2 text-right tabular text-ink-muted">{w.quantityPrepared === null ? "—" : formatQuantity(w.quantityPrepared, w.unit)}</td>
                       <td className="px-3 py-2 text-right tabular text-ink-muted">{w.quantityServed === null ? "—" : formatQuantity(w.quantityServed, w.unit)}</td>
                       <td className="px-3 py-2 text-right tabular font-semibold text-ink">{formatQuantity(w.quantityDiscarded, w.unit)}</td>
@@ -119,7 +146,7 @@ export default async function WasteLogsPage(props: PageProps<"/app/business/wast
                             id={w.id}
                             today={today}
                             initial={{
-                              loggedOn: w.loggedOn, foodItem: w.foodItem, category: w.category, unit: w.unit, reason: w.reason, notes: w.notes ?? "",
+                              loggedOn: w.loggedOn, foodItem: w.foodItem, category: w.category, unit: w.unit, reason: w.reason, disposalRoute: w.disposalRoute, notes: w.notes ?? "",
                               quantityPrepared: w.quantityPrepared === null ? "" : String(w.quantityPrepared),
                               quantityServed: w.quantityServed === null ? "" : String(w.quantityServed),
                               quantityDiscarded: String(w.quantityDiscarded),

@@ -75,7 +75,8 @@ Recipient organizations (community kitchens, shelters, food banks, NGOs) have th
 ### 4.7 Impact analytics and waste logs
 - R22. Businesses see listed, accepted, collected, redistributed (verified), expired and recorded-waste figures for a chosen period, with charts that each have a table view.
 - R23. Definitions are fixed and published (`/impact`). Redistributed counts only completed donations, using the lower confirmed quantity, once. Estimates are labelled and never added to verified totals.
-- R24. Businesses log discarded food daily with a reason. Edits are kept in an audit trail, and period comparisons need at least 7 logged days per period.
+- R24. Businesses log discarded food daily with a reason and where it went (animal feed, compost, anaerobic digestion, incineration, landfill, drain). Edits are kept in an audit trail, and period comparisons need at least 7 logged days per period.
+- R24a. Businesses see the food recovery hierarchy for a period: prevented (estimate), redistributed (verified), recovered (animal feed, compost, digestion) and disposed, plus the share of surplus kept from disposal. Logs without a destination are excluded from rates, never guessed.
 
 ### 4.8 AI Analyst
 - R25. Users ask questions in natural language and get answers from allow-listed, read-only, organization-scoped queries, with sources (tool, date range, record count).

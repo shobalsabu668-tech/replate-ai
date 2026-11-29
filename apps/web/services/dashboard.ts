@@ -64,13 +64,13 @@ export async function businessOverview(ctx: OrgContext) {
                 case o.direction when 'request' then r.name || ' requested ' else 'Offer to ' || r.name || ' — ' end || o.status,
                 coalesce(o.responded_at, o.created_at), '/app/business/surplus/' || l.id
          from public.donation_offers o join public.food_listings l on l.id = o.listing_id
-         join public.organizations r on r.id = o.recipient_organization_id
+         join public.organization_names r on r.id = o.recipient_organization_id
          where o.business_organization_id = ${org} order by coalesce(o.responded_at, o.created_at) desc limit 8)
         union all
         (select 'event', l.title, replace(e.event_type, '_', ' ') || ' · ' || coalesce(org.name, ''), e.created_at, '/app/donations/' || d.id
          from public.pickup_events e join public.donations d on d.id = e.donation_id
          join public.food_listings l on l.id = d.listing_id
-         left join public.organizations org on org.id = e.actor_organization_id
+         left join public.organization_names org on org.id = e.actor_organization_id
          where d.business_organization_id = ${org} order by e.created_at desc limit 8)
         order by at desc limit 10`,
     ]);
@@ -93,14 +93,14 @@ export async function recipientOverview(ctx: OrgContext) {
         tx<{ id: string; listingId: string; listingTitle: string; businessName: string; quantity: number; unit: string; expiresAt: Date; matchScore: number | null }[]>`
           select o.id, o.listing_id, l.title as listing_title, b.name as business_name, o.quantity, o.unit, o.expires_at, o.match_score
           from public.donation_offers o join public.food_listings l on l.id = o.listing_id
-          join public.organizations b on b.id = o.business_organization_id
+          join public.organization_names b on b.id = o.business_organization_id
           where o.recipient_organization_id = ${org} and o.status = 'pending' and o.direction = 'offer' and o.expires_at > now()
           order by o.expires_at limit 6`,
         tx<{ id: string; listingTitle: string; businessName: string; status: string; scheduledPickupAt: Date | null; deadline: Date; quantity: number; unit: string }[]>`
           select d.id, l.title as listing_title, b.name as business_name, d.status, d.scheduled_pickup_at,
                  l.collection_deadline as deadline, d.quantity, d.unit
           from public.donations d join public.food_listings l on l.id = d.listing_id
-          join public.organizations b on b.id = d.business_organization_id
+          join public.organization_names b on b.id = d.business_organization_id
           where d.recipient_organization_id = ${org} and d.status in ('accepted', 'pickup_scheduled', 'handover_pending')
           order by coalesce(d.scheduled_pickup_at, l.collection_deadline) limit 6`,
         tx<{ count: number }[]>`select count(*)::int as count from public.donations where recipient_organization_id = ${org} and status = 'completed'`,

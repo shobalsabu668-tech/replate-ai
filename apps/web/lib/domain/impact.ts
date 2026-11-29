@@ -51,6 +51,18 @@ export const METRIC_DEFINITIONS = {
       "Change in average recorded waste per logged day between two equal-length periods with at least 7 logged days each. Observational — it does not prove causation.",
     basis: "observed",
   },
+  diversion: {
+    label: "Diverted from disposal",
+    definition:
+      "Share of recorded waste with a known destination that went to animal feed, compost or anaerobic digestion instead of landfill, incineration or the drain. Logs without a destination are excluded.",
+    basis: "recorded",
+  },
+  surplusRecovery: {
+    label: "Surplus kept from disposal",
+    definition:
+      "Verified redistribution plus recorded waste sent to animal feed, compost or anaerobic digestion, as a share of those plus recorded waste sent to landfill, incineration or the drain. Waste without a recorded destination is excluded, and estimates are never included.",
+    basis: "recorded",
+  },
 } as const;
 
 export type MetricKey = keyof typeof METRIC_DEFINITIONS;

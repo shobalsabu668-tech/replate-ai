@@ -194,6 +194,14 @@ describe("operational schemas", () => {
     expect(wasteLogSchema.safeParse({ ...base, quantityDiscarded: "0" }).success).toBe(false);
   });
 
+  it("defaults a waste log's destination to not recorded and rejects unknown destinations", () => {
+    const base = { loggedOn: "2026-11-24", foodItem: "Rice", category: "prepared_meals", quantityDiscarded: "4", unit: "kg", reason: "overproduction" };
+    expect(wasteLogSchema.parse(base).disposalRoute).toBe("not_recorded");
+    expect(wasteLogSchema.parse({ ...base, disposalRoute: "" }).disposalRoute).toBe("not_recorded");
+    expect(wasteLogSchema.parse({ ...base, disposalRoute: "compost" }).disposalRoute).toBe("compost");
+    expect(wasteLogSchema.safeParse({ ...base, disposalRoute: "river" }).success).toBe(false);
+  });
+
   it("validates demand observations", () => {
     const base = { observedOn: "2026-11-24", menuItem: "Rice", quantityPrepared: 100, quantityServed: 90, unit: "portions" };
     expect(demandObservationSchema.safeParse(base).success).toBe(true);

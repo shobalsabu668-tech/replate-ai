@@ -120,7 +120,8 @@ test.describe.serial("REPLATE AI acceptance journeys", () => {
     await page.getByRole("button", { name: "Confirm collection" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Confirm" }).click();
     await expectToast(page, /Waiting for the other organization/);
-    await expect(page.getByText(/Waiting for .* to confirm/)).toBeVisible();
+    // The toast also says "Waiting for the other organization", so match the page text only.
+    await expect(page.getByText(/You have confirmed\. Waiting for .* to confirm/)).toBeVisible();
     await context.close();
   });
 
@@ -183,6 +184,32 @@ test.describe.serial("REPLATE AI acceptance journeys", () => {
     await expect(page.getByRole("heading", { name: "Forecasts and preparation recommendations" })).toBeVisible();
     await expect(page.getByRole("cell", { name: "Vegetable stew" }).first()).toBeVisible();
     fs.rmSync(file, { force: true });
+    await context.close();
+  });
+
+  test("Journey E — the business records waste and where it went, and sees it on the recovery hierarchy", async ({ browser }) => {
+    const { page, context } = await newSession(browser);
+    const { PASSWORD } = await import("./helpers");
+    await login(page, businessEmail, PASSWORD);
+    await page.goto("/app/business/waste-logs", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Record waste" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Food item").fill("Vegetable stew");
+    await dialog.getByLabel("Discarded").fill("3");
+    await dialog.getByLabel("Where it went").click();
+    await page.getByRole("option", { name: "Compost" }).click();
+    await dialog.getByRole("button", { name: "Save" }).click();
+    await expectToast(page, "Waste recorded");
+    await expect(page.getByRole("cell", { name: "Compost" })).toBeVisible();
+    // The only log has a destination that keeps food out of disposal.
+    await expect(page.locator("div").filter({ hasText: /^Diverted from disposal/ }).first()).toContainText("100%");
+
+    // Analytics: 12 kg redistributed (Journey A) + 3 kg composted, nothing disposed.
+    await page.goto("/app/business/analytics?range=7d&unit=kg");
+    const hierarchy = page.locator("section").filter({ has: page.getByRole("heading", { name: "Food recovery hierarchy" }) });
+    await expect(hierarchy).toContainText("100%");
+    await expect(hierarchy).toContainText("Recover: animal feed, compost, digestion");
+    await expect(hierarchy).toContainText("3 kg");
     await context.close();
   });
 

@@ -79,6 +79,28 @@ export const WASTE_REASONS = [
 export type WasteReason = (typeof WASTE_REASONS)[number]["value"];
 export const WASTE_REASON_VALUES = WASTE_REASONS.map((r) => r.value) as [WasteReason, ...WasteReason[]];
 
+/**
+ * Where discarded food went, in food-recovery-hierarchy order (after prevention
+ * and redistribution, which happen before anything is discarded). "diverted"
+ * routes recover value from the food; "disposed" routes don't. Logs whose
+ * destination is not recorded are excluded from diversion rates.
+ */
+export const DISPOSAL_ROUTES = [
+  { value: "animal_feed", label: "Animal feed", group: "diverted" },
+  { value: "compost", label: "Compost", group: "diverted" },
+  { value: "anaerobic_digestion", label: "Anaerobic digestion", group: "diverted" },
+  { value: "incineration", label: "Incineration", group: "disposed" },
+  { value: "landfill", label: "Landfill / general waste", group: "disposed" },
+  { value: "sewer", label: "Drain / sewer", group: "disposed" },
+  { value: "not_recorded", label: "Not recorded", group: "unknown" },
+] as const;
+export type DisposalRoute = (typeof DISPOSAL_ROUTES)[number]["value"];
+export type DisposalGroup = (typeof DISPOSAL_ROUTES)[number]["group"];
+export const DISPOSAL_ROUTE_VALUES = DISPOSAL_ROUTES.map((r) => r.value) as [DisposalRoute, ...DisposalRoute[]];
+export function disposalGroup(route: string): DisposalGroup {
+  return DISPOSAL_ROUTES.find((r) => r.value === route)?.group ?? "unknown";
+}
+
 export const BUSINESS_TYPES = [
   { value: "restaurant", label: "Restaurant" },
   { value: "cafeteria", label: "Cafeteria" },
@@ -136,6 +158,7 @@ const labelMaps = {
   allergen: Object.fromEntries(ALLERGENS.map((c) => [c.value, c.label])),
   storage: Object.fromEntries(STORAGE_REQUIREMENTS.map((c) => [c.value, c.label])),
   waste: Object.fromEntries(WASTE_REASONS.map((c) => [c.value, c.label])),
+  disposal: Object.fromEntries(DISPOSAL_ROUTES.map((c) => [c.value, c.label])),
   orgType: Object.fromEntries([...BUSINESS_TYPES, ...RECIPIENT_TYPES].map((c) => [c.value, c.label])),
   report: Object.fromEntries(REPORT_CATEGORIES.map((c) => [c.value, c.label])),
 } as const;

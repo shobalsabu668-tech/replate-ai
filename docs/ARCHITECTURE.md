@@ -125,7 +125,7 @@ flowchart TB
   V --> SBA[Supabase Auth]
   V --> SBS[Supabase Storage]
   V -->|ML_API_URL + ML_API_KEY| RD
-  VC[Vercel Cron daily] -->|/api/cron/maintenance| V
+  VC[Vercel Cron daily + GitHub Actions every 15 min] -->|/api/cron/maintenance| V
 ```
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the steps. These targets are configured but **not yet deployed**. No production URL exists until someone deploys and verifies one.
